@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathesh - Coder</title>
+<style>
+*{box-sizing:border-box;font-family:Arial;margin:0;padding:0}
+body{background:#0f172a;color:white;text-align:center}
+.hero{padding:50px 15px;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hero h1{font-size:45px} .hero p{font-size:18px;margin:10px;opacity:0.9}
+.btn{display:inline-block;background:white;color:#000;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold;margin:10px;border:none;cursor:pointer;font-size:16px}
+.card{background:#1e293b;margin:15px;padding:20px;border-radius:15px;text-align:left}
+.card h2{color:#22c55e;margin-bottom:10px}
+.skill{display:inline-block;background:#334155;padding:8px 14px;border-radius:20px;margin:5px;font-weight:bold}
+.project{background:#334155;padding:15px;border-radius:12px;margin:10px 0}
+.project b{font-size:18px;color:#facc15}
+.project p{opacity:0.85;margin:5px 0}
+.linkbtn{background:none;border:none;color:#60a5fa;font-weight:bold;font-size:16px;cursor:pointer;padding:0}
+.footer{padding:20px;opacity:0.7;font-size:14px}
+</style>
+</head>
+<body>
+<div class="hero">
+<div style="font-size:70px">👨‍💻</div>
+<h1>Hi, Naan MATHESH!</h1>
+<p>Junior Coder | Cuddalore, Tamil Nadu</p>
+<p>Naan Website & App pannuven! Kadai ku Billing App la irundhu Game varaikkum!</p>
+<button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">👇 En Projects Paaru</button><br>
+<button class="btn" style="background:#facc15" onclick="showWhatsApp()">💬 WhatsApp</button>
+</div>
+<div class="card">
+<h2>⚡ Enakku Theriyum Skills</h2>
+<span class="skill">HTML</span>
+<span class="skill">CSS</span>
+<span class="skill">JavaScript</span>
+<span class="skill">Python</span>
+<span class="skill">GitHub</span>
+</div>
+<div class="card" id="projects">
+<h2>🚀 En Projects</h2>
+<div class="project">
+<b>🏪 1. MATHESH KADAI APP - V6.1 FINAL</b>
+<p>Kadai ku full Billing App! Bill podalam, Stock paakalam, Kadan note pannalam, Report paakalam!</p>
+<button class="linkbtn" onclick="openProject('Kadai App')">➡️ Live Demo Paaru</button>
+</div>
+<div class="project">
+<b>🏏 2. Cricket Game</b>
+<p>JavaScript la panna Cricket Game!</p>
+<button class="linkbtn" onclick="openProject('Cricket Game')">➡️ Play Pannu</button>
+</div>
+<div class="project">
+<b>🐍 3. Snake Game</b>
+<p>Classic Snake Game!</p>
+<button class="linkbtn" onclick="openProject('Snake Game')">➡️ Play Pannu</button>
+</div>
+<div class="project">
+<b>🎯 4. Number Guessing Game</b>
+<p>Computer nenaikira number ah kandupidi!</p>
+<button class="linkbtn" onclick="openProject('Number Game')">➡️ Play Pannu</button>
+</div>
+</div>
+<div class="card">
+<h2>📞 Enna Contact Pannu</h2>
+<p>📍 Cuddalore, Tamil Nadu<br>💬 WhatsApp: Button ah click pannu da!<br>📧 Email: mathesh.coder@gmail.com</p>
+<button class="btn" style="background:#16a34a;color:white" onclick="showWhatsApp()">💬 WhatsApp la Pesu</button>
+</div>
+<div class="footer">Made with ❤️ by Mathesh | V1.1 FIXED - 2026</div>
+<script>
+function showWhatsApp(){ alert("WhatsApp Number: Inga un nijamana number ah podu da!"); }
+function openProject(name){ alert(name + " - Inniku seekiram varum!"); }
+</script>
+</body>
+</html>
