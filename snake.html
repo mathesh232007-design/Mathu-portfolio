@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snake Game - Mathesh</title>
+<style>
+body{font-family:Arial;background:#111;color:white;text-align:center;padding:10px}
+canvas{background:#222;border:3px solid #4CAF50;border-radius:10px}
+button{padding:14px 18px;margin:4px;border:0;border-radius:10px;font-weight:bold;font-size:18px}
+.up{background:#4CAF50;color:white}.dwn{background:#2196F3;color:white}
+.card{background:white;color:black;border-radius:15px;padding:12px;max-width:400px;margin:10px auto}
+a{color:#111;font-weight:bold;text-decoration:none}
+</style></head>
+<body>
+<h1>🐍 Snake Game</h1>
+<p>Mathesh Snake Game - V1.0</p>
+<div class="card">
+<h2 id="score">Score: 0 | High: 0</h2>
+<canvas id="c" width="300" height="300"></canvas><br><br>
+<button class="up" onclick="setDir(0,-1)">⬆️</button><br>
+<button class="up" onclick="setDir(-1,0)">⬅️</button>
+<button class="dwn" onclick="setDir(1,0)">➡️</button><br>
+<button class="up" onclick="setDir(0,1)">⬇️</button><br><br>
+<button onclick="start()" style="background:#ffc107">▶️ Start / Restart</button>
+<p id="msg">Start ah click pannu!</p>
+<br><a href="index.html">⬅ Back to Portfolio</a>
+</div>
+<script>
+let cv=document.getElementById('c'), ctx=cv.getContext('2d');
+let snake, food, dx, dy, score, high=0, timer;
+function start(){
+snake=[{x:150,y:150},{x:130,y:150},{x:110,y:150}];
+dx=20; dy=0; score=0; placeFood();
+document.getElementById('msg').innerText='Vilayadu da!';
+clearInterval(timer); timer=setInterval(draw,150);
+}
+function placeFood(){ food={x:Math.floor(Math.random()*15)*20, y:Math.floor(Math.random()*15)*20}; }
+function setDir(x,y){ if(dx===-x*20 && dy===-y*20) return; dx=x*20; dy=y*20; }
+function draw(){
+let head={x:snake[0].x+dx, y:snake[0].y+dy};
+if(head.x<0||head.y<0||head.x>=300||head.y>=300||snake.some(s=>s.x===head.x&&s.y===head.y)){
+clearInterval(timer); document.getElementById('msg').innerText='Game Over! Score: '+score; if(score>high) high=score; return;
+}
+snake.unshift(head);
+if(head.x===food.x && head.y===food.y){ score+=10; document.getElementById('score').innerText='Score: '+score+' | High: '+high; placeFood(); } else snake.pop();
+ctx.fillStyle='#222'; ctx.fillRect(0,0,300,300);
+ctx.fillStyle='red'; ctx.fillRect(food.x,food.y,20,20);
+ctx.fillStyle='#4CAF50'; snake.forEach((s,i)=>{ ctx.fillRect(s.x,s.y,19,19); });
+}
+</script></body></html>
