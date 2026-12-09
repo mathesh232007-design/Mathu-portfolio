@@ -1,1 +1,113 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathesh Kadai App</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{background:#0f172a;color:#fff;padding:15px;margin:0}
+h1{text-align:center;color:#facc15}
+.card{background:#1e293b;padding:15px;border-radius:12px;margin:10px 0}
+input{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none;font-size:16px}
+button{width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer;margin:5px 0}
+.green{background:#16a34a;color:#fff}
+.yellow{background:#facc15}
+.blue{background:#2563eb;color:#fff}
+.red{background:#ef4444;color:#fff}
+.item{background:#334155;padding:10px;border-radius:8px;margin:5px 0;display:flex;justify-content:space-between}
+.total{font-size:22px;text-align:center;color:#22c55e;font-weight:bold}
+.back{color:#60a5fa;text-decoration:none}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">⬅️ Back to Portfolio</a>
+<h1>🏪 MATHESH KADAI APP</h1>
+<p style="text-align:center;opacity:.8">Billing | Stock | Kadan - V1.0</p>
 
+<div class="card">
+<h2>🧾 Bill Podu</h2>
+<input id="pname" placeholder="Porul Peru - Ex: Rice 1kg">
+<input id="price" type="number" placeholder="Rate ₹">
+<input id="qty" type="number" value="1" placeholder="Qty">
+<button class="green" onclick="addItem()">+ Add to Bill</button>
+<div id="bill">Bill empty</div>
+<div class="total" id="total">Total: ₹0</div>
+<input id="cname" placeholder="Customer Peru (Kadan na mattum)">
+<button class="yellow" onclick="payCash()">💵 Cash Bill</button>
+<button class="blue" onclick="payKadan()">📒 Kadan la Podu</button>
+<button class="red" onclick="clearBill()">🗑️ Bill Clear</button>
+</div>
+
+<div class="card">
+<h2>📒 Kadan List</h2>
+<div id="kadan">Kadan illa da!</div>
+<button style="background:#334155;color:#fff" onclick="clearKadan()">Kadan List Clear</button>
+</div>
+
+<div class="card">
+<h2>📦 Today Sales</h2>
+<div id="sales">Inniku sale illa!</div>
+<div class="total" id="dayTotal">Today Total: ₹0</div>
+</div>
+
+<script>
+let bill=[];
+let kadan=JSON.parse(localStorage.getItem('kadan')||'[]');
+let sales=JSON.parse(localStorage.getItem('sales')||'[]');
+function addItem(){
+let n=document.getElementById('pname').value;
+let p=+document.getElementById('price').value;
+let q=+document.getElementById('qty').value||1;
+if(!n||!p) return alert('Peru & Rate podu da!');
+bill.push({n,p,q});
+document.getElementById('pname').value='';
+document.getElementById('price').value='';
+render();
+}
+function render(){
+let h='',t=0;
+bill.forEach((b,i)=>{
+let amt=b.p*b.q; t+=amt;
+h+=`<div class="item"><span>${b.n} x ${b.q}</span><b>₹${amt}</b></div>`;
+});
+document.getElementById('bill').innerHTML=h||'Bill empty';
+document.getElementById('total').innerText='Total: ₹'+t;
+renderKadan(); renderSales();
+}
+function payCash(){
+if(!bill.length) return alert('Bill empty da!');
+let t=bill.reduce((a,b)=>a+b.p*b.q,0);
+sales.push({items:bill.map(b=>b.n).join(','),total:t});
+localStorage.setItem('sales',JSON.stringify(sales));
+alert('Bill Success! Total ₹'+t);
+bill=[]; render();
+}
+function payKadan(){
+let c=document.getElementById('cname').value||'Customer';
+if(!bill.length) return alert('Bill empty da!');
+let t=bill.reduce((a,b)=>a+b.p*b.q,0);
+kadan.push({c,items:bill.map(b=>b.n).join(','),total:t});
+localStorage.setItem('kadan',JSON.stringify(kadan));
+alert(c+' ku ₹'+t+' Kadan la potachu!');
+bill=[]; render();
+}
+function renderKadan(){
+let h='';
+kadan.forEach(k=>{
+h+=`<div class="item"><span><b>${k.c}</b><br><small>${k.items}</small></span><b>₹${k.total}</b></div>`;
+});
+document.getElementById('kadan').innerHTML=h||'Kadan illa da!';
+}
+function renderSales(){
+let h='',t=0;
+sales.forEach(s=>{t+=s.total; h+=`<div class="item"><span>${s.items}</span><b>₹${s.total}</b></div>`});
+document.getElementById('sales').innerHTML=h||'Inniku sale illa!';
+document.getElementById('dayTotal').innerText='Today Total: ₹'+t;
+}
+function clearBill(){bill=[];render();}
+function clearKadan(){kadan=[];localStorage.removeItem('kadan');render();}
+render();
+</script>
+</body>
+</html>
