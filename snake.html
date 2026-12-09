@@ -40,7 +40,7 @@ if(head.x<0||head.y<0||head.x>=300||head.y>=300||snake.some(s=>s.x===head.x&&s.y
 clearInterval(timer); document.getElementById('msg').innerText='Game Over! Score: '+score; if(score>high) high=score; return;
 }
 snake.unshift(head);
-if(head.x===food.x && head.y===food.y){ score+=10; document.getElementById('score').innerText='Score: '+score+' | High: '+high; placeFood(); } else snake.pop();
+if(Math.abs(head.x-food.x)<20 && Math.abs(head.y-food.y)<20){ score+=10; document.getElementById('score').innerText='Score: '+score+' | High: '+high; placeFood(); } else snake.pop();
 ctx.fillStyle='#222'; ctx.fillRect(0,0,300,300);
 ctx.fillStyle='red'; ctx.fillRect(food.x,food.y,20,20);
 ctx.fillStyle='#4CAF50'; snake.forEach((s,i)=>{ ctx.fillRect(s.x,s.y,19,19); });
