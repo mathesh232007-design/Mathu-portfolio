@@ -23,7 +23,7 @@ button{width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;fo
 <body>
 <a class="back" href="index.html">⬅️ Back to Portfolio</a>
 <h1>🏪 MATHESH KADAI APP</h1>
-<p style="text-align:center;opacity:.8">Billing | Stock | Kadan - V1.0</p>
+<p style="text-align:center;opacity:.8">Billing | Stock | Kadan - V1.1 FIXED</p>
 
 <div class="card">
 <h2>🧾 Bill Podu</h2>
@@ -63,6 +63,8 @@ if(!n||!p) return alert('Peru & Rate podu da!');
 bill.push({n,p,q});
 document.getElementById('pname').value='';
 document.getElementById('price').value='';
+document.getElementById('qty').value='1';
+document.getElementById('pname').focus();
 render();
 }
 function render(){
@@ -90,6 +92,7 @@ let t=bill.reduce((a,b)=>a+b.p*b.q,0);
 kadan.push({c,items:bill.map(b=>b.n).join(','),total:t});
 localStorage.setItem('kadan',JSON.stringify(kadan));
 alert(c+' ku ₹'+t+' Kadan la potachu!');
+document.getElementById('cname').value='';
 bill=[]; render();
 }
 function renderKadan(){
