@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number Guessing - Mathesh</title>
+<style>
+body{font-family:Arial;background:#6a1b9a;color:white;text-align:center;padding:15px}
+.card{background:white;color:black;border-radius:15px;padding:15px;max-width:400px;margin:auto}
+input{padding:12px;font-size:20px;width:120px;text-align:center;border:2px solid #6a1b9a;border-radius:10px}
+button{padding:12px 18px;margin:5px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.g{background:#6a1b9a;color:white}.y{background:#ffc107}.r{background:#28a745;color:white}
+a{color:#111;font-weight:bold;text-decoration:none}
+</style></head>
+<body>
+<h1>🎯 Number Guessing</h1>
+<p>Mathesh Game - V1.0</p>
+<div class="card">
+<h2>1 - 100 kulla oru Number!</h2>
+<p id="msg">Computer oru number ah nenaichirukku! Kandupidi da!</p>
+<h2 id="try">Attempts: 0 / 10</h2>
+<input type="number" id="num" placeholder="??"><br><br>
+<button class="g" onclick="check()">Guess Pannu!</button>
+<button class="y" onclick="location.reload()">🔄 Pudhu Game</button>
+<p id="hint"></p>
+<p id="result"></p>
+<br><a href="index.html">⬅ Back to Portfolio</a>
+</div>
+<script>
+let secret=Math.floor(Math.random()*100)+1, tries=0;
+function check(){
+let g=+document.getElementById('num').value;
+if(!g){ alert('Number ah podu da!'); return; }
+tries++; document.getElementById('try').innerText='Attempts: '+tries+' / 10';
+if(g===secret){ document.getElementById('result').innerHTML='<h2>🎉 Correct da! '+secret+' dhan! Nee '+tries+' try la kandupudichitta!</h2>'; document.getElementById('hint').innerText=''; }
+else if(tries>=10){ document.getElementById('result').innerHTML='<h2>😢 Game Over! Number: '+secret+'</h2>'; }
+else if(g<secret){ document.getElementById('hint').innerText='⬆️ Periya Number! Mela po!'; }
+else{ document.getElementById('hint').innerText='⬇️ Chinna Number! Keezha po!'; }
+document.getElementById('num').value='';
+}
+</script></body></html>
