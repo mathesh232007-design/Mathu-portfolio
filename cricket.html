@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cricket Game - Mathesh</title>
+<style>
+body{font-family:Arial;background:#0f5132;color:white;text-align:center;padding:15px}
+.card{background:white;color:black;border-radius:15px;padding:15px;max-width:400px;margin:auto}
+button{padding:12px 15px;margin:5px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.b1{background:#ffc107}.b2{background:#28a745;color:white}.b3{background:#dc3545;color:white}
+.score{font-size:22px;font-weight:bold}
+a{color:#0f5132;font-weight:bold;text-decoration:none}
+</style></head>
+<body>
+<h1>🏏 Hand Cricket</h1>
+<p>Mathesh Cricket Game - V1.0</p>
+<div class="card">
+<div id="tossDiv">
+<h3>Toss - Head / Tail?</h3>
+<button class="b1" onclick="toss('Head')">Head</button>
+<button class="b1" onclick="toss('Tail')">Tail</button>
+</div>
+<div id="choiceDiv" style="display:none">
+<h3>Toss Win! Enna pannuva?</h3>
+<button class="b2" onclick="startGame('bat')">🏏 Batting</button>
+<button class="b3" onclick="startGame('bowl')">⚾ Bowling</button>
+</div>
+<div id="gameDiv" style="display:none">
+<div class="score" id="score">You: 0/0 | Comp: 0/0</div>
+<p id="msg">Un Number ah Choose pannu!</p>
+<p id="target"></p>
+<button class="b1" onclick="play(1)">1</button>
+<button class="b1" onclick="play(2)">2</button>
+<button class="b1" onclick="play(3)">3</button><br>
+<button class="b1" onclick="play(4)">4</button>
+<button class="b1" onclick="play(6)">6</button>
+<button class="b1" onclick="play(0)">0</button><br><br>
+<button class="b2" onclick="location.reload()">🔄 Pudhu Game</button>
+</div>
+<p id="result"></p>
+<br><a href="index.html">⬅ Back to Portfolio</a>
+</div>
+<script>
+let myScore=0, compScore=0, myWk=0, compWk=0, inning=1, myBat=true, over=0;
+function toss(c){
+let t=Math.random()<0.5?'Head':'Tail';
+if(c===t){ document.getElementById('tossDiv').style.display='none'; document.getElementById('choiceDiv').style.display='block'; }
+else{ alert('Toss Lose! Computer Batting choose panniduchu!'); startGame('bowl'); }
+}
+function startGame(ch){
+document.getElementById('tossDiv').style.display='none';
+document.getElementById('choiceDiv').style.display='none';
+document.getElementById('gameDiv').style.display='block';
+myBat=(ch==='bat');
+update();
+}
+function play(n){
+let c=Math.floor(Math.random()*7);
+let msg='';
+if(myBat){
+if(n===c){ myWk++; msg='OUT! Computer '+c+' potuchu!'; if(myWk>=2){ inning=2; myBat=false; msg+=' Innings Over! Ippo Nee Bowling!'; } }
+else{ myScore+=n; msg='Nee '+n+' | Comp '+c+' - Run '+n+'!'; if(inning===2 && myScore>compScore){ endGame('Nee Jeyichitta! 🏆'); return; } }
+}else{
+if(n===c){ compWk++; msg='Comp OUT! Nee '+n+' pota!'; if(compWk>=2){ if(inning===1){ inning=2; myBat=true; msg+=' Innings Over! Ippo Nee Batting! Target: '+(compScore+1); } else { endGame(myScore>compScore?'Nee Jeyichitta! 🏆':'Computer Jeyichiduchu!'); return; } } }
+else{ compScore+=n; msg='Comp '+n+' | Nee '+c+' - Comp ku '+n+' Run!'; if(inning===2 && compScore>myScore){ endGame('Computer Jeyichiduchu! 😢'); return; } }
+}
+document.getElementById('msg').innerText=msg;
+if(inning===2) document.getElementById('target').innerText='Target: '+(myBat?compScore+1:myScore+1);
+update();
+}
+function update(){ document.getElementById('score').innerText='You: '+myScore+'/'+myWk+' | Comp: '+compScore+'/'+compWk; }
+function endGame(t){ document.getElementById('result').innerHTML='<h2>'+t+'</h2>'; document.getElementById('gameDiv').style.display='none'; }
+</script></body></html>
