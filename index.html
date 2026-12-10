@@ -3,89 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathesh - Coder</title>
+<title>Mathesh - Portfolio</title>
 <style>
 *{box-sizing:border-box;font-family:Arial;margin:0;padding:0}
-body{background:#0f172a;color:white;text-align:center}
-.hero{padding:50px 15px;background:linear-gradient(135deg,#16a34a,#2563eb)}
-.hero h1{font-size:45px} .hero p{font-size:18px;margin:10px;opacity:0.9}
-.btn{display:inline-block;background:white;color:#000;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold;margin:10px}
-.card{background:#1e293b;margin:15px;padding:20px;border-radius:15px;text-align:left}
-.card h2{color:#22c55e;margin-bottom:10px}
-.skill{display:inline-block;background:#334155;padding:8px 14px;border-radius:20px;margin:5px;font-weight:bold}
-.project{background:#334155;padding:15px;border-radius:12px;margin:10px 0}
-.project b{font-size:18px;color:#facc15}
-.project p{opacity:0.85;margin:5px 0}
-.project a{color:#60a5fa;text-decoration:none;font-weight:bold}
-.footer{padding:20px;opacity:0.7;font-size:14px}
+body{background:#0f172a;color:white;padding:15px}
+.header{text-align:center;padding:30px 10px;background:linear-gradient(135deg,#2563eb,#16a34a);border-radius:20px;margin-bottom:15px}
+.header h1{font-size:32px}
+.header p{opacity:.9;margin-top:8px;font-size:16px}
+.badge{background:white;color:#000;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold;display:inline-block;margin-top:10px}
+.card{background:#1e293b;padding:18px;border-radius:15px;margin-bottom:15px}
+.card h3{margin-bottom:8px}
+.card p{opacity:.85;line-height:1.5;font-size:14px}
+.btn{display:block;background:#2563eb;color:white;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px}
+.btn-green{background:#16a34a}
+.btn-orange{background:#f97316}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.skills span{background:#334155;padding:6px 12px;border-radius:20px;font-size:13px}
+.footer{text-align:center;opacity:.6;font-size:13px;padding:15px}
 </style>
 </head>
 <body>
 
-<div class="hero">
-<div style="font-size:70px">👨‍💻</div>
-<h1>Hi, Naan MATHESH!</h1>
-<p>Junior Coder | Cuddalore, Tamil Nadu</p>
-<p>Naan Website & App pannuven! Kadai ku Billing App la irundhu Game varaikkum!</p>
-<a class="btn" href="#projects">👇 En Projects Paaru</a>
-<a class="btn" style="background:#facc15" href="https://wa.me/919000000000">💬 WhatsApp</a>
+<div class="header">
+<h1>👋 Hi, Naan Mathesh!</h1>
+<p>Kadai App Developer | Web Developer | Cuddalore, Tamil Nadu</p>
+<span class="badge">🔥 V4 Ready!</span>
+</div>
+
+<div class="card" style="border:2px solid #16a34a">
+<h3>🛒 Kadai App V4 - Latest Project 🔥</h3>
+<p><b>Full Kadai Management App!</b><br>
+✅ Login (mathesh / 1234)<br>
+✅ Stock Add + Bill Potta Auto Kuraiyum<br>
+✅ Bill - Cash + Kadan<br>
+✅ Kadan List + Vasool Button + Delete<br>
+✅ No Undefined - Clean Data</p>
+<div class="skills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span></div>
+<a class="btn btn-green" href="kadai-v4.html">🚀 V4 Open Pannu</a>
+<a class="btn" href="kadai-V3.html">📦 V3 Paaru</a>
 </div>
 
 <div class="card">
-<h2>⚡ Enakku Theriyum Skills</h2>
-<span class="skill">HTML</span>
-<span class="skill">CSS</span>
-<span class="skill">JavaScript</span>
-<span class="skill">Python</span>
-<span class="skill">GitHub</span>
-<span class="skill">Database</span>
-</div>
-
-<div class="card" id="projects">
-<h2>🚀 En Projects</h2>
-
-<div class="project">
-<b>🏪 1. MATHESH KADAI APP - V1</b>
-<p>Kadai ku full Billing App! Bill podalam, Stock paakalam, Kadan note pannalam, Report paakalam!</p>
-<p>Features: Bill + Stock + Search + Kadan + Report!</p>
-<a href="kadai.html">➡️ Live Demo Paaru</a><br>
-<a href="https://github.com/mathesh232007-design/Mathu-portfolio" style="color:#facc15;">📂 Code Paaru</a>
-</div>
-
-<div class="project">
-<b>🏪 2. KADAI APP V2 - DATABASE + LOGIN</b>
-<p>Login panni Bill poda mudiyum! Porul, Rate, Qty potta Total auto ah varum! Bill ellam Database la Save aagum, Phone off pannalum pogadhu!</p>
-<p>Features: Login + Database + Qty + Total!</p>
-<a href="kadai-v2.html">➡️ Live Demo Paaru</a><br>
-<a href="https://github.com/mathesh232007-design/Mathu-portfolio" style="color:#facc15;">📂 Code Paaru</a>
-</div>
-
-<div class="project">
-<b>🏏 3. Cricket Game</b>
-<p>JavaScript la panna Cricket Game! Score, Wicket ellam irukku!</p>
-<a href="cricket.html">➡️ Play Pannu</a>
-</div>
-
-<div class="project">
-<b>🐍 4. Snake Game</b>
-<p>Classic Snake Game! Keyboard la vilayadalam!</p>
-<a href="#">➡️ Play Pannu</a>
-</div>
-
-<div class="project">
-<b>🎯 5. Number Guessing Game</b>
-<p>Computer nenaikira number ah kandupidi!</p>
-<a href="#">➡️ Play Pannu</a>
-</div>
+<h3>💻 En Skills</h3>
+<div class="skills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span><span>Mobile App Design</span></div>
 </div>
 
 <div class="card">
-<h2>📞 Enna Contact Pannu</h2>
-<p>Naan ungalukku Website / Kadai App panni tharen!</p>
-<p style="margin-top:10px">📍 Cuddalore, Tamil Nadu<br>💬 WhatsApp: Unga number ah inga podu da!<br>📧 Email: mathesh.coder@gmail.com</p>
+<h3>📱 En Projects</h3>
+<p><b>1. Kadai App V4</b> - Stock + Bill + Kadan Vasool<br>
+<b>2. Kadai App V3</b> - Stock Auto Kuraiyum Version<br>
+<b>3. Portfolio Website</b> - Nee ippo paakkuradhu!</p>
+<a class="btn btn-orange" href="kadai-v4.html">🛒 Kadai App Try Pannu</a>
 </div>
 
-<div class="footer">Made with ❤️ by Mathesh | V2.0 - 2026</div>
+<div class="card">
+<h3>📞 Contact</h3>
+<p>📍 Cuddalore, Tamil Nadu, India<br>
+💼 GitHub: mathesh232007-design<br>
+🚀 Open to Work - Web Projects!</p>
+</div>
+
+<div class="footer>Made with ❤️ by Mathesh | 2026</div>
 
 </body>
 </html>
