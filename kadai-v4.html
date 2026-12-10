@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kadai App V4 - No Undefined</title>
+<style>
+*{box-sizing:border-box;font-family:Arial} body{background:#0f172a;color:white;margin:0;padding:12px}
+.card{background:#1e293b;padding:15px;border-radius:15px;margin-bottom:12px}
+input,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none;font-size:16px}
+input{color:#000} button{background:#2563eb;color:white;font-weight:bold;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;background:#334155;padding:10px;border-radius:10px;margin:6px 0}
+.green{background:#16a34a}.red{background:#ef4444}.orange{background:#f97316}
+.smallBtn{width:auto;padding:6px 10px;font-size:13px;margin-left:5px}
+h2{margin:5px 0}
+</style>
+</head>
+<body>
+<div id="loginBox" class="card">
+<h2>🔐 Kadai Login V4</h2>
+<input id="u" placeholder="Username - mathesh">
+<input id="p" type="password" placeholder="Password - 1234">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="app" style="display:none">
+<div class="card"><h2>📦 Stock</h2>
+<input id="sName" placeholder="Porul Peru">
+<input id="sQty" type="number" placeholder="Stock Qty">
+<button onclick="addStock()">+ Stock Add Pannu</button>
+<div id="stockList"></div></div>
+
+<div class="card"><h2>🧾 Bill Podu</h2>
+<input id="kName" placeholder="Kadan na - Yaar Peru? (Cash na kaali vidu)">
+<input id="bName" placeholder="Porul Peru">
+<input id="bQty" type="number" placeholder="Qty">
+<input id="bPrice" type="number" placeholder="Price - 1 Qty Viliai">
+<button class="green" onclick="bill(false)">✅ Bill Podu - Cash</button>
+<button class="orange" onclick="bill(true)">📒 Kadan la Podu</button>
+<div id="billList"></div>
+<h3 id="total">Total Sales: ₹0</h3></div>
+
+<div class="card"><h2>📒 Kadan List - Vasool</h2>
+<div id="kadanList"></div>
+<button class="red" onclick="clearAll()">🗑️ Ellam Clear</button></div>
+</div>
+
+<script>
+let stock = JSON.parse(localStorage.getItem('stock')||'{"biscuit":50,"rice":55,"milk":40,"breash":30,"oil":20,"tea powder":50,"masala":30}');
+let bills = JSON.parse(localStorage.getItem('bills')||'[]');
+let rawKadan = JSON.parse(localStorage.getItem('kadan')||'[]');
+// V4 FIX: Undefined / Kettupona Data ah Auto Clean pannu
+let kadan = rawKadan.filter(k=>{
+  if(!k) return false;
+  if(typeof k === 'string') return k!=='undefined' && !k.includes('undefined');
+  return k.name && k.name!=='undefined' && k.amt!==undefined && k.amt!=='undefined';
+}).map(k=> typeof k==='string' ? {name:'Pazhaya Kadan', item:k, amt:0, date:''} : k);
+let total = Number(localStorage.getItem('total')||0);
+function save(){localStorage.setItem('stock',JSON.stringify(stock));localStorage.setItem('bills',JSON.stringify(bills));localStorage.setItem('kadan',JSON.stringify(kadan));localStorage.setItem('total',total);render();}
+function login(){if(u.value=='mathesh'&&p.value=='1234'){loginBox.style.display='none';app.style.display='block';render();}else alert('Wrong Login!');}
+function addStock(){let n=sName.value.toLowerCase().trim();if(!n)return;stock[n]=(stock[n]||0)+Number(sQty.value||0);sName.value='';sQty.value='';save();}
+function bill(isKadan){
+ let n=bName.value.toLowerCase().trim();let q=Number(bQty.value);let pr=Number(bPrice.value);
+ if(!n||!q||!pr)return alert('Ellam Fill pannu da!');
+ if((stock[n]||0)<q)return alert(n+' Stock illa! Stock: '+(stock[n]||0));
+ stock[n]-=q;
+ let amt=q*pr; total+=amt;
+ bills.push(n+' x '+q+' = ₹'+amt);
+ if(isKadan){let kn=kName.value.trim()||'Theriyala';kadan.push({name:kn,item:n+' x '+q,amt:amt,date:new Date().toLocaleString()});}
+ bName.value='';bQty.value='';bPrice.value='';kName.value='';save();alert('Success! Stock Kurainchiduchu!');
+}
+function vasool(i){ if(confirm(kadan[i].name+' Kasu Kuduthutara?')){ kadan.splice(i,1); save(); } }
+function delKadan(i){ if(confirm('Delete pannava?')){ kadan.splice(i,1); save(); } }
+function clearAll(){if(confirm('Ellam Azhikkava?')){localStorage.clear();location.reload();}}
+function render(){
+ stockList.innerHTML=Object.entries(stock).map(([k,v])=>`<div class="row"><span>${k}</span><b>Stock: ${v}</b></div>`).join('');
+ billList.innerHTML=bills.map(b=>`<div class="row"><span>${b}</span></div>`).join('');
+ if(kadan.length===0) kadanList.innerHTML='<p style="text-align:center;opacity:.7">Kadan Illa - Super!</p>';
+ else kadanList.innerHTML=kadan.map((k,i)=>`<div class="row"><span><b>${k.name}</b><br><small>${k.item} - ${k.date}</small></span><span><b>₹${k.amt}</b><br><button class="smallBtn green" onclick="vasool(${i})">✅ Vasool</button><button class="smallBtn red" onclick="delKadan(${i})">❌</button></span></div>`).join('');
+ document.getElementById('total').innerText='Total Sales: ₹'+total;
+}
+render();
+</script>
+</body>
+</html>
