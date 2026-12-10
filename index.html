@@ -2,73 +2,90 @@
 <html lang="ta">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mathesh - Coder</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}
-body{background:#0f172a;color:white;text-align:center;margin:0;padding:0}
-.hero{padding:50px 15px;background:linear-gradient(135deg,#0f172a,#1e293b)}
-.hero h1{font-size:38px}
-.hero p{font-size:18px;opacity:0.9}
-.btn{display:inline-block;background:white;color:black;padding:12px 20px;border-radius:25px;font-weight:bold;text-decoration:none;margin:5px}
-.card{background:#1e293b;margin:15px;padding:20px;border-radius:15px;text-align:left;max-width:500px;margin-left:auto;margin-right:auto}
+*{box-sizing:border-box;font-family:Arial;margin:0;padding:0}
+body{background:#0f172a;color:white;text-align:center}
+.hero{padding:50px 15px;background:linear-gradient(135deg,#16a34a,#2563eb)}
+.hero h1{font-size:45px} .hero p{font-size:18px;margin:10px;opacity:0.9}
+.btn{display:inline-block;background:white;color:#000;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold;margin:10px}
+.card{background:#1e293b;margin:15px;padding:20px;border-radius:15px;text-align:left}
 .card h2{color:#22c55e;margin-bottom:10px}
-.skill{display:inline-block;background:#334155;padding:8px 15px;border-radius:20px;margin:5px}
-.project{background:#334155;padding:15px;border-radius:12px;margin:12px 0}
+.skill{display:inline-block;background:#334155;padding:8px 14px;border-radius:20px;margin:5px;font-weight:bold}
+.project{background:#334155;padding:15px;border-radius:12px;margin:10px 0}
 .project b{font-size:18px;color:#facc15}
-.linkbtn{background:#22c55e;color:white;border:0;padding:10px 15px;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer}
-input,textarea{width:100%;padding:10px;margin:5px 0;border-radius:10px;border:0}
+.project p{opacity:0.85;margin:5px 0}
+.project a{color:#60a5fa;text-decoration:none;font-weight:bold}
+.footer{padding:20px;opacity:0.7;font-size:14px}
 </style>
 </head>
 <body>
+
 <div class="hero">
-<h1>Vanakkam! Naan Mathesh 👋</h1>
-<p>Coder | Game Developer | Future Software Engineer</p>
-<a class="btn" href="#projects">Projects Paaru ↓</a>
-<a class="btn" href="https://wa.me/919999999999">WhatsApp</a>
+<div style="font-size:70px">👨‍💻</div>
+<h1>Hi, Naan MATHESH!</h1>
+<p>Junior Coder | Cuddalore, Tamil Nadu</p>
+<p>Naan Website & App pannuven! Kadai ku Billing App la irundhu Game varaikkum!</p>
+<a class="btn" href="#projects">👇 En Projects Paaru</a>
+<a class="btn" style="background:#facc15" href="https://wa.me/919000000000">💬 WhatsApp</a>
 </div>
 
 <div class="card">
-<h2>About Me</h2>
-<p>Naan Cuddalore la irundhu code kathukitu irukken. HTML, CSS, JavaScript la Games & Apps seiren!</p>
-</div>
-
-<div class="card">
-<h2>Skills</h2>
-<span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">GitHub</span>
+<h2>⚡ Enakku Theriyum Skills</h2>
+<span class="skill">HTML</span>
+<span class="skill">CSS</span>
+<span class="skill">JavaScript</span>
+<span class="skill">Python</span>
+<span class="skill">GitHub</span>
+<span class="skill">Database</span>
 </div>
 
 <div class="card" id="projects">
-<h2>My Projects</h2>
+<h2>🚀 En Projects</h2>
 
 <div class="project">
-<b>🛒 Kadai App</b><p>Kadai Billing, Stock & Kadan App</p>
-<button class="linkbtn" onclick="window.location.href='kadai.html'">➡️ Live Demo Paaru</button>
-  <a href="https://github.com/mathesh232007-design/Mathu-portfolio" style="color:#facc15;">📂 Code Paaru</a>
+<b>🏪 1. MATHESH KADAI APP - V1</b>
+<p>Kadai ku full Billing App! Bill podalam, Stock paakalam, Kadan note pannalam, Report paakalam!</p>
+<p>Features: Bill + Stock + Search + Kadan + Report!</p>
+<a href="kadai.html">➡️ Live Demo Paaru</a><br>
+<a href="https://github.com/mathesh232007-design/Mathu-portfolio" style="color:#facc15;">📂 Code Paaru</a>
 </div>
 
 <div class="project">
-<b>🏏 Cricket Game</b><p>Hand Cricket - Computer ku ethira vilayadu!</p>
-<button class="linkbtn" onclick="window.location.href='cricket.html'">➡️ Live Demo Paaru</button>
+<b>🏪 2. KADAI APP V2 - DATABASE + LOGIN</b>
+<p>Login panni Bill poda mudiyum! Porul, Rate, Qty potta Total auto ah varum! Bill ellam Database la Save aagum, Phone off pannalum pogadhu!</p>
+<p>Features: Login + Database + Qty + Total!</p>
+<a href="kadai-v2.html">➡️ Live Demo Paaru</a><br>
+<a href="https://github.com/mathesh232007-design/Mathu-portfolio" style="color:#facc15;">📂 Code Paaru</a>
 </div>
 
 <div class="project">
-<b>🐍 Snake Game</b><p>Classic Snake Game - Food saapdu, Score eththu!</p>
-<button class="linkbtn" onclick="window.location.href='snake.html'">➡️ Live Demo Paaru</button>
+<b>🏏 3. Cricket Game</b>
+<p>JavaScript la panna Cricket Game! Score, Wicket ellam irukku!</p>
+<a href="cricket.html">➡️ Play Pannu</a>
 </div>
 
 <div class="project">
-<b>🎯 Number Game</b><p>Computer nenaikira number ah kandupidi!</p>
-<button class="linkbtn" onclick="window.location.href='number.html'">➡️ Play Pannu</button>
+<b>🐍 4. Snake Game</b>
+<p>Classic Snake Game! Keyboard la vilayadalam!</p>
+<a href="#">➡️ Play Pannu</a>
 </div>
 
+<div class="project">
+<b>🎯 5. Number Guessing Game</b>
+<p>Computer nenaikira number ah kandupidi!</p>
+<a href="#">➡️ Play Pannu</a>
+</div>
 </div>
 
 <div class="card">
-<h2>Contact</h2>
-<input placeholder="Unga Peru">
-<textarea placeholder="Message"></textarea>
-<button class="linkbtn" onclick="alert('Message Anuppitta! Nandri!')">Anuppu</button>
+<h2>📞 Enna Contact Pannu</h2>
+<p>Naan ungalukku Website / Kadai App panni tharen!</p>
+<p style="margin-top:10px">📍 Cuddalore, Tamil Nadu<br>💬 WhatsApp: Unga number ah inga podu da!<br>📧 Email: mathesh.coder@gmail.com</p>
 </div>
+
+<div class="footer">Made with ❤️ by Mathesh | V2.0 - 2026</div>
+
 </body>
 </html>
