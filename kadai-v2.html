@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kadai App V2 - Database</title>
+<style>*{box-sizing:border-box;font-family:Arial}body{background:#0f172a;color:#fff;padding:15px;margin:0}.card{background:#1e293b;padding:15px;border-radius:12px;margin:10px 0}input{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none}button{width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;margin:5px 0;cursor:pointer}.green{background:#16a34a;color:#fff}.item{background:#334155;padding:10px;border-radius:8px;margin:5px 0;display:flex;justify-content:space-between}</style></head>
+<body>
+<h1 style="text-align:center;color:#facc15">🏪 KADAI APP V2</h1>
+<p style="text-align:center;opacity:.8">Login + Database Project</p>
+
+<div class="card" id="loginBox">
+<h2>🔐 Owner Login</h2>
+<input id="user" placeholder="Username - mathesh">
+<input id="pass" type="password" placeholder="Password - 1234">
+<button class="green" onclick="login()">Login</button>
+<p style="font-size:13px;opacity:.7">Demo: mathesh / 1234</p>
+</div>
+
+<div class="card" id="appBox" style="display:none">
+<h2>🧾 Bill Podu - Database la Save Aagum!</h2>
+<input id="pname" placeholder="Porul - Ex: Rice">
+<input id="price" type="number" placeholder="Rate ₹">
+<button class="green" onclick="addBill()">+ Save to Database</button>
+<div id="list"></div>
+<h3 id="total">Total: ₹0</h3>
+<button style="background:#ef4444;color:#fff" onclick="clearAll()">🗑️ Database Clear</button>
+</div>
+
+<script>
+let bills = JSON.parse(localStorage.getItem('kadai_db') || '[]');
+function login(){
+  let u=document.getElementById('user').value;
+  let p=document.getElementById('pass').value;
+  if(u=='mathesh' && p=='1234'){
+    alert('Login Success da!');
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('appBox').style.display='block';
+    render();
+  } else { alert('Wrong Password da! mathesh / 1234 podu'); }
+}
+function addBill(){
+  let n=document.getElementById('pname').value;
+  let pr=+document.getElementById('price').value;
+  if(!n||!pr) return alert('Peru & Rate podu da!');
+  bills.push({n,pr,date:new Date().toLocaleString()});
+  localStorage.setItem('kadai_db', JSON.stringify(bills));
+  document.getElementById('pname').value=''; document.getElementById('price').value='';
+  render();
+}
+function render(){
+  let h='', t=0;
+  bills.forEach((b,i)=>{ t+=b.pr; h+=`<div class="item"><span><b>${b.n}</b><br><small>${b.date}</small></span><b>₹${b.pr}</b></div>` });
+  document.getElementById('list').innerHTML = h || 'Database empty!';
+  document.getElementById('total').innerText = 'Total: ₹'+t;
+}
+function clearAll(){ bills=[]; localStorage.removeItem('kadai_db'); render(); }
+render();
+</script>
+</body></html>
