@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kadai App V6 - Daily Report + Edit</title>
+<style>
+*{box-sizing:border-box;font-family:Arial} body{background:#0f172a;color:white;margin:0;padding:12px}
+.card{background:#1e293b;padding:15px;border-radius:15px;margin-bottom:12px}
+input,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none;font-size:16px}
+input{color:#000} button{background:#2563eb;color:white;font-weight:bold;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;background:#334155;padding:10px;border-radius:10px;margin:6px 0}
+.green{background:#16a34a}.red{background:#ef4444}.orange{background:#f97316}.wa{background:#25D366;color:#000}.purple{background:#7c3aed}
+.smallBtn{width:auto;padding:6px 10px;font-size:13px;margin-left:5px}
+h2{margin:5px 0}.big{background:linear-gradient(135deg,#7c3aed,#2563eb);padding:15px;border-radius:15px;text-align:center;margin-bottom:12px}
+.flex{display:flex;gap:10px}.flex div{flex:1;background:rgba(255,255,255,.15);padding:10px;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="loginBox" class="card">
+<h2>🔐 Kadai Login V6</h2>
+<input id="u" placeholder="Username - mathesh">
+<input id="p" type="password" placeholder="Password - 1234">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="app" style="display:none">
+<div class="big">
+<h2>📊 Innaiku Report - <span id="todayDate"></span></h2>
+<div class="flex">
+<div><small>Today Sales</small><h2 id="todaySales">₹0</h2></div>
+<div><small>Total Kadan</small><h2 id="totalKadanTop">₹0</h2></div>
+<div><small>Kadan Persons</small><h2 id="kadanCount">0</h2></div>
+</div>
+</div>
+
+<div class="card"><h2>📦 Stock - Edit / Delete</h2>
+<input id="sName" placeholder="Porul Peru">
+<input id="sQty" type="number" placeholder="Stock Qty">
+<button onclick="addStock()">+ Stock Add Pannu</button>
+<div id="stockList"></div></div>
+
+<div class="card"><h2>🧾 Bill Podu V6</h2>
+<input id="kName" placeholder="Kadan na - Yaar Peru?">
+<input id="kPhone" placeholder="Phone - Ex: 9876543210">
+<input id="bName" placeholder="Porul Peru">
+<input id="bQty" type="number" placeholder="Qty">
+<input id="bPrice" type="number" placeholder="Price - 1 Qty Viliai">
+<button class="green" onclick="bill(false)">✅ Bill Podu - Cash</button>
+<button class="orange" onclick="bill(true)">📒 Kadan la Podu</button>
+<button class="wa" onclick="sendWhatsApp()">📱 WhatsApp la Bill Anuppu</button>
+<div id="billList"></div>
+<h3 id="total">Total Sales (Ellam): ₹0</h3></div>
+
+<div class="card"><h2>📒 Kadan List - Date + Phone</h2>
+<input id="searchKadan" placeholder="🔍 Peru Thedu" oninput="render()">
+<div id="kadanList"></div>
+<button class="red" onclick="clearAll()">🗑️ Ellam Clear</button></div>
+</div>
+
+<script>
+let stock = JSON.parse(localStorage.getItem('v6_stock')||'{"biscuit":50,"rice":55,"milk":40,"breash":30,"oil":20,"tea powder":50,"masala":30}');
+let bills = JSON.parse(localStorage.getItem('v6_bills')||'[]');
+let kadan = JSON.parse(localStorage.getItem('v6_kadan')||'[]');
+let total = Number(localStorage.getItem('v6_total')||0);
+let todaySales = Number(localStorage.getItem('v6_todaySales')||0);
+let todayKey = new Date().toDateString();
+if(localStorage.getItem('v6_todayKey')!==todayKey){ todaySales=0; localStorage.setItem('v6_todayKey',todayKey); localStorage.setItem('v6_todaySales',0); }
+let lastBill='';
+function save(){localStorage.setItem('v6_stock',JSON.stringify(stock));localStorage.setItem('v6_bills',JSON.stringify(bills));localStorage.setItem('v6_kadan',JSON.stringify(kadan));localStorage.setItem('v6_total',total);localStorage.setItem('v6_todaySales',todaySales);render();}
+function login(){if(u.value=='mathesh'&&p.value=='1234'){loginBox.style.display='none';app.style.display='block';render();}else alert('Wrong Login!');}
+function addStock(){let n=sName.value.toLowerCase().trim();if(!n)return;stock[n]=(stock[n]||0)+Number(sQty.value||0);sName.value='';sQty.value='';save();}
+function editStock(k){ let nv=prompt(k+' - Pudhu Stock Qty enna?',stock[k]); if(nv!==null&&nv!==''){stock[k]=Number(nv);save();} }
+function delStock(k){ if(confirm(k+' ah Delete pannava?')){delete stock[k];save();} }
+function bill(isKadan){
+ let n=bName.value.toLowerCase().trim();let q=Number(bQty.value);let pr=Number(bPrice.value);
+ if(!n||!q||!pr)return alert('Ellam Fill pannu da!');
+ if((stock[n]||0)<q)return alert(n+' Stock illa! Stock: '+(stock[n]||0));
+ stock[n]-=q; let amt=q*pr; total+=amt; todaySales+=amt;
+ let d=new Date().toLocaleString();
+ bills.push({text:n+' x '+q+' = ₹'+amt, date:d});
+ lastBill='🧾 *MATHESH KADAI BILL*%0A%0A'+n+' x '+q+' = ₹'+amt+'%0A%0ATotal: ₹'+amt+'%0A%0ANandri! 🙏';
+ if(isKadan){let kn=kName.value.trim()||'Theriyala';let ph=kPhone.value.trim();kadan.push({name:kn,phone:ph,item:n+' x '+q,amt:amt,date:d});}
+ bName.value='';bQty.value='';bPrice.value='';save();alert('Success!');
+}
+function sendWhatsApp(){ let ph=kPhone.value.trim(); if(!lastBill) return alert('Mudhal la Bill Podu da!'); if(!ph) return alert('Phone Number Podu da!'); window.open('https://wa.me/91'+ph+'?text='+lastBill,'_blank'); }
+function getFiltered(){ let s=(document.getElementById('searchKadan')?.value||'').toLowerCase(); if(!s) return kadan; return kadan.filter(k=>k.name.toLowerCase().includes(s)); }
+function vasool(i){ let list=getFiltered(); let idx=kadan.indexOf(list[i]); if(confirm(kadan[idx].name+' Kasu Kuduthutara?')){kadan.splice(idx,1);save();} }
+function delKadan(i){ let list=getFiltered(); let idx=kadan.indexOf(list[i]); if(confirm('Delete pannava?')){kadan.splice(idx,1);save();} }
+function clearAll(){if(confirm('Ellam Azhikkava?')){['v6_stock','v6_bills','v6_kadan','v6_total','v6_todaySales'].forEach(k=>localStorage.removeItem(k));location.reload();}}
+function render(){
+ document.getElementById('todayDate').innerText=new Date().toLocaleDateString('ta-IN');
+ stockList.innerHTML=Object.entries(stock).map(([k,v])=>`<div class="row"><span><b>${k}</b> - Stock: ${v}</span><span><button class="smallBtn orange" onclick="editStock('${k}')">✏️ Edit</button><button class="smallBtn red" onclick="delStock('${k}')">❌</button></span></div>`).join('');
+ billList.innerHTML=bills.map(b=>`<div class="row"><span>${typeof b==='string'?b:b.text}<br><small>${b.date||''}</small></span></div>`).join('');
+ let totalK=kadan.reduce((s,k)=>s+Number(k.amt||0),0);
+ document.getElementById('totalKadanTop').innerText='₹'+totalK;
+ document.getElementById('kadanCount').innerText=kadan.length;
+ document.getElementById('todaySales').innerText='₹'+todaySales;
+ let list=getFiltered();
+ if(list.length===0) kadanList.innerHTML='<p style="text-align:center;opacity:.7">Kadan Illa - Super!</p>';
+ else kadanList.innerHTML=list.map((k,i)=>`<div class="row"><span><b>${k.name}</b> 📞 ${k.phone||''}<br><small>${k.item}<br>${k.date}</small></span><span><b>₹${k.amt}</b><br><button class="smallBtn green" onclick="vasool(${i})">✅ Vasool</button><button class="smallBtn red" onclick="delKadan(${i})">❌</button></span></div>`).join('');
+ document.getElementById('total').innerText='Total Sales (Ellam): ₹'+total;
+}
+render();
+</script>
+</body>
+</html>
