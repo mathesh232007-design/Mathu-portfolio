@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games Hub V7 - Mathesh</title>
+<style>
+*{box-sizing:border-box;font-family:Arial} body{background:#0f172a;color:white;margin:0;padding:12px;text-align:center}
+.card{background:#1e293b;padding:15px;border-radius:15px;margin-bottom:12px}
+button{padding:12px 16px;margin:5px;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;background:#2563eb;color:white}
+.green{background:#16a34a}.orange{background:#f97316}.purple{background:#7c3aed}.red{background:#ef4444}
+canvas{background:#000;border-radius:10px;max-width:100%}
+input{padding:12px;border-radius:10px;border:none;width:80%;font-size:16px;margin:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:10px auto}
+.mcard{background:#334155;height:70px;display:flex;align-items:center;justify-content:center;font-size:28px;border-radius:10px;cursor:pointer}
+.tabBtn{width:30%}
+</style>
+</head>
+<body>
+<h1>🎮 Games Hub V7</h1>
+<p>Mathesh Games - V7</p>
+
+<button class="tabBtn green" onclick="show('snakeBox')">🐍 Snake</button>
+<button class="tabBtn purple" onclick="show('memoryBox')">🧠 Memory</button>
+<button class="tabBtn orange" onclick="show('numberBox')">🔢 Number</button>
+
+<!-- SNAKE -->
+<div id="snakeBox" class="card">
+<h2>🐍 Snake Game</h2>
+<h3>Score: <span id="sScore">0</span></h3>
+<canvas id="game" width="300" height="300"></canvas><br>
+<button onclick="changeDir('up')">⬆️</button><br>
+<button onclick="changeDir('left')">⬅️</button>
+<button onclick="changeDir('down')">⬇️</button>
+<button onclick="changeDir('right')">➡️</button><br>
+<button class="green" onclick="startSnake()">▶️ Start / Restart</button>
+</div>
+
+<!-- MEMORY -->
+<div id="memoryBox" class="card" style="display:none">
+<h2>🧠 Memory Match</h2>
+<h3>Moves: <span id="moves">0</span> | Matched: <span id="matched">0</span>/8</h3>
+<div class="grid" id="memGrid"></div>
+<button class="purple" onclick="startMemory()">🔄 Pudhu Game</button>
+</div>
+
+<!-- NUMBER -->
+<div id="numberBox" class="card" style="display:none">
+<h2>🔢 Number Guess - 1 to 100</h2>
+<h3 id="numMsg">1-100 la oru Number ah nenachirukken!</h3>
+<input id="numInput" type="number" placeholder="Number ah Podu">
+<button class="orange" onclick="guessNum()">Guess Pannu!</button>
+<p>Attempts: <span id="attempts">0</span></p>
+<button class="green" onclick="resetNum()">🔄 Pudhu Number</button>
+</div>
+
+<a href="index.html"><button>⬅️ Portfolio ku Po</button></a>
+
+<script>
+function show(id){['snakeBox','memoryBox','numberBox'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';}
+// SNAKE
+let cv=document.getElementById('game'),ctx=cv.getContext('2d'),snake,food,dir,nextDir,score,interval;
+function startSnake(){snake=[{x:150,y:150},{x:130,y:150}];dir='right';nextDir='right';score=0;document.getElementById('sScore').innerText=0;placeFood();clearInterval(interval);interval=setInterval(draw,130);}
+function placeFood(){food={x:Math.floor(Math.random()*15)*20,y:Math.floor(Math.random()*15)*20};}
+function changeDir(d){if((d==='up'&&dir!=='down')||(d==='down'&&dir!=='up')||(d==='left'&&dir!=='right')||(d==='right'&&dir!=='left'))nextDir=d;}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowUp')changeDir('up');if(e.key==='ArrowDown')changeDir('down');if(e.key==='ArrowLeft')changeDir('left');if(e.key==='ArrowRight')changeDir('right');});
+function draw(){dir=nextDir;let head={...snake[0]};if(dir==='up')head.y-=20;if(dir==='down')head.y+=20;if(dir==='left')head.x-=20;if(dir==='right')head.x+=20;
+if(head.x<0||head.y<0||head.x>=300||head.y>=300||snake.some(s=>s.x===head.x&&s.y===head.y)){clearInterval(interval);alert('Game Over! Score: '+score);return;}
+snake.unshift(head);if(head.x===food.x&&head.y===food.y){score+=10;document.getElementById('sScore').innerText=score;placeFood();}else snake.pop();
+ctx.fillStyle='#000';ctx.fillRect(0,0,300,300);ctx.fillStyle='#ef4444';ctx.fillRect(food.x,food.y,20,20);ctx.fillStyle='#16a34a';snake.forEach(s=>ctx.fillRect(s.x,s.y,20,20));}
+startSnake();
+// MEMORY
+let emojis=['🍎','🍎','🍌','🍌','🍇','🍇','🍓','🍓','🥭','🥭','🍍','🍍','🥝','🥝','🍉','🍉'],first=null,lock=false,moves=0,matched=0;
+function startMemory(){moves=0;matched=0;first=null;lock=false;document.getElementById('moves').innerText=0;document.getElementById('matched').innerText=0;let arr=[...emojis].sort(()=>Math.random()-0.5);document.getElementById('memGrid').innerHTML=arr.map((e,i)=>`<div class="mcard" data-i="${i}" data-e="${e}" onclick="flip(this)">❓</div>`).join('');}
+function flip(el){if(lock||el.innerText!=='❓')return;el.innerText=el.dataset.e;if(!first){first=el;return;}moves++;document.getElementById('moves').innerText=moves;if(first.dataset.e===el.dataset.e){matched++;document.getElementById('matched').innerText=matched;first=null;if(matched===8)alert('Super! Memory Win! Moves: '+moves);}else{lock=true;let f=first;first=null;setTimeout(()=>{f.innerText='❓';el.innerText='❓';lock=false;},700);}}
+startMemory();
+// NUMBER
+let secret=Math.floor(Math.random()*100)+1,att=0;
+function guessNum(){let g=Number(document.getElementById('numInput').value);if(!g)return;att++;document.getElementById('attempts').innerText=att;if(g===secret){document.getElementById('numMsg').innerText='🎉 Correct! Number '+secret+'! Attempts: '+att;}else if(g<secret)document.getElementById('numMsg').innerText='⬆️ Periya Number Podu!';else document.getElementById('numMsg').innerText='⬇️ Chinna Number Podu!';document.getElementById('numInput').value='';}
+function resetNum(){secret=Math.floor(Math.random()*100)+1;att=0;document.getElementById('attempts').innerText=0;document.getElementById('numMsg').innerText='Pudhu Number Ready! 1-100 la Guess pannu!';}
+</script>
+</body>
+</html>
