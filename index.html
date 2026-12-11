@@ -1,63 +1,107 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathesh - Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathesh - Developer Portfolio</title>
 <style>
-*{box-sizing:border-box;font-family:Arial;margin:0;padding:0}
-body{background:#0f172a;color:white;padding:15px}
-.header{text-align:center;padding:30px 10px;background:linear-gradient(135deg,#f97316,#ef4444,#7c3aed);border-radius:20px;margin-bottom:15px}
-.header h1{font-size:32px}
-.header p{opacity:.9;margin-top:8px;font-size:16px}
-.badge{background:white;color:#000;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold;display:inline-block;margin-top:10px}
-.card{background:#1e293b;padding:18px;border-radius:15px;margin-bottom:15px}
-.card h3{margin-bottom:8px}
-.card p{opacity:.85;line-height:1.5;font-size:14px}
-.btn{display:block;background:#2563eb;color:white;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px}
-.btn-orange{background:#f97316}.btn-green{background:#16a34a}
-.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.skills span{background:#334155;padding:6px 12px;border-radius:20px;font-size:13px}
-.footer{text-align:center;opacity:.6;font-size:13px;padding:15px}
+*{box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{margin:0;background:#fffbeb}
+.header{background:linear-gradient(135deg,#111827,#f59e0b);color:white;text-align:center;padding:40px 16px 50px;border-radius:0 0 32px 32px}
+.avatar{width:100px;height:100px;background:#fbbf24;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:50px;margin:0 auto 12px;border:4px solid white}
+.header h1{margin:0;font-size:36px}.header h1 span{color:#fde68a}
+.header p{opacity:.9;margin:8px 0}
+.badge{display:inline-block;background:white;color:#111827;padding:6px 14px;border-radius:20px;font-weight:800;font-size:13px;margin:4px}
+.wrap{max-width:600px;margin:-20px auto 0;padding:0 14px 30px}
+.card{background:white;border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+.card h2{margin:0 0 10px}
+.skill{display:inline-block;background:#fef3c7;color:#92400e;padding:8px 14px;border-radius:20px;font-weight:700;margin:4px;font-size:14px}
+.project{border:2px solid #fde68a;border-radius:18px;padding:16px;margin-top:12px;background:#fffbeb}
+.project h3{margin:0;font-size:22px}
+.project p{color:#475569}
+.tag{display:inline-block;background:#111827;color:#fbbf24;padding:5px 10px;border-radius:12px;font-size:12px;font-weight:700;margin:2px}
+.btn{display:block;text-align:center;padding:15px;border-radius:14px;font-weight:800;text-decoration:none;margin-top:12px;font-size:16px}
+.btn-live{background:#16a34a;color:white}
+.btn-wa{background:#22c55e;color:white}
+.btn-git{background:#111827;color:#fbbf24}
+ul{line-height:1.8;color:#334155}
 </style>
 </head>
 <body>
 
 <div class="header">
-<h1>👋 Hi, Naan Mathesh!</h1>
-<p>Games Developer | Cuddalore, Tamil Nadu</p>
-<span class="badge">🔥 V7 Games Ready!</span>
+<div class="avatar">👨‍💻</div>
+<h1>MATHESH <span>SHOP</span></h1>
+<h1 style="font-size:22px;margin-top:6px">Hi, Naan Mathesh 👋</h1>
+<p>Front-End Developer • Cuddalore, Tamil Nadu</p>
+<p>HTML • CSS • JavaScript • React Kattrukittu Irukken</p>
+<div>
+<span class="badge">💻 2+ Projects</span>
+<span class="badge">🔥 Live Projects</span>
+<span class="badge">📱 Mobile Friendly</span>
+</div>
 </div>
 
-<div class="card" style="border:2px solid #f97316">
-<h3>🎮 Games Hub V7 - Latest Project 🔥🔥</h3>
-<p><b>3 Games in 1 App - No Bug!</b><br>
-🐍 Snake Game - Food Bug Fixed + Swipe Control<br>
-🏏 Cricket Game - 1-6 la Number Adichu Win Pannu!<br>
-🔢 Number Guess - 1-100 la Number ah Kandupudi!</p>
-<div class="skills"><span>Snake</span><span>Cricket</span><span>Number Guess</span><span>Canvas</span><span>JavaScript</span></div>
-<a class="btn btn-orange" href="games-v7.html">🎮 Games Vilayaadu - V7</a>
+<div class="wrap">
+
+<div class="card">
+<h2>🙋‍♂️ Enna Patri</h2>
+<p style="color:#334155;line-height:1.7">
+Naan oru Kadai karan, aana Developer aaganum nu Aasai!
+Bayandhukitte Start panninen, aana ippo Live Website ah panniten.
+Enakku pudikkuradhu - Real Problem ku Real App pannuradhu!
+</p>
 </div>
 
 <div class="card">
-<h3>💻 En Skills</h3>
-<div class="skills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Canvas Games</span><span>GitHub Pages</span><span>Bug Fixing</span></div>
+<h2>🛠️ Skills</h2>
+<span class="skill">HTML - Skeleton</span>
+<span class="skill">CSS - Makeup</span>
+<span class="skill">JavaScript - Chip / Brain</span>
+<span class="skill">GitHub Pages</span>
+<span class="skill">Bill / Kadan Logic</span>
+<span class="skill">Print / WhatsApp API</span>
 </div>
 
 <div class="card">
-<h3>📱 En Projects</h3>
-<p><b>V7 Games Hub</b> - Snake + Cricket + Number - Latest!<br>
-<b>Old Projects</b> - Kadai App V1-V6 (Bug Fixing la Learn pannen)</p>
+<h2>🚀 En Projects</h2>
+
+<!-- MAIN PROJECT - KADAI APP -->
+<div class="project">
+<h3>🏪 MATHESH SHOP - Kadai App V7.1</h3>
+<p><b>Real Kadai ku Real App!</b> Customer Bill, Kadan, Discount, WhatsApp Bill, Print Bill ellam Orey App la!</p>
+<div>
+<span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">LocalStorage</span>
+</div>
+<ul>
+<li>✅ Bill Podu - Cash / UPI / Card / Kadan</li>
+<li>✅ Discount + Labam Auto Calculate</li>
+<li>✅ Kadan List + Bill History Save aagum</li>
+<li>✅ WhatsApp la Bill Anuppu + Print Bill Fix</li>
+<li>✅ Bug Fix: Print Empty, Search Bug, Labam Minus Bug</li>
+</ul>
+<!-- INGA UN KADAI APP LINK AH PODU -->
+<a class="btn btn-live" href="https://un-kadai-app-link-inga-podu.github.io/" target="_blank">🔴 Live Demo Paaru - MATHESH SHOP</a>
+<a class="btn btn-git" href="https://github.com/un-username" target="_blank">💻 GitHub Code Paaru</a>
+</div>
+
+<!-- 2nd PROJECT -->
+<div class="project">
+<h3>🎮 Games Hub V8 - Coming Soon</h3>
+<p>Snake, Memory Game, Score Save panna Games App - Ippo Work la Irukku!</p>
+<span class="tag">JavaScript Game Logic</span>
+</div>
+
 </div>
 
 <div class="card">
-<h3>📞 Contact</h3>
-<p>📍 Cuddalore, Tamil Nadu, India<br>
-💼 GitHub: mathesh232007-design<br>
-🚀 Open to Work!</p>
+<h2>📞 Contact</h2>
+<p style="color:#334155">Work, Internship, Illa Project Panna Kooda Kuppida - Naan Ready!</p>
+<a class="btn btn-wa" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Mathesh!%20Portfolio%20Paathen!" target="_blank">💬 WhatsApp la Pesu</a>
+<a class="btn btn-git" href="https://github.com/un-username" target="_blank">GitHub Profile</a>
 </div>
 
-<div class="footer">Made with ❤️ by Mathesh | 2026 | V7</div>
+<p style="text-align:center;color:#94a3b8;font-size:13px;margin-top:16px">Made with ❤️ by Mathesh • Cuddalore • 2026</p>
 
+</div>
 </body>
 </html>
