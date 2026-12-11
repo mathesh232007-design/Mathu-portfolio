@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@ body{margin:0;background:#fffbeb}
 .avatar{width:100px;height:100px;background:#fbbf24;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:50px;margin:0 auto 12px;border:4px solid white}
 .header h1{margin:0;font-size:36px}.header h1 span{color:#fde68a}
 .header p{opacity:.9;margin:8px 0}
-.badge{display:inline-block;background:white;color:#111827;padding:6px 14px;border-radius:20px;font-weight:800;font-size:13px;margin:4px}
+.badge{display:inline-block;background:white;color:#111827;padding:6px 14px;border-radius:20px;font-weight:800;font-size:13px;margin:4px;text-decoration:none}
 .wrap{max-width:600px;margin:-20px auto 0;padding:0 14px 30px}
 .card{background:white;border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
 .card h2{margin:0 0 10px}
@@ -24,6 +24,7 @@ body{margin:0;background:#fffbeb}
 .btn-wa{background:#22c55e;color:white}
 .btn-git{background:#111827;color:#fbbf24}
 ul{line-height:1.8;color:#334155}
+html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -35,9 +36,9 @@ ul{line-height:1.8;color:#334155}
 <p>Front-End Developer • Cuddalore, Tamil Nadu</p>
 <p>HTML • CSS • JavaScript • React Kattrukittu Irukken</p>
 <div>
-<span class="badge">💻 2+ Projects</span>
-<span class="badge">🔥 Live Projects</span>
-<span class="badge">📱 Mobile Friendly</span>
+<a href="#projects" class="badge">💻 2+ Projects</a>
+<a href="#projects" class="badge">🔥 Live Projects</a>
+<a href="#contact" class="badge">📱 Contact</a>
 </div>
 </div>
 
@@ -62,7 +63,7 @@ Enakku pudikkuradhu - Real Problem ku Real App pannuradhu!
 <span class="skill">Print / WhatsApp API</span>
 </div>
 
-<div class="card">
+<div class="card" id="projects">
 <h2>🚀 En Projects</h2>
 
 <div class="project">
@@ -90,7 +91,7 @@ Enakku pudikkuradhu - Real Problem ku Real App pannuradhu!
 
 </div>
 
-<div class="card">
+<div class="card" id="contact">
 <h2>📞 Contact</h2>
 <p style="color:#334155">Work, Internship, Illa Project Panna Kooda Kuppida - Naan Ready!</p>
 <a class="btn btn-wa" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Mathesh!%20Portfolio%20Paathen!" target="_blank">💬 WhatsApp la Pesu</a>
