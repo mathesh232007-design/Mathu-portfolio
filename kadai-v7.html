@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadai App V7</title>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:12px}
+h1{text-align:center}
+.card{background:white;padding:12px;border-radius:12px;margin-bottom:12px}
+input,select,button{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc}
+button{background:#16a34a;color:white;border:none;font-weight:bold}
+.billBtn{background:#2563eb}
+.kadanBtn{background:#f59e0b}
+.item{display:flex;justify-content:space-between;background:#f8fafc;padding:8px;border-radius:8px;margin:4px 0}
+.profit{font-size:20px;font-weight:bold;color:#16a34a;text-align:center}
+</style>
+</head>
+<body>
+
+<h1>🛒 Kadai App V7</h1>
+
+<div class="card">
+<div class="profit" id="profitBox">Inniki Labam: ₹0 | Sales: ₹0</div>
+</div>
+
+<div class="card">
+<h3>➕ Porul Add Pannu</h3>
+<input id="pName" placeholder="Porul Peru - Ex: Rice">
+<input id="pPrice" type="number" placeholder="Vilai ₹">
+<input id="pCost" type="number" placeholder="Vaangina Vilai ₹ (Labam Kaatta)">
+<input id="pQty" type="number" placeholder="Qty" value="1">
+<button onclick="addItem()">Add Pannu</button>
+</div>
+
+<div class="card">
+<h3>🔍 Search</h3>
+<input id="search" placeholder="Porul Thedu..." oninput="render()">
+</div>
+
+<div class="card">
+<h3>📦 Porul List</h3>
+<div id="list"></div>
+</div>
+
+<div class="card">
+<h3>🧾 Bill</h3>
+<div id="bill"></div>
+<h3 id="total">Total: ₹0</h3>
+<button class="billBtn" onclick="printBill()">Bill Print / Save Pannu</button>
+<button class="kadanBtn" onclick="addKadan()">Kadan la Ezhudhu</button>
+</div>
+
+<div class="card">
+<h3>📒 Kadan List</h3>
+<div id="kadanList">Yaarum Kadan Illa</div>
+</div>
+
+<script>
+let items=[];
+let kadan=[];
+let todaySales=0, todayProfit=0;
+
+function addItem(){
+  let name=document.getElementById('pName').value;
+  let price=+document.getElementById('pPrice').value;
+  let cost=+document.getElementById('pCost').value||0;
+  let qty=+document.getElementById('pQty').value||1;
+  if(!name||!price) return alert('Peru & Vilai Podu da!');
+  items.push({name,price,cost,qty});
+  render();
+}
+
+function render(){
+  let s=document.getElementById('search').value.toLowerCase();
+  let html='';
+  let billHtml='';
+  let total=0;
+  items.forEach((it,i)=>{
+    if(!it.name.toLowerCase().includes(s)) return;
+    total+=it.price*it.qty;
+    html+=`<div class="item"><span>${it.name} x ${it.qty} - ₹${it.price}</span><button style="width:60px;background:red" onclick="del(${i})">X</button></div>`;
+    billHtml+=`${it.name} x ${it.qty} = ₹${it.price*it.qty}<br>`;
+  });
+  document.getElementById('list').innerHTML=html||'Porul Illa';
+  document.getElementById('bill').innerHTML=billHtml||'Bill Kala';
+  document.getElementById('total').innerText='Total: ₹'+total;
+  document.getElementById('profitBox').innerText=`Inniki Labam: ₹${todayProfit} | Sales: ₹${todaySales}`;
+}
+function del(i){items.splice(i,1);render();}
+function printBill(){
+  let total=0, profit=0;
+  items.forEach(it=>{total+=it.price*it.qty; profit+=(it.price-it.cost)*it.qty;});
+  todaySales+=total; todayProfit+=profit;
+  alert('Bill Ready! Total ₹'+total+' | Labam ₹'+profit);
+  window.print();
+  items=[]; render();
+}
+function addKadan(){
+  let name=prompt('Yaar Peru la Kadan?');
+  let total=0;
+  items.forEach(it=>total+=it.price*it.qty);
+  if(!name) return;
+  kadan.push({name,total});
+  let h='';
+  kadan.forEach(k=>{h+=`<div class="item"><span>${k.name}</span><b>₹${k.total}</b></div>`});
+  document.getElementById('kadanList').innerHTML=h;
+  items=[]; render();
+  alert(name+' ku Kadan la Ezhudhiten!');
+}
+render();
+</script>
+</body>
+</html>
