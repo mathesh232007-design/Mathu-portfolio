@@ -2,82 +2,86 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kadai App V7 - New Look</title>
+<title>MATHESH SHOP - Bill Podu</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{margin:0;background:#f3f0ff;padding:0}
-.header{background:linear-gradient(135deg,#7c3aed,#06b6d4);padding:24px 16px 36px;text-align:center;color:white;border-radius:0 0 30px 30px}
-.header h1{margin:0;font-size:30px}
-.header p{margin:6px 0 0;opacity:.9;font-size:14px}
+body{margin:0;background:#fffbeb;padding:0}
+.header{background:linear-gradient(135deg,#111827,#f59e0b);padding:28px 16px 36px;text-align:center;color:white;border-radius:0 0 32px 32px}
+.logo{width:88px;height:88px;background:#fbbf24;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;margin:0 auto 8px;border:4px solid white;box-shadow:0 4px 15px rgba(0,0,0,.3)}
+.header h1{margin:0;font-size:36px;letter-spacing:1px}
+.header h1 span{color:#fde68a}
+.header p{margin:6px 0 0;opacity:.9}
 .wrap{max-width:560px;margin:-18px auto 0;padding:0 14px 20px}
 .dash{display:flex;gap:10px}
-.d{flex:1;background:white;border-radius:18px;padding:12px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.07)}
-.d small{color:#64748b;font-size:12px}
-.d b{font-size:19px;display:block;margin-top:2px}
-.greenC{color:#16a34a}.orangeC{color:#f97316}.redC{color:#ef4444}
-.card{background:white;border-radius:22px;padding:16px;margin-top:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.card h2{margin:0 0 12px;font-size:19px;color:#1e293b}
-label{font-size:12px;font-weight:700;color:#7c3aed;letter-spacing:.5px}
-input{width:100%;padding:13px 14px;margin:5px 0 12px;border:2px solid #e9e5ff;border-radius:14px;font-size:16px;background:#fafaff;outline:none}
-input:focus{border-color:#7c3aed;background:white}
-.row2{display:flex;gap:10px}
-.btn{width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-bottom:10px}
-.btn-add{background:#7c3aed;color:white}
-.btn-cash{background:#06b6d4;color:white}
-.btn-kadan{background:#f97316;color:white}
+.d{flex:1;background:white;border-radius:18px;padding:12px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.08);border-top:4px solid #f59e0b}
+.d small{color:#64748b;font-size:11px;font-weight:700}
+.d b{font-size:19px;display:block}
+.card{background:white;border-radius:22px;padding:16px;margin-top:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.card h2{margin:0 0 12px;font-size:19px}
+label{font-size:12px;font-weight:800;color:#92400e}
+input{width:100%;padding:14px;margin:5px 0 12px;border:2px solid #fef3c7;border-radius:14px;font-size:16px;background:#fffbeb;outline:none}
+input:focus{border-color:#f59e0b;background:white}
+input.error{border-color:red;background:#fef2f2}
+.err{color:red;font-size:13px;font-weight:700;display:none;margin:-8px 0 8px}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-bottom:10px}
+.btn-add{background:#111827;color:#fbbf24}
+.btn-cash{background:#16a34a;color:white}
+.btn-kadan{background:#f59e0b;color:white}
 .btn-wa{background:#22c55e;color:white}
-.btn-print{background:#1e293b;color:white}
-.item{display:flex;justify-content:space-between;align-items:center;background:#f8f7ff;border:1px solid #ede9fe;padding:10px 12px;border-radius:14px;margin:6px 0}
-.item b{color:#1e293b}.item span{color:#64748b;font-size:13px}
+.btn-print{background:#334155;color:white}
+.item{display:flex;justify-content:space-between;align-items:center;background:#fffbeb;border:1px solid #fde68a;padding:10px 12px;border-radius:14px;margin:6px 0}
 .x{border:none;background:#fee2e2;color:#dc2626;width:34px;height:34px;border-radius:10px;font-weight:bold}
-.bill{background:#f0fdfa;border:2px dashed #06b6d4;border-radius:14px;padding:12px}
+.bill{background:#f0fdf4;border:2px dashed #16a34a;border-radius:14px;padding:12px}
 .total{display:flex;justify-content:space-between;font-size:21px;font-weight:900;margin:12px 4px}
-.kadanI{background:#fff7ed;border-color:#fed7aa}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111827;color:white;padding:12px 18px;border-radius:30px;font-weight:700;display:none;z-index:99;box-shadow:0 4px 15px rgba(0,0,0,.3)}
 @media print{body{background:white}.no-print{display:none!important}}
 </style>
 </head>
 <body>
 
 <div class="header no-print">
-<h1>✨ En Kadai ✨</h1>
-<p>Bill Podu • Kadan • WhatsApp • V7 New Look</p>
+<div class="logo">🏪</div>
+<h1>MATHESH <span>SHOP</span></h1>
+<p>Ungal Nambikkai Kadai • Cuddalore</p>
 </div>
 
 <div class="wrap no-print">
 <div class="dash">
-<div class="d"><small>📈 INNIKI SALES</small><b class="greenC" id="salesTxt">₹0</b></div>
-<div class="d"><small>💰 LABAM</small><b class="orangeC" id="profitTxt">₹0</b></div>
-<div class="d"><small>📒 KADAN</small><b class="redC" id="kadanTotal">₹0</b></div>
+<div class="d"><small>📈 SALES</small><b style="color:#16a34a" id="salesTxt">₹0</b></div>
+<div class="d"><small>💰 LABAM</small><b style="color:#f59e0b" id="profitTxt">₹0</b></div>
+<div class="d"><small>📒 KADAN</small><b style="color:#ef4444" id="kadanTotal">₹0</b></div>
 </div>
 
 <div class="card">
-<h2>👤 Customer Details</h2>
-<label>CUSTOMER PERU</label>
-<input id="custName" placeholder="Yaar Peru? - Ex: Murugan">
-<label>PHONE NUMBER</label>
-<input id="custPhone" placeholder="Phone - Ex: 98765 43210">
+<h2>👤 Customer</h2>
+<label>CUSTOMER PERU - KADAN NA MATTUM</label>
+<input id="custName" placeholder="Yaar Peru? Ex: Murugan">
+<label>PHONE</label>
+<input id="custPhone" placeholder="Phone Number">
 </div>
 
 <div class="card">
-<h2>🛒 Porul Details</h2>
-<label>PORUL PERU</label>
-<input id="pName" placeholder="Ex: Sugar, Rice, Tea">
-<div class="row2">
-<div style="flex:1"><label>QTY</label><input id="pQty" type="number" value="1"></div>
-<div style="flex:1"><label>PRICE (1 QTY)</label><input id="pPrice" type="number" placeholder="₹"></div>
-</div>
-<label>VAANGINA VILAI - LABAM KAATTA</label>
-<input id="pCost" type="number" placeholder="Optional">
+<h2>🛒 Porul Add Pannu - BUG FIXED ✅</h2>
+<label>PORUL PERU *</label>
+<input id="pName" placeholder="Ex: Tea Powder - Idhu Mukkiyam!">
+<div id="errName" class="err">⚠️ Porul Peru Podu da!</div>
+<label>QTY</label>
+<input id="pQty" type="number" value="1">
+<label>VIKKURA PRICE * - Customer kitta Vaangura Vilai</label>
+<input id="pPrice" type="number" placeholder="Ex: 100 - Idhu Mukkiyam!">
+<div id="errPrice" class="err">⚠️ Vikkura Price Podu da!</div>
+<label>VAANGINA VILAI - Neenga Vaangina Vilai (Labam Kaatta)</label>
+<input id="pCost" type="number" placeholder="Ex: 70 - Illana kooda Paravailla">
 <button class="btn btn-add" onclick="addItem()">+ Porul Add Pannu</button>
-<label>🔍 SEARCH PORUL</label>
+<label>🔍 SEARCH</label>
 <input id="search" placeholder="Thedu..." oninput="render()">
 <div id="list"></div>
 </div>
 
 <div class="card">
-<h2>🧾 Bill Preview</h2>
+<h2>🧾 Bill</h2>
 <div class="bill" id="bill"></div>
-<div class="total"><span>Total Amount</span><span id="total">₹0</span></div>
+<div class="total"><span>Total</span><span id="total">₹0</span></div>
 <button class="btn btn-cash" onclick="billCash()">✅ Bill Podu - Cash</button>
 <button class="btn btn-kadan" onclick="billKadan()">📒 Kadan la Podu</button>
 <button class="btn btn-wa" onclick="sendWA()">💬 WhatsApp la Bill Anuppu</button>
@@ -90,21 +94,28 @@ input:focus{border-color:#7c3aed;background:white}
 <button class="btn" style="background:#fee2e2;color:#dc2626;margin-top:12px" onclick="clearKadan()">Kadan List Clear</button>
 </div>
 </div>
+<div id="toast" class="toast"></div>
 
 <script>
-let items=JSON.parse(localStorage.getItem('v7_items')||'[]');
-let kadan=JSON.parse(localStorage.getItem('v7_kadan')||'[]');
-let todaySales=+localStorage.getItem('v7_sales')||0;
-let todayProfit=+localStorage.getItem('v7_profit')||0;
-function save(){localStorage.setItem('v7_items',JSON.stringify(items));localStorage.setItem('v7_kadan',JSON.stringify(kadan));localStorage.setItem('v7_sales',todaySales);localStorage.setItem('v7_profit',todayProfit);}
+let items=JSON.parse(localStorage.getItem('ms_items')||'[]');
+let kadan=JSON.parse(localStorage.getItem('ms_kadan')||'[]');
+let todaySales=+localStorage.getItem('ms_sales')||0;
+let todayProfit=+localStorage.getItem('ms_profit')||0;
+function save(){localStorage.setItem('ms_items',JSON.stringify(items));localStorage.setItem('ms_kadan',JSON.stringify(kadan));localStorage.setItem('ms_sales',todaySales);localStorage.setItem('ms_profit',todayProfit);}
+function showToast(t){let e=document.getElementById('toast');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',2500);}
 function addItem(){
-let name=document.getElementById('pName').value.trim();
-let price=+document.getElementById('pPrice').value;
-let cost=+document.getElementById('pCost').value||0;
-let qty=+document.getElementById('pQty').value||1;
-if(!name||!price) return alert('Porul Peru & Price Podu da!');
-items.push({name,price,cost,qty});save();render();
-document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pCost').value='';
+let nameEl=document.getElementById('pName'), priceEl=document.getElementById('pPrice');
+let name=nameEl.value.trim(); let price=+priceEl.value; let cost=+document.getElementById('pCost').value||0; let qty=+document.getElementById('pQty').value||1;
+let ok=true;
+if(!name){nameEl.classList.add('error');document.getElementById('errName').style.display='block';ok=false;}else{nameEl.classList.remove('error');document.getElementById('errName').style.display='none';}
+if(!price){priceEl.classList.add('error');document.getElementById('errPrice').style.display='block';ok=false;}else{priceEl.classList.remove('error');document.getElementById('errPrice').style.display='none';}
+if(!ok){showToast('⚠️ Porul Peru & Price Podu da!');return;}
+items.push({name,price,cost,qty});save();
+// BUG FIX: Search ah clear pannu, appo dhan porul theriyum
+document.getElementById('search').value='';
+render();
+document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pCost').value='';document.getElementById('pQty').value=1;
+showToast('✅ '+name+' Add Aayiduchu!');
 }
 function render(){
 let s=document.getElementById('search').value.toLowerCase();
@@ -116,21 +127,21 @@ html+=`<div class="item"><div><b>${it.name}</b><br><span>${it.qty} x ₹${it.pri
 billHtml+=`<div style="display:flex;justify-content:space-between;margin:4px 0"><span>${it.name} x ${it.qty}</span><b>₹${it.price*it.qty}</b></div>`;
 });
 document.getElementById('list').innerHTML=html;
-document.getElementById('bill').innerHTML=billHtml||'Bill Kala - Porul Add Pannu';
+document.getElementById('bill').innerHTML=billHtml||'Bill Kala - Mela Porul Add Pannu 👆';
 document.getElementById('total').innerText='₹'+total;
 document.getElementById('salesTxt').innerText='₹'+todaySales;
 document.getElementById('profitTxt').innerText='₹'+todayProfit;
 let kT=0,kH='';
-kadan.forEach(k=>{kT+=k.total;kH+=`<div class="item kadanI"><div><b>${k.name}</b><br><span>${k.phone||''} • ${k.date}</span></div><b>₹${k.total}</b></div>`});
+kadan.forEach(k=>{kT+=k.total;kH+=`<div class="item"><div><b>${k.name}</b><br><span>${k.phone||''} • ${k.date}</span></div><b>₹${k.total}</b></div>`});
 document.getElementById('kadanList').innerHTML=kH||'Yaarum Kadan Illa 😊';
 document.getElementById('kadanTotal').innerText='₹'+kT;
 }
 function del(i){items.splice(i,1);save();render();}
 function getTotal(){let t=0,p=0;items.forEach(it=>{t+=it.price*it.qty;p+=(it.price-it.cost)*it.qty});return {t,p};}
-function billCash(){let {t,p}=getTotal();if(t==0) return alert('Bill Kala da!');todaySales+=t;todayProfit+=p;save();alert('Cash Bill Done! Total ₹'+t+' | Labam ₹'+p);items=[];save();render();}
-function billKadan(){let name=document.getElementById('custName').value.trim()||prompt('Yaar Peru?');let phone=document.getElementById('custPhone').value.trim();let {t}=getTotal();if(!name||t==0) return alert('Peru & Bill Venum da!');kadan.push({name,phone,total:t,date:new Date().toLocaleDateString('ta-IN')});save();items=[];save();render();alert(name+' ku ₹'+t+' Kadan la Pottachu!');}
-function sendWA(){let phone=document.getElementById('custPhone').value.trim();let name=document.getElementById('custName').value.trim()||'Customer';let {t}=getTotal();if(t==0) return alert('Bill Kala da!');let msg=`✨ *En Kadai Bill*%0AHello ${name}%0A%0A`;items.forEach(it=>{msg+=`${it.name} x ${it.qty} = ₹${it.price*it.qty}%0A`});msg+=`%0A*Total: ₹${t}*%0A Nandri! 🙏`;if(phone){window.open(`https://wa.me/91${phone}?text=${msg}`)}else{window.open(`https://wa.me/?text=${msg}`)}}
-function printBill(){let {t,p}=getTotal();if(t==0) return alert('Bill Kala da!');todaySales+=t;todayProfit+=p;save();window.print();items=[];save();render();}
+function billCash(){let {t,p}=getTotal();if(t==0){showToast('⚠️ Muthalla Porul Add Pannu da!');return;}todaySales+=t;todayProfit+=p;save();showToast('✅ Cash Bill Done! ₹'+t);items=[];save();render();}
+function billKadan(){let name=document.getElementById('custName').value.trim();let phone=document.getElementById('custPhone').value.trim();let {t}=getTotal();if(!name||t==0){showToast('⚠️ Peru Podu + Porul Add Pannu!');return;}kadan.push({name,phone,total:t,date:new Date().toLocaleDateString('ta-IN')});save();items=[];save();render();showToast('✅ '+name+' ku Kadan la Pottachu!');}
+function sendWA(){let phone=document.getElementById('custPhone').value.trim();let name=document.getElementById('custName').value.trim()||'Customer';let {t}=getTotal();if(t==0){showToast('⚠️ Muthalla Porul Add Pannu da!');return;}let msg=`🏪 *MATHESH SHOP*%0AHello ${name}%0A%0A`;items.forEach(it=>{msg+=`${it.name} x ${it.qty} = ₹${it.price*it.qty}%0A`});msg+=`%0A*Total: ₹${t}*%0A Nandri! 🙏`;if(phone){window.open(`https://wa.me/91${phone}?text=${msg}`)}else{window.open(`https://wa.me/?text=${msg}`)}}
+function printBill(){let {t,p}=getTotal();if(t==0){showToast('⚠️ Muthalla Porul Add Pannu da!');return;}todaySales+=t;todayProfit+=p;save();window.print();items=[];save();render();}
 function clearKadan(){if(confirm('Kadan List Azhikava?')){kadan=[];save();render();}}
 render();
 </script>
