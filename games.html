@@ -2,53 +2,165 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Games Hub V8 - Mathesh</title>
+<title>Games Hub V9 - Mathesh</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{margin:0;background:#111827;color:white;text-align:center;padding:16px}
-h1{color:#fbbf24}
-.card{background:white;color:#111827;border-radius:20px;padding:16px;max-width:480px;margin:14px auto}
-canvas{background:#111827;border-radius:12px;display:block;margin:10px auto}
-.btn{padding:14px 20px;border:none;border-radius:12px;font-weight:800;font-size:16px;margin:6px;cursor:pointer}
-.btn-play{background:#16a34a;color:white}.btn-back{background:#f59e0b;color:white}
-.score{font-size:22px;font-weight:900}
+body{margin:0;background:#111827;color:white;text-align:center;padding:14px}
+h1{color:#fbbf24;margin:8px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:10px auto}
+.tab{flex:1;padding:13px;border:none;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;background:#374151;color:white}
+.tab.active{background:#f59e0b;color:#111827}
+.card{background:white;color:#111827;border-radius:20px;padding:16px;max-width:520px;margin:14px auto;display:none}
+.card.active{display:block}
+canvas{background:#111827;border-radius:12px;display:block;margin:10px auto;max-width:100%}
+.btn{padding:13px 16px;border:none;border-radius:12px;font-weight:800;font-size:15px;margin:5px;cursor:pointer}
+.btn-green{background:#16a34a;color:white}.btn-yellow{background:#f59e0b;color:white}.btn-dark{background:#111827;color:#fbbf24}
+input{width:100%;padding:14px;border:2px solid #fde68a;border-radius:12px;font-size:18px;text-align:center;margin:8px 0}
+.score{font-size:20px;font-weight:900}
+.big{font-size:32px;margin:8px}
+a{color:#fbbf24;font-weight:800}
 </style>
 </head>
 <body>
-<h1>🎮 Games Hub V8</h1>
-<p>Mathesh Games - Snake Game!</p>
-<div class="card">
-<h2>🐍 Snake Game</h2>
+<h1>🎮 Games Hub V9</h1>
+<p>Mathesh Games - 3 Games!</p>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('snakeTab',this)">🐍 Snake</button>
+<button class="tab" onclick="showTab('cricketTab',this)">🏏 Cricket</button>
+<button class="tab" onclick="showTab('numTab',this)">🔢 Number</button>
+</div>
+
+<!-- SNAKE - BUG FIX -->
+<div class="card active" id="snakeTab">
+<h2>🐍 Snake Game - Fix Aayiduchu!</h2>
 <div class="score">Score: <span id="score">0</span> | Best: <span id="best">0</span></div>
 <canvas id="game" width="300" height="300"></canvas>
-<p>Mobile la - Kezha Button ah Click Pannu!</p>
+<p>⬆️⬇️⬅️➡️ Button / Keyboard Use Pannu!</p>
 <div>
-<button class="btn btn-play" onclick="setDir(0,-1)">⬆️</button><br>
-<button class="btn btn-play" onclick="setDir(-1,0)">⬅️</button>
-<button class="btn btn-play" onclick="setDir(1,0)">➡️</button><br>
-<button class="btn btn-play" onclick="setDir(0,1)">⬇️</button>
+<button class="btn btn-green" onclick="setDir(0,-1)">⬆️ Up</button><br>
+<button class="btn btn-green" onclick="setDir(-1,0)">⬅️ Left</button>
+<button class="btn btn-green" onclick="setDir(1,0)">Right ➡️</button><br>
+<button class="btn btn-green" onclick="setDir(0,1)">⬇️ Down</button>
 </div>
-<button class="btn btn-back" onclick="start()">🔄 Restart</button>
+<br><button class="btn btn-yellow" onclick="startSnake()">🔄 Restart</button>
+<p id="snakeMsg" style="font-weight:800;color:#16a34a">Food ah Sapdu - Score Yerum!</p>
 </div>
-<a href="https://mathesh232007-design.github.io/Mathu-portfolio/" style="color:#fbbf24;font-weight:800">⬅️ Portfolio ku Poo</a>
+
+<!-- CRICKET -->
+<div class="card" id="cricketTab">
+<h2>🏏 Cricket Game</h2>
+<div class="score">Nee: <span id="myScore">0</span> | Computer: <span id="compScore">0</span></div>
+<p>Target: <b id="target">- -</b> | Balls: <span id="balls">6</span></p>
+<div class="big" id="cricketMsg">Bat Pannu! 1-6 la Oru Number ah Choose Pannu!</div>
+<p id="cricketDetail">Computer um Number Choose Pannum - Same Number vantha OUT!</p>
+<div>
+<button class="btn btn-green" onclick="playCricket(1)">1</button>
+<button class="btn btn-green" onclick="playCricket(2)">2</button>
+<button class="btn btn-green" onclick="playCricket(3)">3</button>
+<button class="btn btn-green" onclick="playCricket(4)">4</button>
+<button class="btn btn-green" onclick="playCricket(6)">6</button>
+</div>
+<button class="btn btn-yellow" onclick="resetCricket()">🔄 Pudhu Match</button>
+</div>
+
+<!-- NUMBER GUESSING -->
+<div class="card" id="numTab">
+<h2>🔢 Number Guessing</h2>
+<p>1 to 100 la - Computer Oru Number ah Nenaichirukku! Kandupudi!</p>
+<div class="big" id="numMsg">🤔 Guess Pannu!</div>
+<p>Attempts: <b id="attempts">0</b></p>
+<input id="guessInput" type="number" placeholder="Ex: 50">
+<button class="btn btn-green" style="width:100%" onclick="checkGuess()">🎯 Guess Pannu!</button>
+<button class="btn btn-yellow" style="width:100%" onclick="resetNum()">🔄 Pudhu Number</button>
+</div>
+
+<br><a href="https://mathesh232007-design.github.io/Mathu-portfolio/">⬅️ Portfolio ku Poo</a>
+
 <script>
+function showTab(id,btn){document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');}
+
+// --- SNAKE FIX ---
 let c=document.getElementById('game'),ctx=c.getContext('2d');
 let snake,food,dx,dy,score,best=+localStorage.getItem('snake_best')||0,loop;
 document.getElementById('best').innerText=best;
-function start(){snake=[{x:150,y:150},{x:130,y:150},{x:110,y:150}];dx=20;dy=0;score=0;document.getElementById('score').innerText=0;placeFood();clearInterval(loop);loop=setInterval(draw,120);}
-function placeFood(){food={x:Math.floor(Math.random()*15)*20,y:Math.floor(Math.random()*15)*20};}
-function setDir(x,y){if(x===-dx/20&&y===-dy/20)return;dx=x*20;dy=y*20;}
-function draw(){
+function startSnake(){
+snake=[{x:140,y:140},{x:120,y:140},{x:100,y:140}];
+dx=20;dy=0;score=0;document.getElementById('score').innerText=0;
+document.getElementById('snakeMsg').innerText='Food ah Sapdu - Score Yerum!';
+placeFood();clearInterval(loop);loop=setInterval(drawSnake,130);
+}
+function placeFood(){
+do{food={x:Math.floor(Math.random()*15)*20,y:Math.floor(Math.random()*15)*20};}
+while(snake.some(s=>s.x===food.x&&s.y===food.y));
+}
+function setDir(x,y){
+if(x*20===-dx && y*20===-dy) return;
+dx=x*20;dy=y*20;
+}
+function drawSnake(){
 let head={x:snake[0].x+dx,y:snake[0].y+dy};
-if(head.x<0||head.y<0||head.x>=300||head.y>=300||snake.some(s=>s.x===head.x&&s.y===head.y)){clearInterval(loop);if(score>best){best=score;localStorage.setItem('snake_best',best);document.getElementById('best').innerText=best;}alert('Game Over! Score: '+score);return;}
+if(head.x<0||head.y<0||head.x>=300||head.y>=300||snake.some(s=>s.x===head.x&&s.y===head.y)){
+clearInterval(loop);
+if(score>best){best=score;localStorage.setItem('snake_best',best);document.getElementById('best').innerText=best;}
+document.getElementById('snakeMsg').innerText='💥 Game Over! Score: '+score+' - Restart Pannu!';
+return;
+}
 snake.unshift(head);
-if(head.x===food.x&&head.y===food.y){score+=10;document.getElementById('score').innerText=score;placeFood();}else{snake.pop();}
+if(head.x===food.x && head.y===food.y){
+score+=10;document.getElementById('score').innerText=score;
+document.getElementById('snakeMsg').innerText='😋 Sapttta! +10 Score!';
+placeFood();
+}else{snake.pop();}
 ctx.fillStyle='#111827';ctx.fillRect(0,0,300,300);
-ctx.fillStyle='#f59e0b';ctx.fillRect(food.x,food.y,18,18);
-ctx.fillStyle='#22c55e';snake.forEach(s=>ctx.fillRect(s.x,s.y,18,18));
+ctx.fillStyle='#f59e0b';ctx.fillRect(food.x+1,food.y+1,18,18);
+ctx.fillStyle='#22c55e';snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#fbbf24':'#22c55e';ctx.fillRect(s.x+1,s.y+1,18,18);});
 }
 document.addEventListener('keydown',e=>{if(e.key==='ArrowUp')setDir(0,-1);if(e.key==='ArrowDown')setDir(0,1);if(e.key==='ArrowLeft')setDir(-1,0);if(e.key==='ArrowRight')setDir(1,0);});
-start();
+startSnake();
+
+// --- CRICKET ---
+let myScore=0,compScore=0,balls=6,phase='bat',target=0;
+function playCricket(myNum){
+if(balls<=0) return;
+let compNum=Math.floor(Math.random()*6)+1;
+if(phase==='bat'){
+if(myNum===compNum){
+document.getElementById('cricketMsg').innerText='💥 OUT! Nee '+myScore+' Run!';
+document.getElementById('cricketDetail').innerText='Computer Bat Pannum - Ippo Nee Bowl Pannu!';
+phase='bowl';target=myScore+1;balls=6;document.getElementById('target').innerText=target;
+}else{
+myScore+=myNum;document.getElementById('myScore').innerText=myScore;
+document.getElementById('cricketMsg').innerText='🏏 '+myNum+' Runs! Nee: '+myScore;
+document.getElementById('cricketDetail').innerText='Computer: '+compNum+' - Continue!';
+}
+}else{
+if(myNum===compNum){
+document.getElementById('cricketMsg').innerText='🎉 Computer OUT! NEE WIN!';
+document.getElementById('cricketDetail').innerText='Computer: '+compScore+' / Target: '+target;
+balls=0;
+}else{
+compScore+=compNum;document.getElementById('compScore').innerText=compScore;
+document.getElementById('cricketMsg').innerText='Computer: '+compNum+' Runs! Comp: '+compScore;
+if(compScore>=target){document.getElementById('cricketMsg').innerText='😢 Computer Win!';balls=0;}
+}
+}
+if(phase==='bat'||phase==='bowl'){balls--;document.getElementById('balls').innerText=balls;if(balls===0&&phase==='bat'){phase='bowl';target=myScore+1;balls=6;document.getElementById('target').innerText=target;document.getElementById('cricketMsg').innerText='Innings Over! Computer Bat Pannum!';}}
+}
+function resetCricket(){myScore=0;compScore=0;balls=6;phase='bat';target=0;document.getElementById('myScore').innerText=0;document.getElementById('compScore').innerText=0;document.getElementById('balls').innerText=6;document.getElementById('target').innerText='- -';document.getElementById('cricketMsg').innerText='Bat Pannu! 1-6 la Choose Pannu!';document.getElementById('cricketDetail').innerText='Computer um Number Choose Pannum - Same vantha OUT!';}
+
+// --- NUMBER GUESSING ---
+let secret=Math.floor(Math.random()*100)+1,attempts=0;
+function checkGuess(){
+let g=+document.getElementById('guessInput').value;
+if(!g||g<1||g>100){document.getElementById('numMsg').innerText='⚠️ 1 to 100 la Podu da!';return;}
+attempts++;document.getElementById('attempts').innerText=attempts;
+if(g===secret){document.getElementById('numMsg').innerText='🎉 Correct da! '+attempts+' Try la Kandupudichitta!';}
+else if(g<secret){document.getElementById('numMsg').innerText='📈 Periya Number! Mela Poo!';}
+else{document.getElementById('numMsg').innerText='📉 Chinna Number! Kezha Poo!';}
+document.getElementById('guessInput').value='';
+}
+function resetNum(){secret=Math.floor(Math.random()*100)+1;attempts=0;document.getElementById('attempts').innerText=0;document.getElementById('numMsg').innerText='🤔 Pudhu Number Ready! Guess Pannu!';}
 </script>
 </body>
 </html>
