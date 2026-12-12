@@ -33,6 +33,9 @@ h1{font-size:32px}
 .remove{background:#FEE2E2;color:#DC2626;border:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700}
 .checkout{width:100%;margin-top:14px;background:#16A34A;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}
 .empty{text-align:center;color:#94A3B8;padding:20px 0}
+.addProduct{background:#fff;border:2px dashed #2563EB;border-radius:16px;padding:18px;margin-top:24px}
+.addProduct input,.addProduct select{width:100%;padding:11px;border:1px solid #CBD5E1;border-radius:10px;margin-bottom:10px;outline:none}
+.addProduct button{width:100%;background:#0F172A;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -41,9 +44,9 @@ h1{font-size:32px}
 
 <div class="wrap">
 <h1>Shop Online</h1>
-<p class="sub">Kadai products - Online la order pannunga. No delivery - Pickup only.</p>
+<p class="sub">Shop products online. No delivery - Pickup only. <b id="totalProducts"></b> Products Available.</p>
 
-<div class="search"><input id="searchInput" placeholder="Search - Ex: Rice, Oil, Soap..." oninput="render()"><button onclick="render()">Search</button></div>
+<div class="search"><input id="searchInput" placeholder="Search - Ex: Rice, Chips, Soap..." oninput="render()"><button onclick="render()">Search</button></div>
 
 <div class="filters">
 <button onclick="setCat('All',this)" class="active">All</button>
@@ -51,9 +54,19 @@ h1{font-size:32px}
 <button onclick="setCat('Snacks',this)">Snacks</button>
 <button onclick="setCat('Drinks',this)">Drinks</button>
 <button onclick="setCat('Household',this)">Household</button>
+<button onclick="setCat('Chocolate',this)">Chocolate</button>
 </div>
 
 <div class="grid" id="products"></div>
+
+<div class="addProduct">
+<h3>Add Your Own Product</h3>
+<p style="color:#64748B;font-size:13px;margin:6px 0 12px">Want unlimited products? Add any product here. It will be saved in your shop.</p>
+<input id="newName" placeholder="Product Name - Ex: Kurkure">
+<input id="newPrice" type="number" placeholder="Price - Ex: 20">
+<select id="newCat"><option>Grocery</option><option>Snacks</option><option>Drinks</option><option>Household</option><option>Chocolate</option></select>
+<button onclick="addCustomProduct()">+ Add Product to Shop</button>
+</div>
 
 <div class="cartBox" id="cart">
 <h2>Your Cart</h2>
@@ -65,17 +78,34 @@ h1{font-size:32px}
 </div>
 
 <script>
-let products = [
+let defaultProducts = [
 {id:1,name:"Rice 5kg",cat:"Grocery",price:320,emoji:"🍚",desc:"Premium Ponni Rice"},
 {id:2,name:"Cooking Oil 1L",cat:"Grocery",price:145,emoji:"🫗",desc:"Sunflower Oil"},
 {id:3,name:"Toor Dal 1kg",cat:"Grocery",price:180,emoji:"🥣",desc:"Unpolished Dal"},
-{id:4,name:"Biscuit Pack",cat:"Snacks",price:30,emoji:"🍪",desc:"Choco Biscuit"},
-{id:5,name:"Chips 150g",cat:"Snacks",price:50,emoji:"🍟",desc:"Spicy Chips"},
-{id:6,name:"7UP 1L",cat:"Drinks",price:60,emoji:"🥤",desc:"Cool Drink"},
-{id:7,name:"Tea Powder 250g",cat:"Grocery",price:110,emoji:"🍵",desc:"Strong Tea"},
-{id:8,name:"Soap",cat:"Household",price:45,emoji:"🧼",desc:"Bath Soap"},
-{id:9,name:"Detergent 1kg",cat:"Household",price:120,emoji:"🧺",desc:"Washing Powder"},
+{id:4,name:"Tea Powder 250g",cat:"Grocery",price:110,emoji:"🍵",desc:"Strong Tea"},
+{id:5,name:"Sugar 1kg",cat:"Grocery",price:45,emoji:"🍬",desc:"White Sugar"},
+{id:6,name:"Salt 1kg",cat:"Grocery",price:25,emoji:"🧂",desc:"Iodized Salt"},
+{id:7,name:"Biscuit Pack",cat:"Snacks",price:30,emoji:"🍪",desc:"Choco Biscuit"},
+{id:8,name:"Chips 150g",cat:"Snacks",price:50,emoji:"🍟",desc:"Spicy Potato Chips"},
+{id:9,name:"Mixture 200g",cat:"Snacks",price:40,emoji:"🥜",desc:"Spicy Mixture"},
+{id:10,name:"Kurkure",cat:"Snacks",price:20,emoji:"🌶️",desc:"Masala Kurkure"},
+{id:11,name:"Popcorn",cat:"Snacks",price:35,emoji:"🍿",desc:"Butter Popcorn"},
+{id:12,name:"Murukku 250g",cat:"Snacks",price:60,emoji:"🥨",desc:"Crispy Murukku"},
+{id:13,name:"Cake Rusk",cat:"Snacks",price:55,emoji:"🍰",desc:"Sweet Cake Rusk"},
+{id:14,name:"Peanuts 500g",cat:"Snacks",price:70,emoji:"🥜",desc:"Roasted Peanuts"},
+{id:15,name:"7UP 1L",cat:"Drinks",price:60,emoji:"🥤",desc:"Cool Drink"},
+{id:16,name:"Pepsi 500ml",cat:"Drinks",price:40,emoji:"🥤",desc:"Chilled Pepsi"},
+{id:17,name:"Orange Juice 1L",cat:"Drinks",price:90,emoji:"🍊",desc:"Fresh Orange Juice"},
+{id:18,name:"Milk 1L",cat:"Drinks",price:55,emoji:"🥛",desc:"Fresh Cow Milk"},
+{id:19,name:"Soap",cat:"Household",price:45,emoji:"🧼",desc:"Bath Soap"},
+{id:20,name:"Detergent 1kg",cat:"Household",price:120,emoji:"🧺",desc:"Washing Powder"},
+{id:21,name:"Toothpaste",cat:"Household",price:85,emoji:"🪥",desc:"Mint Toothpaste"},
+{id:22,name:"Dairy Milk Chocolate",cat:"Chocolate",price:50,emoji:"🍫",desc:"Silk Chocolate Bar"},
+{id:23,name:"KitKat",cat:"Chocolate",price:30,emoji:"🍫",desc:"Wafer Chocolate"},
+{id:24,name:"5 Star",cat:"Chocolate",price:20,emoji:"🍫",desc:"Caramel Chocolate"},
 ];
+let customProducts = JSON.parse(localStorage.getItem("mathesh_custom_products") || "[]");
+let products = [...defaultProducts, ...customProducts];
 let cart = JSON.parse(localStorage.getItem("mathesh_cart") || "[]");
 let currentCat = "All";
 
@@ -99,9 +129,23 @@ function checkout(){
   alert("Order Placed! Total ₹" + cart.reduce((s,i)=>s+i.price*i.qty,0) + ". Show this in shop for pickup.");
   cart = []; save();
 }
+function addCustomProduct(){
+  let name = document.getElementById("newName").value.trim();
+  let price = parseInt(document.getElementById("newPrice").value);
+  let cat = document.getElementById("newCat").value;
+  if(!name || !price) return alert("Please enter product name and price!");
+  let newP = {id: Date.now(), name: name, cat: cat, price: price, emoji:"🛍️", desc:"Added by Shop Owner"};
+  customProducts.push(newP);
+  localStorage.setItem("mathesh_custom_products", JSON.stringify(customProducts));
+  products.push(newP);
+  document.getElementById("newName").value=""; document.getElementById("newPrice").value="";
+  alert("Product Added! Now your shop has " + products.length + " products.");
+  render();
+}
 function render(){
   let q = document.getElementById("searchInput").value.toLowerCase();
   let list = products.filter(p => (currentCat==="All" || p.cat===currentCat) && p.name.toLowerCase().includes(q));
+  document.getElementById("totalProducts").innerText = products.length;
   document.getElementById("products").innerHTML = list.length ? list.map(p=>`
     <div class="card"><div class="img">${p.emoji}</div><div class="card-body"><h3>${p.name}</h3><p>${p.desc} • ${p.cat}</p><div class="price">₹${p.price}</div><button class="add" onclick="addToCart(${p.id})">+ Add to Cart</button></div></div>
   `).join("") : `<p style="grid-column:1/-1;text-align:center;color:#94A3B8;padding:30px">No products found.</p>`;
