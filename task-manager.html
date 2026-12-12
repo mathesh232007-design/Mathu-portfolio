@@ -95,9 +95,14 @@ function setFilter(f, btn){
 }
 
 function clearDone(){
+  if(tasks.filter(t=>t.done).length===0){
+    alert("No completed tasks to clear!");
+    return;
+  }
   tasks = tasks.filter(t=>!t.done);
   save();
 }
+
 
 function render(){
   let list = document.getElementById("list");
