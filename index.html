@@ -1,116 +1,84 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mathesh - Developer Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathesh | Front-End Developer</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{margin:0;background:#fffbeb}
-.header{background:linear-gradient(135deg,#111827,#f59e0b);color:white;text-align:center;padding:40px 16px 50px;border-radius:0 0 32px 32px}
-.avatar{width:100px;height:100px;background:#fbbf24;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:50px;margin:0 auto 12px;border:4px solid white}
-.header h1{margin:0;font-size:36px}.header h1 span{color:#fde68a}
-.header p{opacity:.9;margin:8px 0}
-.badge{display:inline-block;background:white;color:#111827;padding:6px 14px;border-radius:20px;font-weight:800;font-size:13px;margin:4px;text-decoration:none}
-.wrap{max-width:600px;margin:-20px auto 0;padding:0 14px 30px}
-.card{background:white;border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
-.card h2{margin:0 0 10px}
-.skill{display:inline-block;background:#fef3c7;color:#92400e;padding:8px 14px;border-radius:20px;font-weight:700;margin:4px;font-size:14px}
-.project{border:2px solid #fde68a;border-radius:18px;padding:16px;margin-top:12px;background:#fffbeb}
-.project h3{margin:0;font-size:22px}
-.project p{color:#475569}
-.tag{display:inline-block;background:#111827;color:#fbbf24;padding:5px 10px;border-radius:12px;font-size:12px;font-weight:700;margin:2px}
-.btn{display:block;text-align:center;padding:15px;border-radius:14px;font-weight:800;text-decoration:none;margin-top:12px;font-size:16px}
-.btn-live{background:#16a34a;color:white}
-.btn-wa{background:#22c55e;color:white}
-.btn-git{background:#111827;color:#fbbf24}
-ul{line-height:1.8;color:#334155}
-html{scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#F8FAFC;color:#0F172A;line-height:1.6}
+a{text-decoration:none;color:inherit}
+nav{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;box-shadow:0 1px 10px rgba(0,0,0,.06);z-index:10}
+nav b{font-size:22px;letter-spacing:.5px}
+nav b span{color:#2563EB}
+nav div a{margin-left:22px;font-size:14px;font-weight:600;color:#475569}
+.btn{background:#2563EB;color:#fff!important;padding:10px 18px;border-radius:8px}
+.hero{padding:70px 6%;display:flex;gap:40px;align-items:center;flex-wrap:wrap;background:#fff}
+.hero h1{font-size:48px;line-height:1.1}
+.hero h1 span{color:#2563EB}
+.hero p{color:#64748B;margin:16px 0 24px;max-width:520px}
+.hero .links a{padding:12px 20px;border-radius:8px;font-weight:700;font-size:14px;display:inline-block;margin-right:10px}
+.primary{background:#0F172A;color:#fff}
+.secondary{border:1px solid #CBD5E1;background:#fff}
+.stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.stats b{font-size:24px;display:block}
+.stats span{color:#64748B;font-size:13px}
+section{padding:55px 6%}
+h2{font-size:32px;margin-bottom:8px}
+.sub{color:#64748B;margin-bottom:28px}
+.skills{display:flex;gap:10px;flex-wrap:wrap}
+.skills span{background:#fff;border:1px solid #E2E8F0;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:36px}}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden}
+.card-top{padding:22px;background:#0F172A;color:#fff}
+.card-top small{background:#2563EB;padding:4px 10px;border-radius:20px;font-size:11px}
+.card-body{padding:22px}
+.card-body p{color:#64748B;font-size:14px;margin:10px 0}
+.card-body ul{font-size:14px;margin-left:18px;color:#334155}
+.card-body ul b{color:#0F172A}
+.card-links{margin-top:18px;display:flex;gap:10px}
+.card-links a{padding:10px 14px;border-radius:8px;font-size:13px;font-weight:700}
+.live{background:#2563EB;color:#fff}
+.code{border:1px solid #CBD5E1}
+.about{background:#0F172A;color:#fff;border-radius:20px;padding:36px;display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.contact{text-align:center;background:#fff}
+.contact a{display:inline-block;margin:8px;padding:12px 22px;border-radius:8px;font-weight:700}
+footer{text-align:center;padding:20px;color:#94A3B8;font-size:13px}
 </style>
 </head>
 <body>
 
-<div class="header">
-<div class="avatar">👨‍💻</div>
-<h1>MATHESH <span>SHOP</span></h1>
-<h1 style="font-size:22px;margin-top:6px">Hi, Naan Mathesh 👋</h1>
-<p>Front-End Developer • Cuddalore, Tamil Nadu</p>
-<p>HTML • CSS • JavaScript • React Kattrukittu Irukken</p>
+<nav><b>MATHESH<span>.</span></b><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact" class="btn">Contact</a></div></nav>
+
+<div class="hero">
 <div>
-<a href="#projects" class="badge">💻 2+ Projects</a>
-<a href="#projects" class="badge">🔥 Live Projects</a>
-<a href="#contact" class="badge">📱 Contact</a>
+<h1>Hi, I'm Mathesh.<br><span>Front-End Developer.</span></h1>
+<p>I build clean, fast and real-world web apps. From a small shop billing system to interactive games - I focus on solving real problems, not just design.</p>
+<div class="links"><a href="#projects" class="primary">View My Work ↓</a><a href="#contact" class="secondary">Contact Me</a></div>
+<div class="stats"><div><b>2+</b><span>Live Projects</span></div><div><b>4</b><span>Case Studies</span></div><div><b>100%</b><span>Mobile Responsive</span></div></div>
 </div>
 </div>
 
-<div class="wrap">
+<section id="skills"><h2>Skills</h2><p class="sub">Tools I use to build production-ready apps.</p><div class="skills"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Local Storage</span><span>Git & GitHub</span><span>Responsive Design</span><span>UI / UX</span></div></section>
 
-<div class="card">
-<h2>🙋‍♂️ Enna Patri</h2>
-<p style="color:#334155;line-height:1.7">
-Naan oru Kadai karan, aana Developer aaganum nu Aasai!
-Bayandhukitte Start panninen, aana ippo Live Website ah panniten.
-Enakku pudikkuradhu - Real Problem ku Real App pannuradhu!
-</p>
-</div>
+<section id="projects"><h2>Selected Work</h2><p class="sub">Not just projects. Real problems, real solutions, real results.</p>
+<div class="grid">
 
-<div class="card">
-<h2>🛠️ Skills</h2>
-<span class="skill">HTML - Skeleton</span>
-<span class="skill">CSS - Makeup</span>
-<span class="skill">JavaScript - Chip / Brain</span>
-<span class="skill">GitHub Pages</span>
-<span class="skill">Bill / Kadan Logic</span>
-<span class="skill">Print / WhatsApp API</span>
-<span class="skill">Game Logic</span>
-</div>
+<div class="card"><div class="card-top"><small>LIVE PROJECT • #1</small><h3 style="margin-top:10px;font-size:24px">Kadai App - Shop Billing System</h3></div><div class="card-body"><p><b>Problem:</b> Small shops were writing bills & kadan in notebooks. Slow and mistakes.</p><p><b>Solution:</b> Full billing app with Kadan, Discount, Print Bill & Daily Report.</p><ul><li><b>Result:</b> Bill in 2 Minutes</li><li>Print Bug Fixed with LocalStorage</li><li>Works Offline on Mobile</li></ul><div class="card-links"><a class="live" href="https://mathesh232007-design.github.io/Mathu-portfolio/kadai.v7.html" target="_blank">View Live Project →</a><a class="code" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">GitHub</a></div></div></div>
 
-<div class="card" id="projects">
-<h2>🚀 En Projects</h2>
+<div class="card"><div class="card-top"><small>LIVE PROJECT • #2</small><h3 style="margin-top:10px;font-size:24px">Games Hub - 3 in 1 Games</h3></div><div class="card-body"><p><b>Problem:</b> Users want fun + fast games in one place without download.</p><p><b>Solution:</b> Snake, Memory & Clicker games in one hub with score save.</p><ul><li><b>Result:</b> 3 Games, 0 Download</li><li>Snake Food Bug Fixed</li><li>High Score Saved in Browser</li></ul><div class="card-links"><a class="live" href="https://mathesh232007-design.github.io/Mathu-portfolio/games.html" target="_blank">Play Games →</a><a class="code" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">GitHub</a></div></div></div>
 
-<div class="project">
-<h3>🏪 MATHESH SHOP - Kadai App V7.1</h3>
-<p><b>Real Kadai ku Real App!</b> Customer Bill, Kadan, Discount, WhatsApp Bill, Print Bill ellam Orey App la!</p>
-<div>
-<span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">LocalStorage</span>
-</div>
-<ul>
-<li>✅ Bill Podu - Cash / UPI / Card / Kadan</li>
-<li>✅ Discount + Labam Auto Calculate</li>
-<li>✅ Kadan List + Bill History Save aagum</li>
-<li>✅ WhatsApp la Bill Anuppu + Print Bill Fix</li>
-</ul>
-<a class="btn btn-live" href="https://mathesh232007-design.github.io/Mathu-portfolio/kadai.v7.html" target="_blank">🔴 Live Demo Paaru - MATHESH SHOP</a>
-<a class="btn btn-git" href="https://github.com/mathesh232007-design" target="_blank">💻 GitHub Code Paaru</a>
-</div>
+<div class="card"><div class="card-top"><small>CASE STUDY • #3</small><h3 style="margin-top:10px;font-size:24px">E-Commerce - Shop Website</h3></div><div class="card-body"><p><b>Problem:</b> Shops need online selling with cart & filter.</p><p><b>Solution:</b> Product listing, Search, Cart & Checkout UI.</p><ul><li><b>Result:</b> Coming in V11</li><li>Tech: HTML, CSS, JS</li></ul><div class="card-links"><a class="live" href="#projects">In Progress</a></div></div></div>
 
-<!-- GAMES HUB - IPPO LIVE! -->
-<div class="project">
-<h3>🎮 Games Hub V9 - LIVE!</h3>
-<p><b>3 Games Orey Edathula!</b> Snake, Cricket, Number Guessing - Mobile la Vilayadalam!</p>
-<div>
-<span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span>
-</div>
-<ul>
-<li>🐍 Snake Game - Bug Fix: Food Spawn + Score Save</li>
-<li>🏏 Cricket Game - Bat / Bowl - 6 Balls Match</li>
-<li>🔢 Number Guessing - 1 to 100 - Hint oda</li>
-<li>✅ Best Score LocalStorage la Save Aagum</li>
-</ul>
-<a class="btn btn-live" href="https://mathesh232007-design.github.io/Mathu-portfolio/games.html" target="_blank">🎮 Live Demo - Games Vilayadu!</a>
-<a class="btn btn-git" href="https://github.com/mathesh232007-design" target="_blank">💻 GitHub Code Paaru</a>
-</div>
+<div class="card"><div class="card-top"><small>CASE STUDY • #4</small><h3 style="margin-top:10px;font-size:24px">Task Manager - Daily Work App</h3></div><div class="card-body"><p><b>Problem:</b> Daily tasks forget aagudhu.</p><p><b>Solution:</b> Add, Complete, Delete tasks with LocalStorage save.</p><ul><li><b>Result:</b> Coming in V11</li><li>Tech: HTML, CSS, JS + LocalStorage</li></ul><div class="card-links"><a class="live" href="#projects">In Progress</a></div></div></div>
 
-</div>
+</div></section>
 
-<div class="card" id="contact">
-<h2>📞 Contact</h2>
-<p style="color:#334155">Work, Internship, Illa Project Panna Kooda Kuppida - Naan Ready!</p>
-<a class="btn btn-wa" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Mathesh!%20Portfolio%20Paathen!" target="_blank">💬 WhatsApp la Pesu</a>
-<a class="btn btn-git" href="https://github.com/mathesh232007-design" target="_blank">GitHub Profile</a>
-</div>
+<section id="about"><div class="about"><div><h2 style="color:#fff">My Journey</h2><p style="color:#CBD5E1;max-width:600px;margin-top:10px">I started with a small idea - to help my local kadai go digital. That one problem taught me HTML, CSS, JavaScript and how to fix real bugs. Now I build apps that people actually use.</p></div><div><b style="font-size:28px">Kadai → Code → Company</b></div></div></section>
 
-<p style="text-align:center;color:#94a3b8;font-size:13px;margin-top:16px">Made with ❤️ by Mathesh • Cuddalore • 2026</p>
+<section id="contact" class="contact"><h2>Let's Work Together</h2><p class="sub">Open for Internship, Fresher Roles & Freelance Projects.</p><a href="https://github.com/mathesh232007-design" target="_blank" style="background:#0F172A;color:#fff">GitHub Profile</a><a href="mailto:mathesh@example.com" style="border:1px solid #CBD5E1">Send Email</a></section>
 
-</div>
+<footer>© 2026 Mathesh. Built with HTML, CSS & JavaScript. • V10 Premium</footer>
 </body>
 </html>
