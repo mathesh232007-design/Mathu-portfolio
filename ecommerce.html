@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathesh Mart - Online Shop</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#F8FAFC;color:#0F172A}
+.top{background:#0F172A;color:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.top a{color:#93C5FD;font-size:13px;font-weight:700}
+.cartBtn{background:#2563EB;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 16px}
+h1{font-size:32px}
+.sub{color:#64748B;margin:6px 0 18px}
+.search{display:flex;gap:10px;margin-bottom:14px}
+.search input{flex:1;padding:12px;border:1px solid #CBD5E1;border-radius:10px;outline:none;font-size:15px}
+.search button{background:#0F172A;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{padding:8px 14px;border-radius:20px;border:1px solid #CBD5E1;background:#fff;cursor:pointer;font-weight:600}
+.filters button.active{background:#2563EB;color:#fff;border-color:#2563EB}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden}
+.card .img{font-size:48px;text-align:center;padding:22px 0;background:#EFF6FF}
+.card-body{padding:16px}
+.card-body h3{font-size:16px}
+.card-body p{color:#64748B;font-size:13px;margin:4px 0}
+.price{font-size:18px;font-weight:800;margin:8px 0}
+.add{width:100%;background:#2563EB;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;cursor:pointer}
+.cartBox{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:18px;margin-top:24px}
+.cartItem{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F1F5F9;font-size:14px}
+.remove{background:#FEE2E2;color:#DC2626;border:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700}
+.checkout{width:100%;margin-top:14px;background:#16A34A;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}
+.empty{text-align:center;color:#94A3B8;padding:20px 0}
+</style>
+</head>
+<body>
+
+<div class="top"><b>🛒 Mathesh Mart</b><div><a href="https://mathesh232007-design.github.io/Mathu-portfolio">← Portfolio</a> <button class="cartBtn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">Cart (<span id="cartCount">0</span>)</button></div></div>
+
+<div class="wrap">
+<h1>Shop Online</h1>
+<p class="sub">Kadai products - Online la order pannunga. No delivery - Pickup only.</p>
+
+<div class="search"><input id="searchInput" placeholder="Search - Ex: Rice, Oil, Soap..." oninput="render()"><button onclick="render()">Search</button></div>
+
+<div class="filters">
+<button onclick="setCat('All',this)" class="active">All</button>
+<button onclick="setCat('Grocery',this)">Grocery</button>
+<button onclick="setCat('Snacks',this)">Snacks</button>
+<button onclick="setCat('Drinks',this)">Drinks</button>
+<button onclick="setCat('Household',this)">Household</button>
+</div>
+
+<div class="grid" id="products"></div>
+
+<div class="cartBox" id="cart">
+<h2>Your Cart</h2>
+<div id="cartItems"></div>
+<h3 style="margin-top:12px">Total: ₹<span id="total">0</span></h3>
+<button class="checkout" onclick="checkout()">Place Order - Pickup in Shop</button>
+<p style="color:#64748B;font-size:12px;margin-top:8px">Order placed? Show this screen in shop. Built by Mathesh.</p>
+</div>
+</div>
+
+<script>
+let products = [
+{id:1,name:"Rice 5kg",cat:"Grocery",price:320,emoji:"🍚",desc:"Premium Ponni Rice"},
+{id:2,name:"Cooking Oil 1L",cat:"Grocery",price:145,emoji:"🫗",desc:"Sunflower Oil"},
+{id:3,name:"Toor Dal 1kg",cat:"Grocery",price:180,emoji:"🥣",desc:"Unpolished Dal"},
+{id:4,name:"Biscuit Pack",cat:"Snacks",price:30,emoji:"🍪",desc:"Choco Biscuit"},
+{id:5,name:"Chips 150g",cat:"Snacks",price:50,emoji:"🍟",desc:"Spicy Chips"},
+{id:6,name:"7UP 1L",cat:"Drinks",price:60,emoji:"🥤",desc:"Cool Drink"},
+{id:7,name:"Tea Powder 250g",cat:"Grocery",price:110,emoji:"🍵",desc:"Strong Tea"},
+{id:8,name:"Soap",cat:"Household",price:45,emoji:"🧼",desc:"Bath Soap"},
+{id:9,name:"Detergent 1kg",cat:"Household",price:120,emoji:"🧺",desc:"Washing Powder"},
+];
+let cart = JSON.parse(localStorage.getItem("mathesh_cart") || "[]");
+let currentCat = "All";
+
+function setCat(c, btn){
+  currentCat = c;
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+function save(){ localStorage.setItem("mathesh_cart", JSON.stringify(cart)); renderCart(); }
+function addToCart(id){
+  let item = cart.find(i=>i.id===id);
+  if(item) item.qty++;
+  else { let p = products.find(p=>p.id===id); cart.push({...p, qty:1}); }
+  save();
+  alert("Added to cart!");
+}
+function removeItem(id){ cart = cart.filter(i=>i.id!==id); save(); }
+function checkout(){
+  if(cart.length===0) return alert("Cart is empty! Add something first.");
+  alert("Order Placed! Total ₹" + cart.reduce((s,i)=>s+i.price*i.qty,0) + ". Show this in shop for pickup.");
+  cart = []; save();
+}
+function render(){
+  let q = document.getElementById("searchInput").value.toLowerCase();
+  let list = products.filter(p => (currentCat==="All" || p.cat===currentCat) && p.name.toLowerCase().includes(q));
+  document.getElementById("products").innerHTML = list.length ? list.map(p=>`
+    <div class="card"><div class="img">${p.emoji}</div><div class="card-body"><h3>${p.name}</h3><p>${p.desc} • ${p.cat}</p><div class="price">₹${p.price}</div><button class="add" onclick="addToCart(${p.id})">+ Add to Cart</button></div></div>
+  `).join("") : `<p style="grid-column:1/-1;text-align:center;color:#94A3B8;padding:30px">No products found.</p>`;
+  renderCart();
+}
+function renderCart(){
+  let box = document.getElementById("cartItems");
+  document.getElementById("cartCount").innerText = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById("total").innerText = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  if(cart.length===0){ box.innerHTML = `<div class="empty">Cart is empty. Add products above.</div>`; return; }
+  box.innerHTML = cart.map(i=>`<div class="cartItem"><span>${i.emoji} ${i.name} x ${i.qty} - ₹${i.price*i.qty}</span><button class="remove" onclick="removeItem(${i.id})">Remove</button></div>`).join("");
+}
+render();
+</script>
+</body>
+</html>
