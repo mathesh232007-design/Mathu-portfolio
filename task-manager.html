@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager - Mathesh</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#F8FAFC;color:#0F172A;min-height:100vh}
+.top{background:#0F172A;color:#fff;padding:22px 6%;display:flex;justify-content:space-between;align-items:center}
+.top a{color:#93C5FD;font-size:13px;font-weight:700}
+.wrap{max-width:700px;margin:0 auto;padding:24px 16px}
+h1{font-size:32px}
+.sub{color:#64748B;margin:6px 0 20px;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px;text-align:center}
+.stat b{font-size:24px;display:block}
+.stat span{font-size:12px;color:#64748B}
+.addBox{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;gap:10px}
+.addBox input{flex:1;padding:12px;border:1px solid #CBD5E1;border-radius:10px;outline:none;font-size:15px}
+.addBox button{background:#2563EB;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+.filters{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.filters button{padding:8px 14px;border-radius:20px;border:1px solid #CBD5E1;background:#fff;cursor:pointer;font-weight:600;font-size:13px}
+.filters button.active{background:#0F172A;color:#fff;border-color:#0F172A}
+.task{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.task.done{opacity:.6}
+.task.done .tText{text-decoration:line-through}
+.task input[type="checkbox"]{width:20px;height:20px;accent-color:#2563EB;cursor:pointer}
+.tText{flex:1;font-weight:600;font-size:15px}
+.del{background:#FEE2E2;color:#DC2626;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+.empty{text-align:center;color:#94A3B8;padding:40px 0;font-size:14px}
+.clear{width:100%;margin-top:10px;background:#fff;border:1px solid #FCA5A5;color:#DC2626;padding:11px;border-radius:10px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="top"><b>✅ Task Manager</b><a href="https://mathesh232007-design.github.io/Mathu-portfolio">← Back to Portfolio</a></div>
+
+<div class="wrap">
+<h1>My Tasks</h1>
+<p class="sub">Add your daily tasks. Complete them. Stay focused.</p>
+
+<div class="stats">
+<div class="stat"><b id="total">0</b><span>Total</span></div>
+<div class="stat"><b id="doneCount" style="color:#16A34A">0</b><span>Completed</span></div>
+<div class="stat"><b id="pending" style="color:#2563EB">0</b><span>Pending</span></div>
+</div>
+
+<div class="addBox">
+<input id="taskInput" placeholder="Ex: Check kadai bills...">
+<button onclick="addTask()">+ Add</button>
+</div>
+
+<div class="filters">
+<button onclick="setFilter('all',this)" class="active">All</button>
+<button onclick="setFilter('pending',this)">Pending</button>
+<button onclick="setFilter('done',this)">Completed</button>
+</div>
+
+<div id="list"></div>
+<button class="clear" onclick="clearDone()">Clear Completed Tasks</button>
+<p style="text-align:center;color:#94A3B8;font-size:12px;margin-top:16px">Saved automatically in your browser • Built by Mathesh</p>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("mathesh_tasks") || "[]");
+let filter = "all";
+let input = document.getElementById("taskInput");
+input.addEventListener("keypress", e => { if(e.key==="Enter") addTask(); });
+
+function save(){ localStorage.setItem("mathesh_tasks", JSON.stringify(tasks)); render(); }
+
+function addTask(){
+  let val = input.value.trim();
+  if(!val) return alert("Please type a task first!");
+  tasks.unshift({text: val, done: false, time: Date.now()});
+  input.value = "";
+  save();
+}
+
+function toggle(i){
+  tasks[i].done = !tasks[i].done;
+  save();
+}
+
+function delTask(i){
+  if(confirm("Do you want to delete this task?")){ tasks.splice(i,1); save(); }
+}
+
+function setFilter(f, btn){
+  filter = f;
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function clearDone(){
+  tasks = tasks.filter(t=>!t.done);
+  save();
+}
+
+function render(){
+  let list = document.getElementById("list");
+  let filtered = tasks.filter(t=>{
+    if(filter==="pending") return !t.done;
+    if(filter==="done") return t.done;
+    return true;
+  });
+  document.getElementById("total").innerText = tasks.length;
+  document.getElementById("doneCount").innerText = tasks.filter(t=>t.done).length;
+  document.getElementById("pending").innerText = tasks.filter(t=>!t.done).length;
+
+  if(filtered.length===0){
+    list.innerHTML = `<div class="empty">No tasks here. Add one above 👆</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(t=>{
+    let realIndex = tasks.indexOf(t);
+    return `<div class="task ${t.done?'done':''}">
+      <input type="checkbox" ${t.done?'checked':''} onchange="toggle(${realIndex})">
+      <span class="tText">${t.text}</span>
+      <button class="del" onclick="delTask(${realIndex})">Delete</button>
+    </div>`;
+  }).join("");
+}
+render();
+</script>
+</body>
+</html>
