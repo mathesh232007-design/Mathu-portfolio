@@ -9,38 +9,37 @@
 body{background:#F8FAFC;color:#0F172A}
 a{text-decoration:none}
 .top{background:#0F172A;color:#fff;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.top b{font-size:20px}
-.top b span{color:#60A5FA}
+.top b{font-size:20px}.top b span{color:#60A5FA}
 .top a{color:#CBD5E1;font-size:14px;margin-left:16px;font-weight:600}
 .hero{background:linear-gradient(135deg,#0F172A,#2563EB);color:#fff;padding:50px 6% 40px;text-align:center}
-.hero h1{font-size:38px;line-height:1.2}
-.hero h1 span{color:#60A5FA}
+.hero h1{font-size:38px;line-height:1.2}.hero h1 span{color:#60A5FA}
 .hero p{opacity:.9;margin:14px auto;max-width:600px;font-size:15px;line-height:1.6}
 .heroBtn{display:inline-block;background:#fff;color:#0F172A;padding:12px 22px;border-radius:10px;font-weight:800;margin:6px}
 .heroBtn2{display:inline-block;background:#2563EB;color:#fff;padding:12px 22px;border-radius:10px;font-weight:800;margin:6px;border:1px solid #60A5FA}
 .wrap{max-width:1000px;margin:0 auto;padding:28px 16px}
-h2{font-size:26px;margin-bottom:6px}
-.sub{color:#64748B;margin-bottom:18px;font-size:14px}
+h2{font-size:26px;margin-bottom:6px}.sub{color:#64748B;margin-bottom:18px;font-size:14px}
 .skills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .skills span{background:#fff;border:1px solid #E2E8F0;padding:8px 14px;border-radius:20px;font-weight:700;font-size:13px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:28px}}
 .card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;padding-bottom:16px}
 .card .thumb{font-size:52px;text-align:center;padding:26px 0;background:#EFF6FF}
-.card-body{padding:16px}
-.card-body h3{font-size:18px}
+.card-body{padding:16px}.card-body h3{font-size:18px}
 .card-body p{color:#64748B;font-size:13px;line-height:1.6;margin:6px 0}
-.tag{color:#16A34A;font-weight:700;font-size:12px}
-.tech{color:#64748B;font-size:12px}
-.btn{display:block;text-align:center;background:#0F172A;color:#fff;padding:12px;border-radius:10px;font-weight:800;margin:12px 16px 0}
+.tag{color:#16A34A;font-weight:700;font-size:12px}.tech{color:#64748B;font-size:12px}
+.btn{display:block;text-align:center;background:#0F172A;color:#fff;padding:12px;border-radius:10px;font-weight:800;margin:12px 16px 0;cursor:pointer;border:none;width:calc(100% - 32px);font-size:15px}
 .btnBlue{display:block;text-align:center;background:#2874F0;color:#fff;padding:12px;border-radius:10px;font-weight:800;margin:12px 16px 0}
 .about{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px;margin-top:26px;line-height:1.7;font-size:14px}
 .about b{color:#2563EB}
 .contact{background:#0F172A;color:#fff;border-radius:16px;padding:24px;margin-top:26px;text-align:center}
-.contact h2{color:#fff}
-.contact p{opacity:.85;margin:8px 0;font-size:14px}
-.contact a{color:#93C5FD;font-weight:700}
+.contact p{opacity:.85;margin:8px 0;font-size:14px}.contact a{color:#93C5FD;font-weight:700}
 .footer{text-align:center;color:#94A3B8;font-size:12px;padding:20px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modalBox{background:#fff;width:100%;max-width:440px;border-radius:14px;padding:22px;max-height:90vh;overflow:auto}
+.modalBox input{width:100%;padding:11px;border:1px solid #D5D5D5;border-radius:8px;margin-bottom:10px;outline:none}
+.modalBox button{width:100%;padding:11px;border:none;border-radius:8px;font-weight:800;cursor:pointer;margin-top:6px}
+.demoItem{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:14px}
 </style>
 </head>
 <body>
@@ -58,14 +57,10 @@ h2{font-size:26px;margin-bottom:6px}
 <div class="wrap" id="projects">
 <h2>My Projects 🚀</h2>
 <p class="sub">4 Live Projects - All Working. Click to try them live.</p>
-
-<div class="skills">
-<span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span><span>Responsive Design</span><span>GitHub</span>
-</div>
+<div class="skills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span><span>Responsive Design</span><span>GitHub</span></div>
 
 <div class="grid">
 
-<!-- PROJECT 4 - ECOMMERCE - HIGHLIGHT -->
 <div class="card" style="border:2px solid #2874F0;box-shadow:0 8px 24px rgba(40,116,240,.15)">
 <div class="thumb">🛒</div>
 <div class="card-body">
@@ -78,40 +73,37 @@ h2{font-size:26px;margin-bottom:6px}
 <a class="btnBlue" href="ecommerce.html" target="_blank">🚀 View Live Project</a>
 </div>
 
-<!-- PROJECT 1 -->
 <div class="card">
 <div class="thumb">🏪</div>
 <div class="card-body">
 <h3>Kadai App - Shop Management</h3>
 <p>Small shop owners can add products, manage stock and calculate billing easily. Made for local kadai shops in Tamil Nadu.</p>
-<p class="tag">✅ Live Project</p>
+<p class="tag">✅ Live Demo Inside Portfolio</p>
 <p class="tech">HTML • CSS • JavaScript</p>
 </div>
-<a class="btn" href="https://mathesh232007-design.github.io/Mathu-portfolio" target="_blank">View Project</a>
+<button class="btn" onclick="openDemo('kadai')">View Project - Try Live Demo</button>
 </div>
 
-<!-- PROJECT 2 -->
 <div class="card">
 <div class="thumb">🎮</div>
 <div class="card-body">
-<h3>Games Hub</h3>
-<p>Fun mini games collection in one website. Playable games with score tracking and clean UI for mobile users.</p>
-<p class="tag">✅ Live Project</p>
+<h3>Games Hub - Guess Number Game</h3>
+<p>Fun mini game - Computer oru number yosikum, neenga kandupidikanum. Score tracking oda full working game.</p>
+<p class="tag">✅ Live Demo Inside Portfolio</p>
 <p class="tech">HTML • CSS • JavaScript</p>
 </div>
-<a class="btn" href="https://mathesh232007-design.github.io/Mathu-portfolio" target="_blank">View Project</a>
+<button class="btn" onclick="openDemo('game')">View Project - Play Now</button>
 </div>
 
-<!-- PROJECT 3 -->
 <div class="card">
 <div class="thumb">✅</div>
 <div class="card-body">
 <h3>Task Manager</h3>
 <p>Daily tasks app - Add, Complete, Delete tasks. Data saves even after refresh using LocalStorage.</p>
-<p class="tag">✅ Live Project</p>
+<p class="tag">✅ Live Demo Inside Portfolio</p>
 <p class="tech">HTML • CSS • JavaScript • LocalStorage</p>
 </div>
-<a class="btn" href="https://mathesh232007-design.github.io/Mathu-portfolio" target="_blank">View Project</a>
+<button class="btn" onclick="openDemo('task')">View Project - Try Live Demo</button>
 </div>
 
 </div>
@@ -120,7 +112,7 @@ h2{font-size:26px;margin-bottom:6px}
 <h2>About Me 👋</h2>
 <p>Hi, I'm <b>Mathesh E</b> from <b>Cuddalore, Tamil Nadu</b>. I love building websites that people can actually use.</p>
 <p style="margin-top:10px">I started with HTML & CSS, then learned JavaScript and built real projects like <b>Mathesh Mart - E-Commerce</b> with Cart, Wishlist, Checkout and Order Tracking.</p>
-<p style="margin-top:10px">My goal is to become a <b>Full Stack Developer</b> and work in a big IT company. I'm learning every day and building projects to improve my skills.</p>
+<p style="margin-top:10px">My goal is to become a <b>Full Stack Developer</b> and work in a big IT company.</p>
 </div>
 
 <div class="contact" id="contact">
@@ -128,12 +120,76 @@ h2{font-size:26px;margin-bottom:6px}
 <p>Want to hire me? Or want a website for your shop?</p>
 <p>📍 Cuddalore, Tamil Nadu, India</p>
 <p><a href="https://github.com/mathesh232007-design" target="_blank">GitHub - mathesh232007-design</a></p>
-<p style="margin-top:14px"><a href="mailto:mathesh@example.com" style="background:#fff;color:#0F172A;padding:11px 22px;border-radius:10px;display:inline-block">📧 Contact Me</a></p>
+</div>
 </div>
 
-</div>
+<div class="footer">© 2026 Mathesh E • Built with ❤️ in Cuddalore</div>
 
-<div class="footer">© 2026 Mathesh E • Built with ❤️ in Cuddalore • Mathesh Mart - E-Commerce Project</div>
+<!-- DEMO MODAL -->
+<div class="modal" id="demoModal"><div class="modalBox"><div id="demoContent"></div><button style="background:#F0F0F0;color:#333" onclick="closeDemo()">Close</button></div></div>
 
+<script>
+let kadaiItems = [{name:"Rice 5kg",price:320},{name:"Oil 1L",price:145}];
+let tasks = ["Learn JavaScript","Build Portfolio"];
+let secret = Math.floor(Math.random()*10)+1;
+let score = 10;
+
+function openDemo(type){
+  let box = document.getElementById("demoContent");
+  if(type==='kadai'){
+    box.innerHTML = `<h2>🏪 Kadai App - Live Demo</h2><p style="color:#64748B;font-size:13px;margin:8px 0">Add product & see billing like real shop.</p>
+    <input id="kName" placeholder="Product Name - Ex: Sugar"><input id="kPrice" type="number" placeholder="Price">
+    <button style="background:#0F172A;color:#fff" onclick="addKadai()">+ Add Product</button>
+    <div id="kadaiList" style="margin-top:12px"></div><h3 id="kadaiTotal" style="margin-top:10px"></h3>`;
+    renderKadai();
+  }
+  if(type==='game'){
+    secret = Math.floor(Math.random()*10)+1; score = 10;
+    box.innerHTML = `<h2>🎮 Guess Number - Live Demo</h2><p style="color:#64748B;font-size:13px;margin:8px 0">Computer 1 to 10 kulla oru number yosichirukku. Kandupidi!</p>
+    <p>Score: <b id="gameScore">10</b></p>
+    <input id="guessNum" type="number" placeholder="1 to 10 - Number Podu">
+    <button style="background:#2563EB;color:#fff" onclick="checkGuess()">Check</button>
+    <p id="gameMsg" style="margin-top:10px;font-weight:700"></p>`;
+  }
+  if(type==='task'){
+    box.innerHTML = `<h2>✅ Task Manager - Live Demo</h2><p style="color:#64748B;font-size:13px;margin:8px 0">Task add pannu, mudicha tick pannu.</p>
+    <input id="taskInput" placeholder="New Task - Ex: Learn JavaScript">
+    <button style="background:#16A34A;color:#fff" onclick="addTask()">+ Add Task</button>
+    <div id="taskList" style="margin-top:12px"></div>`;
+    renderTasks();
+  }
+  document.getElementById("demoModal").classList.add("open");
+}
+function closeDemo(){ document.getElementById("demoModal").classList.remove("open"); }
+function addKadai(){
+  let n = document.getElementById("kName").value.trim();
+  let p = parseInt(document.getElementById("kPrice").value);
+  if(!n || !p) return alert("Name & Price Podu da!");
+  kadaiItems.push({name:n,price:p});
+  document.getElementById("kName").value=""; document.getElementById("kPrice").value="";
+  renderKadai();
+}
+function renderKadai(){
+  let el = document.getElementById("kadaiList"); if(!el) return;
+  el.innerHTML = kadaiItems.map(i=>`<div class="demoItem"><span>${i.name}</span><b>₹${i.price}</b></div>`).join("");
+  document.getElementById("kadaiTotal").innerText = "Total Bill: ₹" + kadaiItems.reduce((s,i)=>s+i.price,0);
+}
+function addTask(){
+  let v = document.getElementById("taskInput").value.trim();
+  if(!v) return alert("Task Type Pannu da!");
+  tasks.push(v); document.getElementById("taskInput").value=""; renderTasks();
+}
+function renderTasks(){
+  let el = document.getElementById("taskList"); if(!el) return;
+  el.innerHTML = tasks.map((t,i)=>`<div class="demoItem"><span>✅ ${t}</span><button style="width:auto;padding:4px 10px;background:#FEE2E2;color:#DC2626" onclick="tasks.splice(${i},1);renderTasks()">Delete</button></div>`).join("");
+}
+function checkGuess(){
+  let g = parseInt(document.getElementById("guessNum").value);
+  let msg = document.getElementById("gameMsg");
+  if(!g) return msg.innerText = "Number Podu da!";
+  if(g===secret){ msg.innerText = "🎉 Correct da! Super! Score: " + score; msg.style.color="#16A34A"; }
+  else { score--; document.getElementById("gameScore").innerText = score; msg.innerText = g < secret ? "Periya Number Try Pannu ⬆️" : "Chinna Number Try Pannu ⬇️"; msg.style.color="#DC2626"; }
+}
+</script>
 </body>
 </html>
