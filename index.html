@@ -3,50 +3,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathesh | Front-End Developer</title>
+<title>Mathesh E - Portfolio | Web Developer</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#F8FAFC;color:#0F172A;line-height:1.6}
-a{text-decoration:none;color:inherit}
-nav{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;box-shadow:0 1px 10px rgba(0,0,0,.06);z-index:10}
-nav b{font-size:22px;letter-spacing:.5px}
-nav b span{color:#2563EB}
-nav div a{margin-left:22px;font-size:14px;font-weight:600;color:#475569}
-.btn{background:#2563EB;color:#fff!important;padding:10px 18px;border-radius:8px}
-.hero{padding:70px 6%;display:flex;gap:40px;align-items:center;flex-wrap:wrap;background:#fff}
-.hero h1{font-size:48px;line-height:1.1}
-.hero h1 span{color:#2563EB}
-.hero p{color:#64748B;margin:16px 0 24px;max-width:520px}
-.hero .links a{padding:12px 20px;border-radius:8px;font-weight:700;font-size:14px;display:inline-block;margin-right:10px}
-.primary{background:#0F172A;color:#fff}
-.secondary{border:1px solid #CBD5E1;background:#fff}
-.stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
-.stats b{font-size:24px;display:block}
-.stats span{color:#64748B;font-size:13px}
-section{padding:55px 6%}
-h2{font-size:32px;margin-bottom:8px}
-.sub{color:#64748B;margin-bottom:28px}
-.skills{display:flex;gap:10px;flex-wrap:wrap}
-.skills span{background:#fff;border:1px solid #E2E8F0;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:36px}}
-.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden}
-.card-top{padding:22px;background:#0F172A;color:#fff}
-.card-top small{background:#2563EB;padding:4px 10px;border-radius:20px;font-size:11px}
-.card-body{padding:22px}
-.card-body p{color:#64748B;font-size:14px;margin:10px 0}
-.card-body ul{font-size:14px;margin-left:18px;color:#334155}
-.card-body ul b{color:#0F172A}
-.card-links{margin-top:18px;display:flex;gap:10px}
-.card-links a{padding:10px 14px;border-radius:8px;font-size:13px;font-weight:700}
-.live{background:#2563EB;color:#fff}
-.code{border:1px solid #CBD5E1}
-.about{background:#0F172A;color:#fff;border-radius:20px;padding:36px;display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-.contact{text-align:center;background:#fff}
-.contact a{display:inline-block;margin:8px;padding:12px 22px;border-radius:8px;font-weight:700}
-footer{text-align:center;padding:20px;color:#94A3B8;font-size:13px}
+body{background:#F8FAFC;color:#0F172A}
+a{text-decoration:none}
+.top{background:#0F172A;color:#fff;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.top b{font-size:20px}
+.top b span{color:#60A5FA}
+.top a{color:#CBD5E1;font-size:14px;margin-left:16px;font-weight:600}
+.hero{background:linear-gradient(135deg,#0F172A,#2563EB);color:#fff;padding:50px 6% 40px;text-align:center}
+.hero h1{font-size:38px;line-height:1.2}
+.hero h1 span{color:#60A5FA}
+.hero p{opacity:.9;margin:14px auto;max-width:600px;font-size:15px;line-height:1.6}
+.heroBtn{display:inline-block;background:#fff;color:#0F172A;padding:12px 22px;border-radius:10px;font-weight:800;margin:6px}
+.heroBtn2{display:inline-block;background:#2563EB;color:#fff;padding:12px 22px;border-radius:10px;font-weight:800;margin:6px;border:1px solid #60A5FA}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px}
+h2{font-size:26px;margin-bottom:6px}
+.sub{color:#64748B;margin-bottom:18px;font-size:14px}
+.skills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.skills span{background:#fff;border:1px solid #E2E8F0;padding:8px 14px;border-radius:20px;font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:28px}}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;padding-bottom:16px}
+.card .thumb{font-size:52px;text-align:center;padding:26px 0;background:#EFF6FF}
+.card-body{padding:16px}
+.card-body h3{font-size:18px}
+.card-body p{color:#64748B;font-size:13px;line-height:1.6;margin:6px 0}
+.tag{color:#16A34A;font-weight:700;font-size:12px}
+.tech{color:#64748B;font-size:12px}
+.btn{display:block;text-align:center;background:#0F172A;color:#fff;padding:12px;border-radius:10px;font-weight:800;margin:12px 16px 0}
+.btnBlue{display:block;text-align:center;background:#2874F0;color:#fff;padding:12px;border-radius:10px;font-weight:800;margin:12px 16px 0}
+.about{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px;margin-top:26px;line-height:1.7;font-size:14px}
+.about b{color:#2563EB}
+.contact{background:#0F172A;color:#fff;border-radius:16px;padding:24px;margin-top:26px;text-align:center}
+.contact h2{color:#fff}
+.contact p{opacity:.85;margin:8px 0;font-size:14px}
+.contact a{color:#93C5FD;font-weight:700}
+.footer{text-align:center;color:#94A3B8;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
 
-<nav><b>MATHESH<span>.</span></b><div><a href="#projects">
+<div class="top"><b>Mathesh<span> .E</span></b><div><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></div>
+
+<div class="hero">
+<p style="font-size:13px;letter-spacing:1px;opacity:.7">👋 HELLO, I'M MATHESH FROM CUDDALORE</p>
+<h1>Web Developer<br><span>Building Real Projects</span></h1>
+<p>I build real working websites like E-Commerce, Shop Apps & Games using HTML, CSS & JavaScript. Not just designs - Live Projects that actually work.</p>
+<a class="heroBtn" href="#projects">View My Projects ↓</a>
+<a class="heroBtn2" href="#contact">Contact Me</a>
+</div>
+
+<div class="wrap" id="projects">
+<h2>My Projects 🚀</h2>
+<p class="sub">4 Live Projects - All Working. Click to try them live.</p>
+
+<div class="skills">
+<span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span><span>Responsive Design</span><span>GitHub</span>
+</div>
+
+<div class="grid">
+
+<!-- PROJECT 4 - ECOMMERCE - HIGHLIGHT -->
+<div class="card" style="border:2px solid #2874F0;box-shadow:0 8px 24px rgba(40,116,240,.15)">
+<div class="thumb">🛒</div>
+<div class="card-body">
+<span style="background:#2874F0;color:#fff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800">⭐ FEATURED PROJECT</span>
+<h3 style="margin-top:10px">Mathesh Mart - E-Commerce Website</h3>
+<p>Flipkart / Meesho style full shopping website. Mobile, Headphone, Selfie Stick, Smart Watch, Grocery - 20+ Products with Offers.</p>
+<p class="tag">✅ Cart • Wishlist • Sort • Search • Product Details • Checkout • Order Tracking</p>
+<p class="tech">HTML • CSS • JavaScript • LocalStorage</p>
+</div>
+<a class="btnBlue" href="ecommerce.html" target="_blank">🚀 View Live Project</a>
+</div>
+
+<!-- PROJECT 1 -->
+<div class="card">
+<div class="thumb">🏪</div>
+<div class="card-body">
+<h3>Kadai App - Shop Management</h3>
+<p>Small shop owners can add products, manage stock and calculate billing easily. Made for local kadai shops in Tamil Nadu.</p>
+<p class="tag">✅ Live Project</p>
+<p class="tech">HTML • CSS • JavaScript</p>
+</div>
+<a class="btn" href="https://mathesh232007-design.github.io/Mathu-portfolio" target="_blank">View Project</a>
+</div>
+
+<!-- PROJECT 2 -->
+<div class="card">
+<div class="thumb">🎮</div>
+<div class="card-body">
+<h3>Games Hub</h3>
+<p>Fun mini games collection in one website. Playable games with score tracking and clean UI for mobile users.</p>
+<p class="tag">✅ Live Project</p>
+<p class="tech">HTML • CSS • JavaScript</p>
+</div>
+<a class="btn" href="https://mathesh232007-design.github.io/Mathu-portfolio" target="_blank">View Project</a>
+</div>
+
+<!-- PROJECT 3 -->
+<div class="card">
+<div class="thumb">✅</div>
+<div class="card-body">
+<h3>Task Manager</h3>
+<p>Daily tasks app - Add, Complete, Delete tasks. Data saves even after refresh using LocalStorage.</p>
+<p class="tag">✅ Live Project</p>
+<p class="tech">HTML • CSS • JavaScript • LocalStorage</p>
+</div>
+<a class="btn" href="https://mathesh232007-design.github.io/Mathu-portfolio" target="_blank">View Project</a>
+</div>
+
+</div>
+
+<div class="about" id="about">
+<h2>About Me 👋</h2>
+<p>Hi, I'm <b>Mathesh E</b> from <b>Cuddalore, Tamil Nadu</b>. I love building websites that people can actually use.</p>
+<p style="margin-top:10px">I started with HTML & CSS, then learned JavaScript and built real projects like <b>Mathesh Mart - E-Commerce</b> with Cart, Wishlist, Checkout and Order Tracking.</p>
+<p style="margin-top:10px">My goal is to become a <b>Full Stack Developer</b> and work in a big IT company. I'm learning every day and building projects to improve my skills.</p>
+</div>
+
+<div class="contact" id="contact">
+<h2>Let's Work Together 🤝</h2>
+<p>Want to hire me? Or want a website for your shop?</p>
+<p>📍 Cuddalore, Tamil Nadu, India</p>
+<p><a href="https://github.com/mathesh232007-design" target="_blank">GitHub - mathesh232007-design</a></p>
+<p style="margin-top:14px"><a href="mailto:mathesh@example.com" style="background:#fff;color:#0F172A;padding:11px 22px;border-radius:10px;display:inline-block">📧 Contact Me</a></p>
+</div>
+
+</div>
+
+<div class="footer">© 2026 Mathesh E • Built with ❤️ in Cuddalore • Mathesh Mart - E-Commerce Project</div>
+
+</body>
+</html>
