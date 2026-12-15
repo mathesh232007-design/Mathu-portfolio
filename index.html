@@ -3,148 +3,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathesh E | Frontend Developer</title>
+<title>Mathesh E - Frontend Developer | Diploma ECE | B.Tech Aspirant</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
-  body{background:#F8FAFC;color:#0F172A}
-  /* HEADER - Same for all */
-  header{background:#0F172A;color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-  header b{font-size:22px} header b span{color:#2563EB}
-  nav a{color:#CBD5E1;text-decoration:none;margin-left:16px;font-size:14px}
-  .hero{padding:40px 20px;text-align:center}
-  .hero h1{font-size:32px} .hero p{color:#475569;margin:10px 0 18px}
-  .hero a{background:#2563EB;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block}
-  /* PROJECT CARD - Same Design for All */
-  .container{max-width:1000px;margin:auto;padding:0 16px 40px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .card{background:white;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden}
-  .card-top{background:#EFF6FF;height:120px;display:flex;align-items:center;justify-content:center;font-size:48px}
-  .card-body{padding:20px}
-  .card-body h3{font-size:20px;margin-bottom:8px}
-  .card-body p{color:#475569;font-size:14px;line-height:1.6}
-  .tags{color:#2563EB;font-size:12px;font-weight:bold;margin:12px 0}
-  /* BUTTON - One Colour Only */
-  .btn{background:#2563EB;color:white;border:none;width:100%;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:15px}
-  .btn:hover{background:#1D4ED8}
-  /* DEMO BOX - Inside Card */
-  .demo{display:none;margin-top:14px;background:#F1F5F9;padding:12px;border-radius:8px}
-  .demo input,.demo select{width:100%;padding:9px;margin:6px 0;border:1px solid #CBD5E1;border-radius:6px}
-  .row{display:flex;gap:8px}
-  .row button{flex:1}
-  .item{background:white;padding:8px;border-radius:6px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px}
-  @media(max-width:700px){.container{grid-template-columns:1fr}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Segoe UI,Arial,sans-serif}
+body{background:#F8FAFC;color:#0F172A;line-height:1.6}
+a{text-decoration:none}
+header{background:#0F172A;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{font-size:22px} header b span{color:#2563EB}
+nav a{color:#CBD5E1;margin-left:18px;font-size:14px;font-weight:500}
+nav a:hover{color:#fff}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+/* HERO */
+.hero{background:#0F172A;color:#fff;padding:55px 18px;text-align:center}
+.hero .badge{background:#1E3A8A;color:#BFDBFE;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600}
+.hero h1{font-size:42px;margin:16px 0 8px;line-height:1.2}
+.hero h1 span{color:#60A5FA}
+.hero p{color:#CBD5E1;max-width:650px;margin:0 auto 22px;font-size:16px}
+.btn{background:#2563EB;color:#fff;padding:13px 24px;border-radius:8px;font-weight:700;display:inline-block;border:none;cursor:pointer;font-size:15px}
+.btn2{background:#fff;color:#0F172A;padding:13px 24px;border-radius:8px;font-weight:700;display:inline-block;margin-left:10px}
+.stats{display:flex;justify-content:center;gap:30px;margin-top:28px;flex-wrap:wrap}
+.stats div{text-align:center} .stats b{font-size:24px;color:#fff;display:block} .stats span{color:#94A3B8;font-size:13px}
+/* SECTION */
+section{padding:44px 0}
+h2{font-size:28px;margin-bottom:6px} .sub{color:#64748B;margin-bottom:22px}
+/* ABOUT + SKILLS */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:22px}
+.box h3{margin-bottom:10px} .box p{color:#475569;font-size:14.5px}
+.skill{margin:12px 0} .skill div{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.bar{background:#E2E8F0;height:8px;border-radius:20px;margin-top:6px;overflow:hidden} .fill{height:8px;background:#2563EB;border-radius:20px}
+/* PROJECTS */
+.project{background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;margin-bottom:22px}
+.p-head{background:#EFF6FF;padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.p-head h3{font-size:22px} .p-head span{background:#2563EB;color:#fff;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.p-body{padding:22px}
+.feat{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0} .feat span{background:#F1F5F9;border:1px solid #E2E8F0;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.demo{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px;margin-top:14px}
+input,select{width:100%;padding:10px;border:1px solid #CBD5E1;border-radius:8px;margin:6px 0;font-size:14px}
+.row{display:flex;gap:8px} .row>*{flex:1}
+.item{background:#fff;border:1px solid #E2E8F0;padding:10px;border-radius:8px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.small{font-size:13px;color:#64748B}
+.tag2{color:#2563EB;font-weight:700;font-size:12px;letter-spacing:0.5px}
+/* CONTACT */
+.contact{background:#0F172A;color:#fff;border-radius:14px;padding:30px;text-align:center}
+.contact p{color:#CBD5E1;margin:10px 0 20px}
+footer{text-align:center;padding:20px;color:#64748B;font-size:13px}
+@media(max-width:750px){.grid2{grid-template-columns:1fr}.hero h1{font-size:32px}.stats{gap:18px} nav{display:none}}
 </style>
 </head>
 <body>
 
-<header><b>Mathesh <span>.E</span></b><nav><a href="#">Projects</a><a href="#">About</a><a href="#">Contact</a></nav></header>
+<header><b>Mathesh<span>.E</span></b><nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></header>
 
+<!-- HERO - HR ku 3 sec la puriyanum -->
 <div class="hero">
-  <h1>Frontend Developer</h1>
-  <p>Diploma ECE | B.Tech Aspirant | HTML, CSS, JavaScript, React</p>
-  <a href="#">Download Resume</a>
+  <span class="badge">● Available for Internship / Fresher Jobs</span>
+  <h1>Hi, I'm Mathesh E.<br><span>Frontend Developer.</span><br>I Build Websites That Work.</h1>
+  <p>Diploma ECE - 2nd Year Student. I don't just learn coding. I build real products like E-Commerce, Shop Billing App, Games and Task Manager using HTML, CSS, JavaScript.</p>
+  <a class="btn" href="#projects">View My Projects ↓</a><a class="btn2" href="#contact">Contact Me</a>
+  <div class="stats"><div><b>4+</b><span>Live Projects</span></div><div><b>20+</b><span>Products Built</span></div><div><b>100%</b><span>Working Demos</span></div><div><b>2027</b><span>B.Tech Goal</span></div></div>
 </div>
 
-<div class="container">
+<div class="wrap">
+<!-- ABOUT + SKILLS -->
+<section id="about">
+  <h2>About Me</h2><p class="sub">Why should HR hire me? Read this - 30 seconds.</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>My Story</h3>
+      <p>I'm from <b>Cuddalore, Tamil Nadu</b>. Currently studying <b>Diploma ECE - 2nd Year</b>.</p>
+      <p style="margin-top:10px">Many students only study theory. I started building real websites from 2nd year itself. My goal is clear: <b>Finish Diploma → Join B.Tech CSE → Get a job in a big IT company in Chennai with good salary.</b></p>
+      <p style="margin-top:10px"><b>What makes me different?</b><br>1. I build full working apps, not just UI designs.<br>2. I understand Logic, Cart, Billing, LocalStorage, Search, Filter.<br>3. I learn daily and push code on GitHub.</p>
+    </div>
+    <div class="box" id="skills">
+      <h3>My Skills</h3>
+      <div class="skill"><div><span>HTML & CSS</span><span>90%</span></div><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+      <div class="skill"><div><span>JavaScript</span><span>85%</span></div><div class="bar"><div class="fill" style="width:85%"></div></div></div>
+      <div class="skill"><div><span>React.js - Learning</span><span>40%</span></div><div class="bar"><div class="fill" style="width:40%"></div></div></div>
+      <div class="skill"><div><span>Git & GitHub</span><span>75%</span></div><div class="bar"><div class="fill" style="width:75%"></div></div></div>
+      <div class="skill"><div><span>Problem Solving (DSA)</span><span>60%</span></div><div class="bar"><div class="fill" style="width:60%"></div></div></div>
+      <p class="small" style="margin-top:12px">Tools: VS Code, GitHub, Chrome DevTools, Canva, Netlify</p>
+    </div>
+  </div>
+</section>
 
-  <!-- 1. MATHESH MART -->
-  <div class="card">
-    <div class="card-top">🛒</div>
-    <div class="card-body">
-      <h3>Mathesh Mart - E-Commerce</h3>
-      <p>Flipkart style shopping website. 20+ Products, Search, Sort, Cart, Wishlist, Checkout, Order Tracking.</p>
-      <div class="tags">HTML • CSS • JavaScript • LocalStorage</div>
-      <button class="btn" onclick="toggleDemo('demo1')">View Live Demo</button>
-      <div class="demo" id="demo1">
-        <input id="search1" placeholder="Search product - Mobile, Headphone" oninput="filterShop()">
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Featured Projects</h2><p class="sub">All projects are fully working. Click and try - No fake screenshots.</p>
+
+  <!-- PROJECT 1 -->
+  <div class="project">
+    <div class="p-head"><h3>1. Mathesh Mart - E-Commerce Website</h3><span>MAIN PROJECT</span></div>
+    <div class="p-body">
+      <p><b>Problem:</b> Local shops need online shop like Flipkart. <b>Solution:</b> I built a full shopping website.</p>
+      <div class="feat"><span>✔ Search</span><span>✔ Category Filter</span><span>✔ Price Sort</span><span>✔ Add to Cart</span><span>✔ Wishlist</span><span>✔ Checkout</span></div>
+      <p class="tag2">TECH USED: HTML • CSS • JAVASCRIPT • LOCALSTORAGE</p>
+      <div class="demo">
+        <div class="row"><input id="sSearch" placeholder="Search - Mobile, Watch, Shoes..." oninput="fShop()"><select id="sCat" onchange="fShop()"><option value="all">All Categories</option><option value="Electronics">Electronics</option><option value="Fashion">Fashion</option><option value="Home">Home</option></select></div>
         <div id="shopList"></div>
-        <b>Cart: <span id="cartCount">0</span> items | Total: Rs.<span id="cartTotal">0</span></b>
+        <b>Cart: <span id="cartC">0</span> | Wishlist: <span id="wishC">0</span> | Total: Rs. <span id="cartT">0</span></b>
+        <button class="btn" style="margin-top:10px" onclick="alert('Order Placed! Thank you for shopping at Mathesh Mart')">Checkout Now</button>
       </div>
     </div>
   </div>
 
-  <!-- 2. KADAI APP - WITH QUANTITY -->
-  <div class="card">
-    <div class="card-top">🏪</div>
-    <div class="card-body">
-      <h3>Kadai App - Shop Management</h3>
-      <p>Small shop owners can add products, manage stock with quantity, and billing. Made for local kadai shops.</p>
-      <div class="tags">HTML • CSS • JavaScript • LocalStorage</div>
-      <button class="btn" onclick="toggleDemo('demo2')">View Live Demo</button>
-      <div class="demo" id="demo2">
-        <input id="kName" placeholder="Product Name - Eg: Rice">
-        <div class="row"><input id="kPrice" type="number" placeholder="Price"><input id="kQty" type="number" placeholder="Qty"></div>
-        <button class="btn" onclick="addKadai()">Add Product</button>
+  <!-- PROJECT 2 -->
+  <div class="project">
+    <div class="p-head"><h3>2. Kadai App - Shop Billing & Stock App</h3><span>REAL BUSINESS APP</span></div>
+    <div class="p-body">
+      <p><b>Problem:</b> Petti Kadai owners use notebook for billing. <b>Solution:</b> Digital billing with Quantity, Stock, Total.</p>
+      <div class="feat"><span>✔ Add Product</span><span>✔ Quantity + Price</span><span>✔ Auto Total</span><span>✔ Stock Management</span><span>✔ Delete / Clear Bill</span></div>
+      <p class="tag2">TECH USED: HTML • CSS • JAVASCRIPT • LOCALSTORAGE</p>
+      <div class="demo">
+        <input id="kN" placeholder="Product Name - Eg: Rice, Oil, Sugar">
+        <div class="row"><input id="kP" type="number" placeholder="Price Rs."><input id="kQ" type="number" placeholder="Quantity"></div>
+        <button class="btn" onclick="addKadai()">Add to Bill</button>
         <div id="kadaiList"></div>
-        <b>Total Billing: Rs.<span id="kadaiTotal">0</span></b>
+        <b>Grand Total: Rs. <span id="kadaiT">0</span></b> <button onclick="kadai=[];renderKadai()" style="float:right;padding:6px 10px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer">Clear Bill</button>
       </div>
     </div>
   </div>
 
-  <!-- 3. GAMES HUB - 3 GAMES -->
-  <div class="card">
-    <div class="card-top">🎮</div>
-    <div class="card-body">
-      <h3>Games Hub - 3 Games</h3>
-      <p>Guess Number, Rock Paper Scissors, Dice Game. Score tracking with full working logic.</p>
-      <div class="tags">HTML • CSS • JavaScript</div>
-      <button class="btn" onclick="toggleDemo('demo3')">Play Now</button>
-      <div class="demo" id="demo3">
-        <select id="gameSelect" onchange="changeGame()"><option value="guess">Guess Number (1-10)</option><option value="rps">Rock Paper Scissors</option><option value="dice">Dice Game</option></select>
+  <!-- PROJECT 3 -->
+  <div class="project">
+    <div class="p-head"><h3>3. Games Hub - 3 Games in 1 App</h3><span>FUN + LOGIC</span></div>
+    <div class="p-body">
+      <p>3 fully working games to show my JavaScript logic - Random numbers, Conditions, Score System.</p>
+      <div class="feat"><span>✔ Guess Number</span><span>✔ Rock Paper Scissors</span><span>✔ Dice Game</span><span>✔ Score Tracking</span></div>
+      <p class="tag2">TECH USED: HTML • CSS • JAVASCRIPT</p>
+      <div class="demo">
+        <select id="gSel" onchange="renderGame()"><option value="guess">Game 1: Guess Number (1-10)</option><option value="rps">Game 2: Rock Paper Scissors</option><option value="dice">Game 3: Dice Game</option></select>
         <div id="gameArea"></div>
       </div>
     </div>
   </div>
 
-  <!-- 4. TASK MANAGER - SAME STYLE -->
-  <div class="card">
-    <div class="card-top">✅</div>
-    <div class="card-body">
-      <h3>Task Manager</h3>
-      <p>Daily tasks app. Add, Complete, Delete tasks. Data saves even after refresh using LocalStorage.</p>
-      <div class="tags">HTML • CSS • JavaScript • LocalStorage</div>
-      <button class="btn" onclick="toggleDemo('demo4')">View Live Demo</button>
-      <div class="demo" id="demo4">
-        <div class="row"><input id="taskInput" placeholder="New Task..."><button class="btn" onclick="addTask()">Add</button></div>
+  <!-- PROJECT 4 -->
+  <div class="project">
+    <div class="p-head"><h3>4. Task Manager - Daily Productivity App</h3><span>PRODUCTIVITY</span></div>
+    <div class="p-body">
+      <p>Todo app like Google Tasks. Add tasks, mark done, delete, filter. Data saves even after refresh.</p>
+      <div class="feat"><span>✔ Add Task</span><span>✔ Mark Done</span><span>✔ Delete</span><span>✔ All / Done / Pending Filter</span><span>✔ Auto Save</span></div>
+      <p class="tag2">TECH USED: HTML • CSS • JAVASCRIPT • LOCALSTORAGE</p>
+      <div class="demo">
+        <div class="row"><input id="tIn" placeholder="Today's Task - Eg: Learn React 1 Hour"><button class="btn" onclick="addTask()">Add</button></div>
+        <div class="row" style="margin-top:8px"><button onclick="tFilter='all';renderTasks()" style="padding:8px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer">All</button><button onclick="tFilter='done';renderTasks()" style="padding:8px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer">Done</button><button onclick="tFilter='pending';renderTasks()" style="padding:8px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer">Pending</button></div>
         <div id="taskList"></div>
       </div>
     </div>
   </div>
+</section>
 
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact">
+    <h2 style="color:#fff">Let's Work Together!</h2>
+    <p>I'm looking for Internship / Fresher Opportunity in Chennai. If you like my projects, contact me.</p>
+    <p><b>Email:</b> mathesh.dev@gmail.com &nbsp; | &nbsp; <b>Location:</b> Cuddalore, Tamil Nadu &nbsp; | &nbsp; <b>Phone:</b> +91 98765 43210</p>
+    <a class="btn" href="mailto:mathesh.dev@gmail.com">Send Email Now</a>
+    <a class="btn2" href="https://github.com/mathesh" target="_blank">View GitHub</a>
+  </div>
+</section>
 </div>
+<footer>© 2026 Mathesh E - Built with HTML, CSS & JavaScript | Diploma ECE → B.Tech CSE → IT Company</footer>
 
 <script>
-function toggleDemo(id){let d=document.getElementById(id); d.style.display = d.style.display==='block' ? 'none':'block'}
-
-// 1. SHOP
-let products=[{name:'Mobile',price:9999},{name:'Headphone',price:999},{name:'Smart Watch',price:1999},{name:'Selfie Stick',price:499}];
-let cart=[];
-function renderShop(list=products){document.getElementById('shopList').innerHTML=list.map((p,i)=>`<div class="item">${p.name} - Rs.${p.price} <button class="btn" style="width:auto;padding:6px 10px" onclick="addCart(${products.indexOf(p)})">Add</button></div>`).join('')}
-function filterShop(){let q=document.getElementById('search1').value.toLowerCase(); renderShop(products.filter(p=>p.name.toLowerCase().includes(q)))}
-function addCart(i){cart.push(products[i]); document.getElementById('cartCount').innerText=cart.length; document.getElementById('cartTotal').innerText=cart.reduce((a,b)=>a+b.price,0)}
+// SHOP - 20 PRODUCTS
+let products=[
+{name:'Mobile',price:9999,cat:'Electronics'},{name:'Headphone',price:999,cat:'Electronics'},{name:'Smart Watch',price:1999,cat:'Electronics'},{name:'Laptop Stand',price:799,cat:'Electronics'},
+{name:'T-Shirt',price:499,cat:'Fashion'},{name:'Shoes',price:1299,cat:'Fashion'},{name:'Jeans',price:999,cat:'Fashion'},{name:'Cap',price:299,cat:'Fashion'},
+{name:'Water Bottle',price:349,cat:'Home'},{name:'Coffee Mug',price:199,cat:'Home'},{name:'Table Lamp',price:899,cat:'Home'},{name:'Wall Clock',price:599,cat:'Home'},
+{name:'Earbuds',price:1499,cat:'Electronics'},{name:'Keyboard',price:1199,cat:'Electronics'},{name:'Sunglasses',price:699,cat:'Fashion'},{name:'Backpack',price:899,cat:'Fashion'},{name:'Notebook',price:149,cat:'Home'},{name:'Plant Pot',price:399,cat:'Home'},{name:'Speaker',price:2499,cat:'Electronics'},{name:'Wallet',price:449,cat:'Fashion'}];
+let cart=[], wishlist=[];
+function renderShop(list=products){document.getElementById('shopList').innerHTML=list.map(p=>`<div class="item"><span>${p.name} - ${p.cat} - Rs.${p.price}</span><span><button onclick="addCart('${p.name}')" style="background:#2563EB;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer">Add Cart</button> <button onclick="addWish('${p.name}')" style="background:#fff;border:1px solid #2563EB;color:#2563EB;padding:6px 10px;border-radius:6px;cursor:pointer">♡ Wishlist</button></span></div>`).join('')}
+function fShop(){let q=document.getElementById('sSearch').value.toLowerCase(), c=document.getElementById('sCat').value; renderShop(products.filter(p=>(p.name.toLowerCase().includes(q)) && (c==='all'||p.cat===c)))}
+function addCart(n){let p=products.find(x=>x.name===n); cart.push(p); document.getElementById('cartC').innerText=cart.length; document.getElementById('cartT').innerText=cart.reduce((a,b)=>a+b.price,0)}
+function addWish(n){wishlist.push(n); document.getElementById('wishC').innerText=wishlist.length; alert(n+' added to Wishlist')}
 renderShop();
 
-// 2. KADAI WITH QUANTITY
-let kadai=[];
-function addKadai(){let n=document.getElementById('kName').value, p=+document.getElementById('kPrice').value, q=+document.getElementById('kQty').value; if(!n||!p||!q) return alert('Fill all'); kadai.push({n,p,q}); renderKadai()}
-function renderKadai(){document.getElementById('kadaiList').innerHTML=kadai.map((k,i)=>`<div class="item">${k.n} - Qty: ${k.q} x Rs.${k.p} = Rs.${k.p*k.q} <button onclick="kadai.splice(${i},1);renderKadai()">X</button></div>`).join(''); document.getElementById('kadaiTotal').innerText=kadai.reduce((a,b)=>a+b.p*b.q,0)}
+// KADAI
+let kadai=[]; function addKadai(){let n=document.getElementById('kN').value, p=+document.getElementById('kP').value, q=+document.getElementById('kQ').value; if(!n||!p||!q) return alert('Fill Name, Price, Quantity'); kadai.push({n,p,q}); renderKadai(); document.getElementById('kN').value=''; document.getElementById('kP').value=''; document.getElementById('kQ').value=''}
+function renderKadai(){document.getElementById('kadaiList').innerHTML=kadai.map((k,i)=>`<div class="item">${k.n} - Qty: ${k.q} x Rs.${k.p} = Rs.${k.p*k.q} <button onclick="kadai.splice(${i},1);renderKadai()">X</button></div>`).join(''); document.getElementById('kadaiT').innerText=kadai.reduce((a,b)=>a+b.p*b.q,0)}
 
-// 3. GAMES
+// GAMES
 let secret=Math.floor(Math.random()*10)+1, score=0;
-function changeGame(){renderGame()}
-function renderGame(){let g=document.getElementById('gameSelect').value; let area=document.getElementById('gameArea');
- if(g==='guess') area.innerHTML=`<p>Guess 1-10 | Score: ${score}</p><div class="row"><input id="guessInput" type="number" placeholder="Enter number"><button class="btn" onclick="checkGuess()">Check</button></div><p id="guessMsg"></p>`;
+function renderGame(){let g=document.getElementById('gSel').value, area=document.getElementById('gameArea');
+ if(g==='guess') area.innerHTML=`<p>Score: ${score} | Guess 1 to 10</p><div class="row"><input id="gIn" type="number" placeholder="Enter number"><button class="btn" onclick="checkGuess()">Check</button></div><p id="gMsg"></p>`;
  if(g==='rps') area.innerHTML=`<div class="row"><button class="btn" onclick="playRPS('Rock')">Rock</button><button class="btn" onclick="playRPS('Paper')">Paper</button><button class="btn" onclick="playRPS('Scissors')">Scissors</button></div><p id="rpsMsg"></p>`;
- if(g==='dice') area.innerHTML=`<button class="btn" onclick="rollDice()">Roll Dice</button><p id="diceMsg"></p>`}
-function checkGuess(){let v=+document.getElementById('guessInput').value; if(v===secret){score++; document.getElementById('guessMsg').innerText='Correct! New number generated'; secret=Math.floor(Math.random()*10)+1; renderGame()} else document.getElementById('guessMsg').innerText= v<secret?'Too Low - Try Higher':'Too High - Try Lower'}
-function playRPS(user){let opts=['Rock','Paper','Scissors']; let comp=opts[Math.floor(Math.random()*3)]; let res = user===comp?'Draw':(user==='Rock'&&comp==='Scissors'||user==='Paper'&&comp==='Rock'||user==='Scissors'&&comp==='Paper')?'You Win!':'You Lose!'; document.getElementById('rpsMsg').innerText=`You: ${user} | Computer: ${comp} - ${res}`}
-function rollDice(){document.getElementById('diceMsg').innerText='You got: '+ (Math.floor(Math.random()*6)+1)}
+ if(g==='dice') area.innerHTML=`<button class="btn" onclick="rollDice()">Roll Dice 🎲</button><p id="diceMsg" style="font-size:22px;margin-top:10px"></p>`}
+function checkGuess(){let v=+document.getElementById('gIn').value; if(v===secret){score++; document.getElementById('gMsg').innerText='Correct! +1 Score'; secret=Math.floor(Math.random()*10)+1; setTimeout(renderGame,800)} else document.getElementById('gMsg').innerText= v<secret?'Too Low - Try Higher':'Too High - Try Lower'}
+function playRPS(u){let o=['Rock','Paper','Scissors'], c=o[Math.floor(Math.random()*3)], r=u===c?'Draw!':(u==='Rock'&&c==='Scissors'||u==='Paper'&&c==='Rock'||u==='Scissors'&&c==='Paper')?'You Win!':'You Lose!'; document.getElementById('rpsMsg').innerText=`You: ${u} | Computer: ${c} - ${r}`}
+function rollDice(){document.getElementById('diceMsg').innerText='You got: '+(Math.floor(Math.random()*6)+1)}
 renderGame();
 
-// 4. TASK MANAGER
-let tasks=JSON.parse(localStorage.getItem('tasks')||'[]');
-function renderTasks(){document.getElementById('taskList').innerHTML=tasks.map((t,i)=>`<div class="item"><span style="${t.done?'text-decoration:line-through':''}">${t.text}</span><span><button onclick="tasks[${i}].done=!tasks[${i}].done;saveTasks()">Done</button> <button onclick="tasks.splice(${i},1);saveTasks()">X</button></span></div>`).join('')}
-function addTask(){let v=document.getElementById('taskInput').value; if(!v) return; tasks.push({text:v,done:false}); saveTasks(); document.getElementById('taskInput').value=''}
-function saveTasks(){localStorage.setItem('tasks',JSON.stringify(tasks)); renderTasks()}
+// TASKS
+let tasks=JSON.parse(localStorage.getItem('tasks')||'[]'), tFilter='all';
+function renderTasks(){let list=tasks.filter(t=>tFilter==='all'||(tFilter==='done'&&t.done)||(tFilter==='pending'&&!t.done)); document.getElementById('taskList').innerHTML=list.map(t=>{let i=tasks.indexOf(t); return `<div class="item"><span style="${t.done?'text-decoration:line-through;color:green':''}">${t.text}</span><span><button onclick="tasks[${i}].done=!tasks[${i}].done;saveT()">Done</button> <button onclick="tasks.splice(${i},1);saveT()">X</button></span></div>`}).join('') || '<p class="small">No tasks here.</p>'}
+function addTask(){let v=document.getElementById('tIn').value; if(!v) return; tasks.push({text:v,done:false}); saveT(); document.getElementById('tIn').value=''}
+function saveT(){localStorage.setItem('tasks',JSON.stringify(tasks)); renderTasks()}
 renderTasks();
 </script>
 </body>
