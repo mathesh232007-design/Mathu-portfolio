@@ -40,7 +40,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #CBD5E1;border-ra
 .prod-card{border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;background:#fff}.prod-card img{width:100%;height:150px;object-fit:cover}.prod-card .pd{padding:12px}
 .shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px}
 .inv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.inv-item{border:1px solid #E2E8F0;border-radius:10px;padding:10px;text-align:center;background:#fff;cursor:pointer}
+.inv-item{border:1px solid #E2E8F0;border-radius:10px;padding:10px;text-align:center;background:#fff}
 .inv-item:hover{border-color:#2563EB}
 .game-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.game-tabs button{padding:9px 14px;border-radius:20px;border:1px solid #CBD5E1;background:#fff;cursor:pointer;font-weight:600}.game-tabs button.active{background:#0F172A;color:#fff}
 .chess-board{display:grid;grid-template-columns:repeat(8,44px);grid-template-rows:repeat(8,44px);border:2px solid #0F172A;width:352px;margin:10px auto}
@@ -50,7 +50,6 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #CBD5E1;border-ra
 .bill-table{width:100%;border-collapse:collapse;margin:10px 0}.bill-table th,.bill-table td{border:1px solid #CBD5E1;padding:8px;text-align:left;font-size:14px}.bill-table th{background:#F1F5F9}
 footer{text-align:center;padding:22px;color:#64748B;font-size:13px}
 @media(max-width:820px){.hero,.grid3,.grid2,.project{grid-template-columns:1fr}.hero h1{font-size:34px}nav{display:none}.shop-grid,.inv-grid{grid-template-columns:1fr 1fr}#taskStats{grid-template-columns:1fr 1fr !important}.row{flex-wrap:wrap}.row>*{min-width:140px}.chess-board{grid-template-columns:repeat(8,38px);grid-template-rows:repeat(8,38px);width:304px;max-width:100%}}
-/* PRINT - ONLY BILL PRINTS */
 @media print{
   body{background:#fff !important}
   header,footer,.page-top,button,.btn,.btn-blue,.btn-light,.btn-small,#homePage,.no-print{display:none !important}
@@ -82,7 +81,7 @@ footer{text-align:center;padding:22px;color:#64748B;font-size:13px}
 
 <section id="projects"><h2>Selected Work — Case Studies</h2><p class="sub">Every project is a complete system, not a screenshot. Click Live Demo to test it like a real user.</p>
 <div class="project"><div><h3>01 — Mathesh Mart | E-Commerce Platform</h3><p><b>Problem:</b> Small retailers cannot afford Flipkart-like platforms.<br><b>Solution:</b> A complete shopping platform with unlimited products, admin product management, cart, discount, delivery and checkout.</p><div class="tags"><span>Flipkart Style</span><span>Admin Panel</span><span>Unlimited Products</span><span>Cart + Checkout</span></div><button class="btn-blue" onclick="openPage('shopPage')">Launch Live Demo →</button></div><div><div class="kpi-box"><b>30+ Products</b><span>Pre-loaded + Add Your Own</span></div><div class="kpi-box" style="margin-top:10px"><b>Admin + User</b><span>Two Roles in One App</span></div></div></div>
-<div class="project"><div><h3>02 — Retail Billing & Inventory System</h3><p><b>Problem:</b> Small shops still use notebook billing — slow and error-prone.<br><b>Solution:</b> A professional billing system with pre-loaded inventory, one-click billing, GST, discount, bill history and print-ready bills with Customer Name, Phone, Date, Time and Bill No.</p><div class="tags"><span>25 Items Pre-loaded</span><span>1-Click Billing</span><span>GST + Discount</span><span>Print Bill</span></div><button class="btn-blue" onclick="openPage('kadaiPage')">Launch Live Demo →</button></div><div><div class="kpi-box"><b>25 Items</b><span>Inventory Ready</span></div><div class="kpi-box" style="margin-top:10px"><b>Auto Bill No</b><span>BM-1001+</span></div></div></div>
+<div class="project"><div><h3>02 — Retail Billing & Inventory System</h3><p><b>Problem:</b> Small shops still use notebook billing — slow and error-prone.<br><b>Solution:</b> A professional billing system with pre-loaded inventory, Stock In / Stock Out management, one-click billing, GST, discount, bill history and print-ready bills with Customer Name, Phone, Date, Time and Bill No.</p><div class="tags"><span>25 Items Pre-loaded</span><span>Stock In / Out</span><span>GST + Discount</span><span>Print Bill</span></div><button class="btn-blue" onclick="openPage('kadaiPage')">Launch Live Demo →</button></div><div><div class="kpi-box"><b>25 Items</b><span>Inventory Ready</span></div><div class="kpi-box" style="margin-top:10px"><b>Auto Bill No</b><span>BM-1001+</span></div></div></div>
 <div class="project"><div><h3>03 — PlayHub | Gaming Platform</h3><p><b>Problem:</b> Most student games are single demo games.<br><b>Solution:</b> A Play Store-style platform with 5 full games — Snake, Cricket, Chess, Balloon Pop and Number Guessing — each with score, levels and history.</p><div class="tags"><span>5 Games</span><span>Snake + Chess</span><span>Score System</span><span>Play Store UI</span></div><button class="btn-blue" onclick="openPage('gamePage')">Launch Live Demo →</button></div><div><div class="kpi-box"><b>5 Games</b><span>In One App</span></div><div class="kpi-box" style="margin-top:10px"><b>Leaderboard</b><span>Best Score Saved</span></div></div></div>
 <div class="project"><div><h3>04 — ProTask | Enterprise Task Manager</h3><p><b>Problem:</b> Teams lose track of tasks without priority and deadlines.<br><b>Solution:</b> An enterprise task system with subtasks, notes, timer, priority, categories, analytics, search and export.</p><div class="tags"><span>Sub-tasks</span><span>Timer</span><span>Analytics</span><span>Export Data</span></div><button class="btn-blue" onclick="openPage('taskPage')">Launch Live Demo →</button></div><div><div class="kpi-box"><b>Dashboard</b><span>Progress Analytics</span></div><div class="kpi-box" style="margin-top:10px"><b>Full CRUD</b><span>With Persistence</span></div></div></div>
 </section>
@@ -100,14 +99,11 @@ footer{text-align:center;padding:22px;color:#64748B;font-size:13px}
 <div id="shopCart" class="demo" style="display:none"><h3>Shopping Cart</h3><div id="cartList"></div><div id="cartSummary" style="background:#F8FAFC;padding:12px;border-radius:8px;margin-top:10px"></div><input id="custName" placeholder="Full Name for Delivery"><input id="custAddr" placeholder="Delivery Address"><button class="btn-blue" onclick="checkoutShop()">Place Order →</button><p id="orderMsg" style="color:#047857;font-weight:700;margin-top:10px"></p></div>
 </div></div>
 
-<!-- RETAIL BILLING - FIXED + PRINT READY -->
+<!-- RETAIL BILLING - STOCK FIXED + PRINT READY -->
 <div id="kadaiPage" class="page"><div class="page-top"><b>Retail Billing & Inventory System</b><button class="btn" onclick="goHome()">← Back</button></div><div class="page-body">
-
-<!-- PRINT ONLY BILL - This is what prints -->
 <div id="printArea"></div>
-
 <div class="no-print">
-<h2>Point of Sale — Billing</h2><p style="color:#64748B">Inventory is already loaded. Click any item to add to bill instantly. Fill Customer Name + Phone before printing.</p>
+<h2>Point of Sale — Billing</h2><p style="color:#64748B">Inventory is already loaded. <b>🛒 Bill</b> = Sell to Customer (Stock -1). <b>📦 + Stock</b> = Buy New Stock (Stock +). Fill Customer Name + Phone before printing.</p>
 <div class="demo">
 <div style="background:#EFF6FF;border:1px solid #BFDBFE;padding:14px;border-radius:10px">
 <h3>👤 Customer Details — Bill la varum</h3>
@@ -115,16 +111,12 @@ footer{text-align:center;padding:22px;color:#64748B;font-size:13px}
 <div class="row"><input id="custPhoneK" placeholder="Customer Phone Number — e.g. 98765 43210" oninput="renderKadai()"><input id="custPayK" placeholder="Payment: Cash / UPI / Card" value="Cash" oninput="renderKadai()"></div>
 <p id="custPreview" style="font-size:13px;color:#1E40AF;margin-top:6px"></p>
 </div>
-
-<h3 style="margin-top:14px">Inventory — Click to Add</h3><input id="invSearch" placeholder="Search inventory..." oninput="renderInv()"><div id="invGrid" class="inv-grid" style="margin-top:10px"></div>
-
-<div style="margin-top:14px;border-top:1px solid #E2E8F0;padding-top:12px"><h3>Add New Item to Inventory</h3><div class="row"><input id="newInvName" placeholder="New Item — e.g. Toor Dal"><input id="newInvPrice" type="number" placeholder="Price"><input id="newInvStock" type="number" placeholder="Stock Qty"></div><button class="btn-blue" onclick="addInventory()">+ Add to Inventory</button></div>
-
+<h3 style="margin-top:14px">Inventory — Stock Management</h3><input id="invSearch" placeholder="Search inventory..." oninput="renderInv()"><div id="invGrid" class="inv-grid" style="margin-top:10px"></div>
+<div style="margin-top:14px;border-top:1px solid #E2E8F0;padding-top:12px"><h3>Add / Restock Item</h3><p style="font-size:13px;color:#64748B">Already irukka item name potta - Pudhu item varaadhu - Stock dhan koodum.</p><div class="row"><input id="newInvName" placeholder="Item Name — e.g. Toor Dal"><input id="newInvPrice" type="number" placeholder="Price"><input id="newInvStock" type="number" placeholder="Stock Qty to Add"></div><button class="btn-blue" onclick="addInventory()">+ Add / Restock Inventory</button></div>
 <h3 style="margin-top:14px">Current Bill — Live Preview</h3><div id="kadaiList"></div>
 <div class="row"><input id="kDisc" type="number" value="0" placeholder="Discount Rs." oninput="renderKadai()"><select id="kGst" onchange="renderKadai()"><option value="5">GST 5%</option><option value="0">GST 0%</option><option value="12">GST 12%</option><option value="18">GST 18%</option></select></div>
 <div id="kadaiBill" style="background:#F8FAFC;padding:12px;border-radius:8px;margin-top:8px"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn-blue" onclick="saveBill()">Save Bill</button><button class="btn-blue" onclick="printBill()">🖨️ Print Bill</button><button class="btn-light" onclick="clearKadai()">Clear Bill</button><button class="btn-light" onclick="newCustomer()">New Customer</button></div>
-
 <h3 style="margin-top:14px">Bill History</h3><div id="billHist"></div>
 </div>
 </div>
@@ -140,7 +132,7 @@ footer{text-align:center;padding:22px;color:#64748B;font-size:13px}
 function openPage(id){document.getElementById('homePage').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('homePage').style.display='block';window.scrollTo(0,0)}
 
-// ===== SHOP - UNLIMITED + BUG FIX =====
+// ===== SHOP =====
 let defaultProducts=[
 {name:'Smartphone X',price:12999,old:15999,cat:'Electronics',rating:4.5,img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400'},{name:'Wireless Headphones',price:999,old:1999,cat:'Electronics',rating:4.4,img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400'},{name:'Smart Watch Pro',price:1999,old:3999,cat:'Electronics',rating:4.3,img:'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400'},{name:'Bluetooth Speaker',price:1499,old:2499,cat:'Electronics',rating:4.2,img:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400'},{name:'Wireless Earbuds',price:1199,old:2199,cat:'Electronics',rating:4.5,img:'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400'},{name:'Mechanical Keyboard',price:2199,old:3299,cat:'Electronics',rating:4.6,img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400'},{name:'Gaming Mouse',price:799,old:1299,cat:'Electronics',rating:4.4,img:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400'},{name:'Laptop Stand',price:699,old:999,cat:'Electronics',rating:4.1,img:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400'},
 {name:'Men T-Shirt',price:499,old:999,cat:'Fashion',rating:4.3,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400'},{name:'Running Shoes',price:1299,old:2599,cat:'Fashion',rating:4.5,img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400'},{name:'Denim Jeans',price:999,old:1799,cat:'Fashion',rating:4.2,img:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400'},{name:'Sunglasses',price:699,old:1299,cat:'Fashion',rating:4.1,img:'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400'},{name:'Backpack',price:899,old:1499,cat:'Fashion',rating:4.4,img:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400'},{name:'Leather Wallet',price:449,old:899,cat:'Fashion',rating:4.3,img:'https://images.unsplash.com/photo-1627123424574-724758594e93?w=400'},{name:'Cap',price:299,old:499,cat:'Fashion',rating:4.0,img:'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400'},
@@ -161,7 +153,7 @@ function changeQty(n,d){cart[n]+=d;if(cart[n]<=0)delete cart[n];renderCart();upd
 function checkoutShop(){let n=document.getElementById('custName').value;if(!Object.keys(cart).length){alert('Cart is empty. Add a product first.');return}if(!n){alert('Enter your name');return}document.getElementById('orderMsg').innerText=`Order Placed! Thank you ${n}. Order ID: ORD-${Math.floor(Math.random()*90000)+10000}`;cart={};renderCart();updateCartCount();document.getElementById('custName').value='';document.getElementById('custAddr').value=''}
 renderShop();
 
-// ===== RETAIL BILLING - FULL FIX + PRINT =====
+// ===== RETAIL BILLING - STOCK IN / OUT FIXED =====
 let defaultInv=[{n:'Rice 1kg',p:65,s:100},{n:'Toor Dal 1kg',p:180,s:50},{n:'Sunflower Oil 1L',p:165,s:40},{n:'Sugar 1kg',p:45,s:80},{n:'Milk 500ml',p:27,s:60},{n:'Bread',p:35,s:30},{n:'Eggs (12)',p:84,s:45},{n:'Tea Powder 250g',p:145,s:35},{n:'Coffee Powder 200g',p:240,s:25},{n:'Salt 1kg',p:28,s:90},{n:'Turmeric 200g',p:85,s:40},{n:'Chilli Powder 250g',p:95,s:40},{n:'Soap',p:42,s:70},{n:'Shampoo 180ml',p:180,s:30},{n:'Toothpaste',p:95,s:50},{n:'Detergent 1kg',p:135,s:45},{n:'Biscuits',p:30,s:100},{n:'Chocolate',p:20,s:120},{n:'Banana (1 Dozen)',p:60,s:50},{n:'Onion 1kg',p:35,s:70},{n:'Potato 1kg',p:30,s:60},{n:'Tomato 1kg',p:28,s:60},{n:'Peanuts 500g',p:90,s:40},{n:'Notebook',p:45,s:80},{n:'Pen (Pack)',p:50,s:90}];
 let inventory=JSON.parse(localStorage.getItem('inventory')||'null')||defaultInv;
 let kadai=[], bills=JSON.parse(localStorage.getItem('bills')||'[]'), billCounter=1001+bills.length;
@@ -180,40 +172,69 @@ function getBillData(){
   let total=sub-disc+gst;
   return {custName,custPhone,custPay,dateStr,timeStr,sub,disc,gstP,gst,total,billNo:'BM-'+billCounter};
 }
-function renderInv(){let q=(document.getElementById('invSearch').value||'').toLowerCase();document.getElementById('invGrid').innerHTML=inventory.filter(x=>x.n.toLowerCase().includes(q)).map((x,i)=>{let idx=inventory.indexOf(x);return `<div class="inv-item" onclick="quickAdd(${idx})"><b>${x.n}</b><br>Rs.${x.p}<br><span style="font-size:12px;color:${x.s<10?'#DC2626':'#059669'}">Stock: ${x.s}</span><br><span style="font-size:11px;background:#EFF6FF;padding:2px 6px;border-radius:10px">+ Add</span></div>`}).join('')}
-function quickAdd(i){let item=inventory[i];if(item.s<=0)return alert('Out of Stock');kadai.push({n:item.n,p:item.p,q:1});item.s--;localStorage.setItem('inventory',JSON.stringify(inventory));renderKadai();renderInv()}
-function addInventory(){let n=document.getElementById('newInvName').value,p=+document.getElementById('newInvPrice').value,s=+document.getElementById('newInvStock').value||50;if(!n||!p)return alert('Enter name and price');inventory.unshift({n,p,s});localStorage.setItem('inventory',JSON.stringify(inventory));renderInv();alert('Added to Inventory');document.getElementById('newInvName').value=''}
+function renderInv(){
+  let q=(document.getElementById('invSearch').value||'').toLowerCase();
+  document.getElementById('invGrid').innerHTML=inventory.filter(x=>x.n.toLowerCase().includes(q)).map((x,i)=>{
+    let idx=inventory.indexOf(x);
+    return `<div class="inv-item"><b>${x.n}</b><br>Rs.${x.p}<br><span style="font-size:12px;color:${x.s<10?'#DC2626':'#059669'}">Stock: ${x.s}</span><br><div style="display:flex;gap:5px;justify-content:center;margin-top:6px"><button class="btn-small" style="background:#2563EB;color:#fff" onclick="quickAdd(${idx})">🛒 Bill</button><button class="btn-small" style="background:#16A34A;color:#fff" onclick="restock(${idx})">📦 + Stock</button></div></div>`}).join('')
+}
+function restock(i){
+  let qty=prompt('How many stock to ADD for '+inventory[i].n+' ?','10');
+  qty=+qty; if(!qty||qty<=0) return;
+  inventory[i].s+=qty;
+  localStorage.setItem('inventory',JSON.stringify(inventory));
+  renderInv(); alert(inventory[i].n+' Stock Increased! New Stock: '+inventory[i].s);
+}
+function quickAdd(i){
+  let item=inventory[i];
+  if(item.s<=0) return alert('Out of Stock');
+  let found=kadai.find(k=>k.n===item.n);
+  if(found){ found.q++; }
+  else{ kadai.push({n:item.n,p:item.p,q:1}); }
+  item.s--;
+  localStorage.setItem('inventory',JSON.stringify(inventory));
+  renderKadai(); renderInv();
+}
+function removeFromBill(i){
+  let item=kadai[i];
+  let inv=inventory.find(x=>x.n===item.n);
+  if(inv) inv.s+=item.q;
+  localStorage.setItem('inventory',JSON.stringify(inventory));
+  kadai.splice(i,1); renderKadai(); renderInv();
+}
+function addInventory(){
+  let n=document.getElementById('newInvName').value.trim();
+  let p=+document.getElementById('newInvPrice').value;
+  let s=+document.getElementById('newInvStock').value||50;
+  if(!n||!p) return alert('Enter name and price');
+  let existing=inventory.find(x=>x.n.toLowerCase()===n.toLowerCase());
+  if(existing){
+    existing.s+=s; existing.p=p;
+    alert(existing.n+' already exists! Stock increased by '+s+'. New Stock: '+existing.s);
+  } else {
+    inventory.unshift({n,p,s});
+    alert('New Item Added to Inventory');
+  }
+  localStorage.setItem('inventory',JSON.stringify(inventory));
+  renderInv();
+  document.getElementById('newInvName').value='';
+}
 function renderKadai(){
   let d=getBillData();
-  // Live Preview - Customer Name / Phone fix
   document.getElementById('custPreview').innerText=`Preview → Customer: ${d.custName} | Phone: ${d.custPhone} | Payment: ${d.custPay} | Date: ${d.dateStr} ${d.timeStr}`;
-  document.getElementById('kadaiList').innerHTML=kadai.map((k,i)=>`<div class="item">${k.n} — Qty ${k.q} × Rs.${k.p} = Rs.${k.p*k.q} <span style="background:#ECFDF5;color:#047857;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700">In Stock</span> <button onclick="kadai.splice(${i},1);renderKadai()">Remove</button></div>`).join('')||'<p style="color:#64748B">No items in bill yet. Click inventory to add.</p>';
+  document.getElementById('kadaiList').innerHTML=kadai.map((k,i)=>`<div class="item">${k.n} — Qty ${k.q} × Rs.${k.p} = Rs.${k.p*k.q} <span style="background:#ECFDF5;color:#047857;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700">In Stock</span> <button onclick="removeFromBill(${i})">Remove</button></div>`).join('')||'<p style="color:#64748B">No items in bill yet. Click inventory to add.</p>';
   document.getElementById('kadaiBill').innerHTML=`<b>Bill No:</b> ${d.billNo} | <b>Customer:</b> ${d.custName} | <b>Phone:</b> ${d.custPhone}<br><b>Date:</b> ${d.dateStr} | <b>Time:</b> ${d.timeStr} | <b>Payment:</b> ${d.custPay}<br>Subtotal: Rs.${d.sub} | Discount: Rs.${d.disc} | GST (${d.gstP}%): Rs.${d.gst}<br><b>Grand Total: Rs.${d.total}</b>`;
-  // Print Area - Only this prints
   let rows=kadai.map((k,i)=>`<tr><td>${i+1}</td><td>${k.n}</td><td>${k.q}</td><td>Rs.${k.p}</td><td>Rs.${k.p*k.q}</td></tr>`).join('')||`<tr><td colspan="5" style="text-align:center">No Items</td></tr>`;
   document.getElementById('printArea').innerHTML=`
-  <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:10px">
-    <h2 style="margin:0">MATHESH MART</h2>
-    <p style="margin:2px 0;font-size:13px">Retail Billing System • Cuddalore, Tamil Nadu<br>Thank You For Shopping With Us!</p>
-  </div>
-  <div style="margin:12px 0;font-size:14px;line-height:1.8">
-    <b>Bill No:</b> ${d.billNo} &nbsp; | &nbsp; <b>Date:</b> ${d.dateStr}<br>
-    <b>Time:</b> ${d.timeStr} &nbsp; | &nbsp; <b>Payment:</b> ${d.custPay}<br>
-    <b>Customer Name:</b> ${d.custName}<br>
-    <b>Customer Phone:</b> ${d.custPhone}
-  </div>
+  <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:10px"><h2 style="margin:0">MATHESH MART</h2><p style="margin:2px 0;font-size:13px">Retail Billing System • Cuddalore, Tamil Nadu<br>Thank You For Shopping With Us!</p></div>
+  <div style="margin:12px 0;font-size:14px;line-height:1.8"><b>Bill No:</b> ${d.billNo} &nbsp; | &nbsp; <b>Date:</b> ${d.dateStr}<br><b>Time:</b> ${d.timeStr} &nbsp; | &nbsp; <b>Payment:</b> ${d.custPay}<br><b>Customer Name:</b> ${d.custName}<br><b>Customer Phone:</b> ${d.custPhone}</div>
   <table class="bill-table"><tr><th>#</th><th>Item Name</th><th>Qty</th><th>Price</th><th>Amount</th></tr>${rows}</table>
-  <div style="text-align:right;font-size:14px;line-height:1.9">
-    Subtotal: Rs.${d.sub}<br>Discount: - Rs.${d.disc}<br>GST (${d.gstP}%): Rs.${d.gst}<br><b style="font-size:18px">Grand Total: Rs.${d.total}</b><br>
-    Total Items: ${kadai.length} | Total Qty: ${kadai.reduce((a,b)=>a+b.q,0)}
-  </div>
-  <div style="text-align:center;margin-top:16px;border-top:1px dashed #000;padding-top:10px;font-size:13px">
-    *** Thank You • Visit Again ***<br>Items once sold cannot be returned without bill.<br>Powered by Mathesh E — Retail Billing System
-  </div>`;
+  <div style="text-align:right;font-size:14px;line-height:1.9">Subtotal: Rs.${d.sub}<br>Discount: - Rs.${d.disc}<br>GST (${d.gstP}%): Rs.${d.gst}<br><b style="font-size:18px">Grand Total: Rs.${d.total}</b><br>Total Items: ${kadai.length} | Total Qty: ${kadai.reduce((a,b)=>a+b.q,0)}</div>
+  <div style="text-align:center;margin-top:16px;border-top:1px dashed #000;padding-top:10px;font-size:13px">*** Thank You • Visit Again ***<br>Items once sold cannot be returned without bill.<br>Powered by Mathesh E — Retail Billing System</div>`;
   renderBills();
 }
 function saveBill(){if(!kadai.length)return alert('Bill is empty');let d=getBillData();bills.push({no:d.billNo,cust:d.custName,phone:d.custPhone,total:d.total,date:d.dateStr});localStorage.setItem('bills',JSON.stringify(bills));alert('Bill Saved: '+d.billNo+' for '+d.custName);billCounter++;document.getElementById('billNo').value='BM-'+billCounter;kadai=[];renderKadai()}
-function clearKadai(){kadai=[];renderKadai()}
+function clearKadai(){kadai.forEach(k=>{let inv=inventory.find(x=>x.n===k.n);if(inv) inv.s+=k.q;});localStorage.setItem('inventory',JSON.stringify(inventory));kadai=[];renderKadai();renderInv()}
 function newCustomer(){document.getElementById('custK').value='';document.getElementById('custPhoneK').value='';document.getElementById('custPayK').value='Cash';kadai=[];renderKadai()}
 function printBill(){if(!kadai.length)return alert('Bill is empty. Add items first.');if(!document.getElementById('custK').value.trim() && !confirm('Customer Name is empty. Print as Walk-in Customer?'))return;renderKadai();window.print()}
 function renderBills(){document.getElementById('billHist').innerHTML=bills.slice().reverse().map(b=>`<div class="item"><span>${b.no} — ${b.cust} | ${b.phone||''} | ${b.date||''}</span><span>Rs.${b.total||'-'} • Saved</span></div>`).join('')||'<p style="color:#64748B">No bills yet.</p>'}
