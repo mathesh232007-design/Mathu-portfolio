@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathesh Mart V3 | Premium Grocery Store</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f6f8fb;color:#111}
+header{background:#0f172a;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px} header h1 span{color:#22c55e}
+header button{background:#22c55e;border:none;color:#fff;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.topbar{background:#fff;padding:14px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.topbar input{flex:1;min-width:200px;padding:11px;border:1px solid #ddd;border-radius:10px;outline:none}
+.topbar select{padding:11px;border:1px solid #ddd;border-radius:10px}
+.pill{background:#eef2ff;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.container{max-width:1150px;margin:auto;padding:18px 16px}
+.section-title{font-size:20px;margin:14px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);position:relative}
+.card img{width:100%;height:150px;object-fit:cover}
+.card-body{padding:14px}
+.card-body h3{font-size:16px}
+.card-body p{color:#666;font-size:13px;margin:5px 0}
+.price{font-size:18px;font-weight:800;color:#0f172a}
+.old{color:#999;text-decoration:line-through;font-size:13px;margin-left:6px}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;padding:10px;border:none;border-radius:9px;cursor:pointer;font-weight:700}
+.add{background:#0f172a;color:#fff}
+.wish{background:#fff;border:1px solid #ddd !important}
+.wish.active{background:#fee2e2;border-color:#fca5a5 !important}
+.badge{position:absolute;top:10px;left:10px;background:#22c55e;color:#fff;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.drawer{position:fixed;right:0;top:0;width:380px;max-width:92vw;height:100%;background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.2);padding:18px;overflow:auto;transform:translateX(100%);transition:.3s;z-index:20}
+.drawer.open{transform:translateX(0)}
+.cart-item{display:flex;gap:10px;background:#f8fafc;padding:10px;border-radius:12px;margin-bottom:10px;align-items:center}
+.cart-item img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.track{display:flex;justify-content:space-between;margin:12px 0}
+.track div{text-align:center;font-size:12px;font-weight:700}
+.dot{width:28px;height:28px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;margin:auto}
+.dot.done{background:#22c55e;color:#fff}
+.order-card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+@media(max-width:600px){header h1{font-size:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MATHESH <span>MART</span> <small style="font-size:11px;background:#22c55e;padding:3px 7px;border-radius:20px">V3 PRO</small></h1>
+<div style="display:flex;gap:8px">
+<button onclick="showOrders()">📦 My Orders (<span id="orderCount">0</span>)</button>
+<button onclick="showWishlist()">❤️ Wishlist (<span id="wishCount">0</span>)</button>
+<button onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</div>
+</header>
+
+<div class="topbar">
+<input id="search" placeholder="🔍 Search products - Try Rice, Milk, Oil..." oninput="render()">
+<select id="category" onchange="render()">
+<option value="All">All Categories</option>
+<option value="Groceries">Groceries</option>
+<option value="Dairy">Dairy</option>
+<option value="Snacks">Snacks</option>
+<option value="Beverages">Beverages</option>
+</select>
+<span class="pill">✅ Free Delivery Above ₹499</span>
+<span class="pill">⚡ 30 Min Delivery</span>
+</div>
+
+<div class="container">
+<h2 class="section-title" id="title">✨ Featured Products</h2>
+<div class="grid" id="grid"></div>
+
+<div id="ordersSection" style="display:none">
+<h2 class="section-title">📦 Order History & Live Tracking</h2>
+<div id="ordersList"></div>
+</div>
+</div>
+
+<div class="drawer" id="cartDrawer">
+<h2>🛒 Your Cart</h2>
+<p style="color:#666;font-size:13px;margin:6px 0">Free delivery above ₹499</p>
+<div id="cartItems"></div>
+<h3 style="margin-top:12px">Total: ₹<span id="total">0</span></h3>
+<p id="deliveryMsg" style="font-size:13px;color:#16a34a;font-weight:700;margin:6px 0"></p>
+<button class="btn add" style="width:100%;margin-top:10px;padding:13px" onclick="placeOrder()">Place Order →</button>
+<button class="btn" style="width:100%;margin-top:8px;background:#eee" onclick="toggleCart()">Close</button>
+</div>
+
+<script>
+const products=[
+{id:1,name:"Premium Basmati Rice 5kg",cat:"Groceries",price:449,old:599,img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",tag:"BESTSELLER"},
+{id:2,name:"Fresh Cow Milk 1L",cat:"Dairy",price:54,old:65,img:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600",tag:"FRESH"},
+{id:3,name:"Sunflower Oil 1L",cat:"Groceries",price:139,old:180,img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600",tag:"OFFER"},
+{id:4,name:"Choco Chip Cookies",cat:"Snacks",price:89,old:120,img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600",tag:"NEW"},
+{id:5,name:"Filter Coffee Powder 500g",cat:"Beverages",price:249,old:299,img:"https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600",tag:"POPULAR"},
+{id:6,name:"Paneer 200g",cat:"Dairy",price:95,old:110,img:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600",tag:"FRESH"},
+{id:7,name:"Potato Chips - Masala",cat:"Snacks",price:35,old:50,img:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600",tag:""},
+{id:8,name:"Orange Juice 1L",cat:"Beverages",price:129,old:159,img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600",tag:""},
+{id:9,name:"Toor Dal 1kg",cat:"Groceries",price:189,old:230,img:"https://images.unsplash.com/photo-1585997627144-a5b1a7e8b3e3?w=600",tag:""},
+{id:10,name:"Butter 100g",cat:"Dairy",price:58,old:70,img:"https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=600",tag:""},
+{id:11,name:"Green Tea 100g",cat:"Beverages",price:199,old:249,img:"https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=600",tag:""},
+{id:12,name:"Biscuit Combo Pack",cat:"Snacks",price:149,old:199,img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600",tag:"COMBO"},
+];
+let cart=JSON.parse(localStorage.getItem('mm_cart')||'[]');
+let wishlist=JSON.parse(localStorage.getItem('mm_wish')||'[]');
+let orders=JSON.parse(localStorage.getItem('mm_orders')||'[]');
+let showOnlyWish=false;
+
+function save(){localStorage.setItem('mm_cart',JSON.stringify(cart));localStorage.setItem('mm_wish',JSON.stringify(wishlist));localStorage.setItem('mm_orders',JSON.stringify(orders));updateCounts();}
+
+function updateCounts(){
+document.getElementById('cartCount').innerText=cart.reduce((a,b)=>a+b.qty,0);
+document.getElementById('wishCount').innerText=wishlist.length;
+document.getElementById('orderCount').innerText=orders.length;
+}
+
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let c=document.getElementById('category').value;
+let list=products.filter(p=>(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)) && (c==='All'||p.cat===c));
+if(showOnlyWish){list=list.filter(p=>wishlist.includes(p.id));document.getElementById('title').innerText='❤️ Your Wishlist';}
+else{document.getElementById('title').innerText='✨ Featured Products';}
+document.getElementById('grid').innerHTML=list.map(p=>`
+<div class="card">
+${p.tag?`<span class="badge">${p.tag}</span>`:''}
+<img src="${p.img}">
+<div class="card-body">
+<h3>${p.name}</h3><p>${p.cat} • ⭐ 4.8 • 1k+ bought</p>
+<div><span class="price">₹${p.price}</span><span class="old">₹${p.old}</span> <span style="color:#16a34a;font-weight:700;font-size:13px">${Math.round((1-p.price/p.old)*100)}% OFF</span></div>
+<div class="row">
+<button class="btn add" onclick="addToCart(${p.id})">Add to Cart</button>
+<button class="btn wish ${wishlist.includes(p.id)?'active':''}" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?'❤️':'🤍'}</button>
+</div>
+</div></div>`).join('') || '<p>No products found. Try Rice / Milk</p>';
+}
+function addToCart(id){let f=cart.find(i=>i.id===id);if(f)f.qty++;else cart.push({id,qty:1});save();renderCart();alert('Added to Cart ✅');}
+function toggleWish(id){if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);else wishlist.push(id);save();render();}
+function showWishlist(){showOnlyWish=true;document.getElementById('ordersSection').style.display='none';window.scrollTo(0,0);render();}
+function showOrders(){document.getElementById('ordersSection').style.display='block';showOnlyWish=false;render();
+let html=orders.length?orders.map((o,i)=>`
+<div class="order-card">
+<b>Order #MM${1000+i}</b> • ₹${o.total} • ${o.date}
+<div class="track">
+<div><div class="dot done">✓</div>Ordered</div>
+<div><div class="dot done">✓</div>Packed</div>
+<div><div class="dot ${o.status>1?'done':''}">🚚</div>Shipped</div>
+<div><div class="dot ${o.status>2?'done':''}">🏠</div>Delivered</div>
+</div>
+<p style="font-size:13px;color:#666">${o.items.map(it=>it.name+' x'+it.qty).join(', ')}</p>
+<button onclick="advanceOrder(${i})" style="padding:8px 12px;border:none;background:#0f172a;color:#fff;border-radius:8px;cursor:pointer">Simulate Next Status →</button>
+</div>`).join(''):'<p>No orders yet. Place your first order!</p>';
+document.getElementById('ordersList').innerHTML=html;window.scrollTo(0,400);
+}
+function advanceOrder(i){orders[i].status=Math.min(3,(orders[i].status||1)+1);save();showOrders();}
+function toggleCart(){document.getElementById('cartDrawer').classList.toggle('open');renderCart();}
+function renderCart(){
+let items=cart.map(c=>{let p=products.find(x=>x.id===c.id);return {...p,qty:c.qty}});
+document.getElementById('cartItems').innerHTML=items.map(p=>`
+<div class="cart-item"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br>₹${p.price} x ${p.qty} = ₹${p.price*p.qty}</div><button onclick="removeCart(${p.id})">❌</button></div>`).join('')||'<p>Cart is empty</p>';
+let total=items.reduce((a,b)=>a+b.price*b.qty,0);
+document.getElementById('total').innerText=total;
+document.getElementById('deliveryMsg').innerText=total>=499?'🎉 You got FREE Delivery!':'Add ₹'+(499-total)+' more for FREE Delivery';
+}
+function removeCart(id){cart=cart.filter(c=>c.id!==id);save();renderCart();}
+function placeOrder(){
+if(!cart.length)return alert('Cart is empty!');
+let items=cart.map(c=>{let p=products.find(x=>x.id===c.id);return {name:p.name,qty:c.qty}});
+let total=cart.reduce((a,c)=>{let p=products.find(x=>x.id===c.id);return a+p.price*c.qty},0);
+orders.unshift({items,total,date:new Date().toLocaleString(),status:1});
+cart=[];save();renderCart();toggleCart();alert('Order Placed Successfully! 🎉 Check My Orders for Tracking');showOrders();
+}
+render();save();renderCart();
+</script>
+</body>
+</html>
