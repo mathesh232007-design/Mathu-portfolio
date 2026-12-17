@@ -8,23 +8,25 @@
 body{background:#fff;color:#1b1b1b;line-height:1.6}
 a{text-decoration:none;color:inherit}
 header{background:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #e5e5e5}
-.logo{font-weight:800;font-size:19px}
+.logo{font-weight:800;font-size:19px;white-space:nowrap}
 nav a{margin-left:22px;color:#424242;font-weight:600;font-size:14px}
 .hero{max-width:1100px;margin:auto;padding:60px 24px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
-.hero-text{flex:1;min-width:300px}
+.hero-text{flex:1;min-width:280px}
 .hero h1{font-size:48px;line-height:1.05}.hero h1 span{color:#0067c0}
 .hero p{color:#424242;margin:16px 0;font-size:17px}
-.badge{display:inline-block;background:#e6f4ea;color:#137333;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.badge{display:inline-block;background:#e6f4ea;color:#137333;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700;max-width:100%}
 .btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;margin:12px 10px 0 0;font-size:15px}
 .btn-blue{background:#0067c0;color:#fff}.btn-outline{background:#fff;color:#1b1b1b;border:1px solid #1b1b1b}
-.avatar{width:190px;height:190px;border-radius:50%;background:#0067c0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:700}
+.avatar{width:190px;height:190px;border-radius:50%;background:#0067c0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:700;flex-shrink:0}
 .meta{margin-top:16px;font-size:14px;color:#616161;line-height:1.8}.meta b{color:#1b1b1b}
 .section{max-width:1100px;margin:auto;padding:40px 24px}
-.section h2{font-size:32px}.section>p{color:#616161;margin:8px 0 22px}
-.count-badge{background:#0067c0;color:#fff;font-size:14px;padding:6px 12px;border-radius:20px;margin-left:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.proj-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.proj-head h2{font-size:32px}
+.count-badge{background:#0067c0;color:#fff;font-size:14px;padding:8px 14px;border-radius:20px;white-space:nowrap;display:inline-block;flex-shrink:0}
+.section>p{color:#616161;margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden}
-.card img{width:100%;height:190px;object-fit:cover}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
 .card-body{padding:22px}
 .tag{display:inline-block;background:#f3f3f3;color:#424242;padding:5px 10px;border-radius:4px;font-size:12px;font-weight:700;margin:0 6px 8px 0}
 .tag-green{background:#e6f4ea;color:#137333}
@@ -37,7 +39,7 @@ nav a{margin-left:22px;color:#424242;font-weight:600;font-size:14px}
 .about{background:#f9f9f9;border:1px solid #e5e5e5;border-radius:12px;padding:28px;color:#424242}
 .contact-box{background:#0f172a;color:#fff;border-radius:12px;padding:32px}.contact-box p{color:#cbd5e1;margin:10px 0 18px}
 footer{text-align:center;padding:22px;color:#616161;font-size:14px;border-top:1px solid #e5e5e5}
-@media(max-width:640px){.hero h1{font-size:34px}nav{display:none}}
+@media(max-width:640px){.hero h1{font-size:34px}nav{display:none}.proj-head h2{font-size:28px}.count-badge{font-size:13px;padding:7px 12px}}
 </style>
 </head>
 <body>
@@ -54,7 +56,7 @@ footer{text-align:center;padding:22px;color:#616161;font-size:14px;border-top:1p
 </div><div class="avatar">E</div></div>
 
 <div class="section" id="projects">
-<h2>Projects <span class="count-badge">04 PROJECTS - ALL LIVE</span></h2>
+<div class="proj-head"><h2>Projects</h2><span class="count-badge">04 PROJECTS - ALL LIVE</span></div>
 <p>Selected work - 4 Production-ready applications built end-to-end. Click Live Demo and test like a real user.</p>
 <div class="grid">
 
@@ -88,13 +90,13 @@ footer{text-align:center;padding:22px;color:#616161;font-size:14px;border-top:1p
 <a class="card-btn code" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">Source Code</a>
 </div></div>
 
-<!-- 04 PROTASK -->
+<!-- 04 PROTASK - FIXED - .html FILE -->
 <div class="card"><img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800" alt="ProTask">
 <div class="card-body"><span class="tag">PRODUCTIVITY</span><span class="tag">ENTERPRISE</span><span class="tag tag-green">★ ULTRA LEGEND</span>
 <h3>04 - ProTask Pro</h3>
 <p>Enterprise task management system for teams - to plan work, track progress and manage deadlines like professional tools.</p>
 <ul><li>Kanban Board - To Do / Doing / Done</li><li>Priority, Deadline, Assign, Search + Focus Timer</li><li>Productivity Analytics + Progress Bar</li></ul>
-<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/protask/" target="_blank">🔴 Live Demo</a>
+<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/protask.html" target="_blank">🔴 Live Demo</a>
 <a class="card-btn code" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">Source Code</a>
 </div></div>
 
