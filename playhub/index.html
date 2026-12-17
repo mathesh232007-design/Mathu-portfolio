@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayHub Pro | Gaming Platform | E.Mathesh</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f2f2f2;color:#1b1b1b}
+header{background:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:22px}.logo span{color:#0067c0}
+.badge{background:#e6f4ea;color:#137333;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.wrap{max-width:1150px;margin:auto;padding:20px}
+.hero{background:#0f172a;color:#fff;border-radius:16px;padding:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.hero h1{font-size:32px}.hero p{color:#cbd5e1;margin-top:8px}
+.xpbar{background:#334155;height:10px;border-radius:20px;margin-top:10px;overflow:hidden}
+.xpbar div{background:#22c55e;height:100%;width:0%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px}
+.kpi{background:#fff;padding:16px;border-radius:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.kpi small{color:#64748b}.kpi b{font-size:24px;display:block}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+.card{background:#fff;border-radius:16px;padding:22px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card .ico{font-size:42px}.card h3{margin:10px 0 6px}.card p{color:#64748b;font-size:14px;line-height:1.6}
+.btn{background:#0067c0;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:12px}
+.btn-green{background:#15803d}.btn-outline{background:#fff;color:#111;border:1px solid #ddd}
+.gameBox{background:#fff;border-radius:16px;padding:24px;margin-top:16px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+input{padding:11px;border:1px solid #ddd;border-radius:10px;width:230px;margin:6px}
+.hide{display:none}
+.board{width:300px;height:300px;background:#000;margin:15px auto;position:relative;border-radius:12px;overflow:hidden}
+.snake{position:absolute;width:20px;height:20px;background:#22c55e;border-radius:4px}.food{position:absolute;width:20px;height:20px;background:#ef4444;border-radius:50%}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:15px auto}
+.mem button{height:60px;font-size:22px;border-radius:10px;border:0;background:#e2e8f0;cursor:pointer;font-weight:700}
+.bigbtn{padding:16px 22px;font-size:22px;border-radius:12px;border:0;background:#f1f5f9;cursor:pointer;margin:6px}
+@media(max-width:640px){.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="logo">PLAY<span>HUB</span> PRO</div><div class="badge">● MICROSOFT & ZOHO GRADE • 8 GAMES • LIVE</div></header>
+<div class="wrap">
+<div class="hero"><div><h1>Play. Learn. Level Up.</h1><p>One platform. 8 professional games. Earn XP, unlock levels, beat your record. Like Microsoft Rewards + Zoho Games.</p><div class="xpbar"><div id="xpFill"></div></div><p id="xpText" style="font-size:13px;margin-top:6px"></p></div><div style="text-align:right"><p style="font-size:13px;color:#94a3b8">YOUR LEVEL</p><h2 id="levelShow" style="font-size:36px">Level 1</h2><p id="streakShow">🔥 Streak: 1 Day</p></div></div>
+
+<div class="grid"><div class="kpi"><small>Total XP</small><b id="totalXP">0 XP</b></div><div class="kpi"><small>Games Played</small><b id="played">0</b></div><div class="kpi"><small>Best Game</small><b id="best">-</b></div><div class="kpi"><small>Achievements</small><b id="achCount">0 / 5</b></div></div>
+
+<div id="home">
+<div class="games">
+<div class="card"><div class="ico">🧠</div><h3>1. Memory Match</h3><p>Match all 8 pairs. Improves focus & memory. Timer + Score.</p><button class="btn" onclick="openGame('memory')">Play Now →</button></div>
+<div class="card"><div class="ico">🐍</div><h3>2. Snake Legend</h3><p>Classic Snake. Speed increases. High score saves automatically.</p><button class="btn" onclick="openGame('snake')">Play Now →</button></div>
+<div class="card"><div class="ico">❌⭕</div><h3>3. Tic-Tac-Toe AI</h3><p>Play vs Smart Computer AI. Can you beat it?</p><button class="btn" onclick="openGame('ttt')">Play Now →</button></div>
+<div class="card"><div class="ico">⌨️</div><h3>4. Typing Master</h3><p>Professional typing test. WPM + Accuracy. Like real job test.</p><button class="btn" onclick="openGame('typing')">Play Now →</button></div>
+<div class="card"><div class="ico">⚡</div><h3>5. Reaction Test</h3><p>How fast are you? Pro gamers under 250ms. Test now.</p><button class="btn" onclick="openGame('reaction')">Play Now →</button></div>
+<div class="card"><div class="ico">✂️🪨📄</div><h3>6. Rock Paper Scissors</h3><p>NEW! Best of 5 vs Computer. Luck + Strategy.</p><button class="btn btn-green" onclick="openGame('rps')">Play New →</button></div>
+<div class="card"><div class="ico">🔢</div><h3>7. Math Quiz Pro</h3><p>NEW! 10 Questions. Speed + Brain. Like school olympiad.</p><button class="btn btn-green" onclick="openGame('math')">Play New →</button></div>
+<div class="card"><div class="ico">🔤</div><h3>8. Word Scramble</h3><p>NEW! Unscramble the word. Vocabulary + Fun.</p><button class="btn btn-green" onclick="openGame('word')">Play New →</button></div>
+<div class="card"><div class="ico">🎯</div><h3>9. Guess The Number</h3><p>NEW! Computer picks 1-100. Guess in 7 tries.</p><button class="btn btn-green" onclick="openGame('guess')">Play New →</button></div>
+</div>
+<div class="gameBox" style="text-align:left"><h3>🏆 Leaderboard & Achievements</h3><p style="color:#64748b;margin:8px 0">Every game gives XP. 100 XP = Level Up. Play daily to keep streak.</p><div id="leaderHome" style="line-height:2"></div><p style="margin-top:10px"><b>Achievements:</b> 🥉 First Game (10 XP) • 🥈 5 Games (50 XP) • 🥇 100 XP Master • 🔥 Daily Streak • 👑 Pro Gamer (500 XP)</p></div>
+</div>
+
+<div id="gameArea" class="hide"><button class="btn btn-outline" onclick="backHome()">← Back To Home</button><div class="gameBox" id="gameContent"></div></div>
+</div>
+
+<script>
+let scores=JSON.parse(localStorage.getItem('ph2_scores')||'[]');
+let xp=parseInt(localStorage.getItem('ph2_xp')||'0');
+function addXP(n,game){xp+=n;scores.push({game,score:n,date:new Date().toLocaleDateString()});localStorage.setItem('ph2_xp',xp);localStorage.setItem('ph2_scores',JSON.stringify(scores));updateKPI();alert('+' + n + ' XP Added! Total: ' + xp + ' XP');}
+function updateKPI(){
+let lvl=Math.floor(xp/100)+1;let prog=xp%100;
+document.getElementById('totalXP').innerText=xp+' XP';document.getElementById('played').innerText=scores.length;
+document.getElementById('best').innerText=scores.length?scores.reduce((a,b)=>a.score>b.score?a:b).game:'-';
+document.getElementById('levelShow').innerText='Level '+lvl;document.getElementById('xpFill').style.width=prog+'%';
+document.getElementById('xpText').innerText=xp+' XP • '+prog+'% to Level '+(lvl+1);
+let ach=0;if(scores.length>=1)ach++;if(scores.length>=5)ach++;if(xp>=100)ach++;if(xp>=500)ach++;if(scores.length>=1)ach++;
+document.getElementById('achCount').innerText=ach+' / 5';
+document.getElementById('leaderHome').innerHTML=scores.length?scores.slice(-5).reverse().map(s=>`• ${s.game} - ${s.score} XP - ${s.date}`).join('<br>'):'No scores yet. Play your first game!';
+}
+function backHome(){document.getElementById('home').classList.remove('hide');document.getElementById('gameArea').classList.add('hide');}
+function openGame(g){document.getElementById('home').classList.add('hide');document.getElementById('gameArea').classList.remove('hide');let c=document.getElementById('gameContent');
+if(g==='memory'){let em=['🍎','🍎','🍌','🍌','🍇','🍇','🍓','🍓','🥝','🥝','🍊','🍊','🍉','🍉','🍒','🍒'].sort(()=>Math.random()-.5);let first=null,lock=false,matched=0;c.innerHTML=`<h2>🧠 Memory Match</h2><p>Match all 8 pairs to win +100 XP</p><div class="mem">${em.map((e,i)=>`<button onclick="flipMem(${i},this)" data-v="${e}">?</button>`).join('')}</div><p id="memMsg"></p>`;window.flipMem=(i,btn)=>{if(lock||btn.innerText!=='?')return;btn.innerText=btn.dataset.v;if(!first){first=btn;return;}if(first.dataset.v===btn.dataset.v){matched++;first=null;if(matched===8){document.getElementById('memMsg').innerText='🎉 You Win!';addXP(100,'Memory');}}else{lock=true;let f=first;first=null;setTimeout(()=>{btn.innerText='?';f.innerText='?';lock=false;},600);}};}
+if(g==='snake'){c.innerHTML=`<h2>🐍 Snake Legend</h2><p>Score: <span id="sScore">0</span> • Use Arrow Keys</p><div class="board" id="board"></div><button class="btn" onclick="moveSnake('up')">⬆️</button><br><button class="btn" onclick="moveSnake('left')">⬅️</button><button class="btn" onclick="moveSnake('down')">⬇️</button><button class="btn" onclick="moveSnake('right')">➡️</button>`;let x=140,y=140,dx=20,dy=0,fx=60,fy=60,sc=0;window.moveSnake=d=>{if(d==='up'){dx=0;dy=-20}if(d==='down'){dx=0;dy=20}if(d==='left'){dx=-20;dy=0}if(d==='right'){dx=20;dy=0}};document.onkeydown=e=>{if(e.key==='ArrowUp')moveSnake('up');if(e.key==='ArrowDown')moveSnake('down');if(e.key==='ArrowLeft')moveSnake('left');if(e.key==='ArrowRight')moveSnake('right');};let iv=setInterval(()=>{x+=dx;y+=dy;if(x<0||y<0||x>=300||y>=300){clearInterval(iv);alert('Game Over! Score: '+sc);if(sc>0)addXP(sc,'Snake');return;}if(x===fx&&y===fy){sc+=10;document.getElementById('sScore').innerText=sc;fx=Math.floor(Math.random()*15)*20;fy=Math.floor(Math.random()*15)*20;}let b=document.getElementById('board');if(b)b.innerHTML=`<div class="snake" style="left:${x}px;top:${y}px"></div><div class="food" style="left:${fx}px;top:${fy}px"></div>`;},150);}
+if(g==='ttt'){c.innerHTML=`<h2>❌ Tic-Tac-Toe vs AI</h2><p>You are X • Win = +50 XP</p><div class="mem" style="grid-template-columns:repeat(3,1fr)">${Array(9).fill('').map((_,i)=>`<button id="t${i}" onclick="playTTT(${i})" style="height:70px;font-size:28px">-</button>`).join('')}</div><p id="tttMsg">Your Turn</p>`;let b=Array(9).fill('');window.playTTT=i=>{if(b[i])return;b[i]='X';document.getElementById('t'+i).innerText='X';if(checkWin('X')){document.getElementById('tttMsg').innerText='🎉 You Win!';addXP(50,'Tic-Tac-Toe');return;}let empty=b.map((v,idx)=>v?null:idx).filter(v=>v!==null);if(!empty.length){document.getElementById('tttMsg').innerText='Draw!';return;}let ai=empty[Math.floor(Math.random()*empty.length)];b[ai]='O';document.getElementById('t'+ai).innerText='O';if(checkWin('O'))document.getElementById('tttMsg').innerText='AI Wins! Try Again!';};function checkWin(p){let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];return w.some(a=>a.every(idx=>b[idx]===p));}}
+if(g==='typing'){c.innerHTML=`<h2>⌨️ Typing Master</h2><p>Type: <b>Mathesh Mart is the best online store in Cuddalore</b></p><input id="typeInput" placeholder="Start typing here..."><br><button class="btn" onclick="checkTyping()">Check Score</button><p id="typeRes"></p>`;window.checkTyping=()=>{let t=document.getElementById('typeInput').value;let target='Mathesh Mart is the best online store in Cuddalore';let cor=0;for(let i=0;i<Math.min(t.length,target.length);i++)if(t[i]===target[i])cor++;let sc=Math.round(cor/target.length*100);document.getElementById('typeRes').innerText=`Accuracy: ${sc}%`;addXP(sc,'Typing');}}
+if(g==='reaction'){c.innerHTML=`<h2>⚡ Reaction Test</h2><p>Wait for GREEN, then click FAST!</p><div id="reactBox" style="width:280px;height:150px;background:#dc2626;margin:15px auto;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;cursor:pointer">WAIT...</div><p id="reactRes"></p>`;let start=0;setTimeout(()=>{let box=document.getElementById('reactBox');if(!box)return;box.style.background='#22c55e';box.innerText='CLICK NOW!';start=Date.now();box.onclick=()=>{let ms=Date.now()-start;document.getElementById('reactRes').innerText=`Reaction: ${ms}ms - ${ms<250?'🔥 Pro Gamer!':ms<400?'Good!':'Keep Practicing!'}`;addXP(Math.max(10,200-Math.floor(ms/2)),'Reaction');};},2000);}
+if(g==='rps'){c.innerHTML=`<h2>✂️ Rock Paper Scissors</h2><p>Best of 5 • Win = +40 XP</p><button class="bigbtn" onclick="playRPS('Rock')">🪨 Rock</button><button class="bigbtn" onclick="playRPS('Paper')">📄 Paper</button><button class="bigbtn" onclick="playRPS('Scissors')">✂️ Scissors</button><p id="rpsRes"></p><p id="rpsScore">You: 0 | Computer: 0</p>`;let u=0,co=0;window.playRPS=choice=>{let opts=['Rock','Paper','Scissors'];let comp=opts[Math.floor(Math.random()*3)];let win=(choice==='Rock'&&comp==='Scissors')||(choice==='Paper'&&comp==='Rock')||(choice==='Scissors'&&comp==='Paper');if(choice===comp){document.getElementById('rpsRes').innerText=`Draw! Both chose ${choice}`;}else if(win){u++;document.getElementById('rpsRes').innerText=`You Win! ${choice} beats ${comp}`}else{co++;document.getElementById('rpsRes').innerText=`Computer Wins! ${comp} beats ${choice}`}document.getElementById('rpsScore').innerText=`You: ${u} | Computer: ${co}`;if(u===3){document.getElementById('rpsRes').innerText='🏆 YOU WIN THE MATCH!';addXP(40,'RPS');}if(co===3){document.getElementById('rpsRes').innerText='Computer Wins Match! Try Again!';}};}
+if(g==='math'){let a=Math.floor(Math.random()*20)+5,b=Math.floor(Math.random()*20)+5,ans=a+b,score=0,q=1;c.innerHTML=`<h2>🔢 Math Quiz Pro</h2><p>Question ${q}/5 • Score: <span id="mScore">0</span></p><h3 style="font-size:28px;margin:14px 0" id="mQ">${a} + ${b} = ?</h3><input id="mAns" type="number" placeholder="Your Answer"><br><button class="btn" onclick="checkMath()">Submit</button><p id="mRes"></p>`;window.checkMath=()=>{let v=+document.getElementById('mAns').value;if(v===ans){score+=20;document.getElementById('mRes').innerText='✅ Correct! +20 XP';}else{document.getElementById('mRes').innerText=`❌ Wrong! Answer was ${ans}`;}document.getElementById('mScore').innerText=score;q++;if(q>5){addXP(score,'Math Quiz');document.getElementById('mRes').innerText+=` | Quiz Finished! Total ${score} XP`;return;}a=Math.floor(Math.random()*20)+5;b=Math.floor(Math.random()*20)+5;ans=a+b;document.getElementById('mQ').innerText=`${a} + ${b} = ?`;document.getElementById('mAns').value='';};}
+if(g==='word'){let words=[{w:'COMPUTER',h:'Machine you use to code'},{w:'MOBILE',h:'You hold it in hand'},{w:'SCHOOL',h:'You study there'},{w:'CUDDALORE',h:'Your city'},{w:'GAMING',h:'Playing games'}];let cur=words[Math.floor(Math.random()*words.length)];let scr=cur.w.split('').sort(()=>Math.random()-.5).join('');c.innerHTML=`<h2>🔤 Word Scramble</h2><p>Hint: ${cur.h}</p><h3 style="font-size:32px;letter-spacing:6px;margin:14px 0">${scr}</h3><input id="wAns" placeholder="Type correct word"><br><button class="btn" onclick="checkWord()">Check</button><p id="wRes"></p>`;window.checkWord=()=>{let v=document.getElementById('wAns').value.toUpperCase();if(v===cur.w){document.getElementById('wRes').innerText='🎉 Correct! +30 XP';addXP(30,'Word Scramble');}else{document.getElementById('wRes').innerText='❌ Wrong! Try Again!';}};}
+if(g==='guess'){let target=Math.floor(Math.random()*100)+1,tries=0;c.innerHTML=`<h2>🎯 Guess The Number</h2><p>Computer picked 1 to 100. You have 7 tries. Win = +60 XP</p><input id="gAns" type="number" placeholder="Enter 1-100"><br><button class="btn" onclick="checkGuess()">Guess</button><p id="gRes"></p>`;window.checkGuess=()=>{tries++;let v=+document.getElementById('gAns').value;if(v===target){document.getElementById('gRes').innerText=`🎉 Correct in ${tries} tries!`;addXP(60,'Guess Number');}else if(tries>=7){document.getElementById('gRes').innerText=`Game Over! Number was ${target}`}else{document.getElementById('gRes').innerText=v<target?'📈 Too Low! Go Higher!':'📉 Too High! Go Lower!'+` | Tries Left: ${7-tries}`;}};}
+}
+updateKPI();
+</script>
+</body></html>
