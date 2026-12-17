@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>E.Mathesh | Full Stack Web Developer</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
@@ -20,8 +19,7 @@ nav a{margin-left:22px;color:#424242;font-weight:600;font-size:14px}
 .btn{display:inline-block;padding:12px 22px;border-radius:4px;font-weight:600;margin-right:10px;margin-top:12px;font-size:15px}
 .btn-blue{background:#0067c0;color:#fff} .btn-outline{background:#fff;color:#1b1b1b;border:1px solid #1b1b1b}
 .avatar{width:190px;height:190px;border-radius:50%;background:#0067c0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:700}
-.meta{margin-top:16px;font-size:14px;color:#616161;line-height:1.8}
-.meta b{color:#1b1b1b}
+.meta{margin-top:16px;font-size:14px;color:#616161;line-height:1.8}.meta b{color:#1b1b1b}
 .section{max-width:1100px;margin:auto;padding:40px 24px}
 .section h2{font-size:32px;letter-spacing:-.5px} .section>p{color:#616161;margin:8px 0 22px;font-size:16px}
 .count-badge{background:#0067c0;color:#fff;font-size:14px;padding:6px 12px;border-radius:20px;vertical-align:middle;margin-left:10px;font-weight:700}
@@ -30,6 +28,7 @@ nav a{margin-left:22px;color:#424242;font-weight:600;font-size:14px}
 .card img{width:100%;height:190px;object-fit:cover}
 .card-body{padding:22px}
 .tag{display:inline-block;background:#f3f3f3;color:#424242;padding:5px 10px;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:.3px;margin:0 6px 8px 0}
+.tag-green{background:#e6f4ea;color:#137333}
 .card-body h3{font-size:20px;margin:6px 0 8px}
 .card-body p{color:#616161;font-size:14.5px}
 .card-body ul{margin:12px 0 0 18px;color:#424242;font-size:14px;line-height:1.8}
@@ -75,11 +74,30 @@ Next: B.Tech
 <p>Selected work — 4 Production-ready applications built end-to-end. All Live.</p>
 <div class="grid">
 
+<!-- 01 - FIRST - RETAIL BILLING & INVENTORY - YOUR SCREENSHOT -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800" alt="Retail Billing & Inventory">
+<div class="card-body">
+<span class="tag">BILLING</span><span class="tag">BUSINESS SOFTWARE</span><span class="tag tag-green">★ NO.1 BILLING</span>
+<h3>01 — Retail Billing & Inventory</h3>
+<p>Billing and inventory software for small businesses. Designed for real shop owners to manage sales, stock and customers efficiently.</p>
+<ul>
+<li>GST billing and professional bill printing</li>
+<li>Stock in / out and low-stock tracking</li>
+<li>Customer history and daily sales reports</li>
+<li>Unlimited products, Date / Day / Time / Name / Phone on bill</li>
+<li>Cash / UPI / Card payment, Discount & Supermarket Receipt</li>
+</ul>
+<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/billing-pro/" target="_blank">Live Demo</a>
+<a class="card-btn code" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">Source Code</a>
+</div></div>
+
+<!-- 02 - MATHESH MART -->
 <div class="card">
 <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800" alt="Mathesh Mart">
 <div class="card-body">
 <span class="tag">E-COMMERCE</span><span class="tag">FULL STACK</span>
-<h3>01 — Mathesh Mart</h3>
+<h3>02 — Mathesh Mart</h3>
 <p>A complete e-commerce platform for Electronics, Fashion, Groceries and Food. Built for real customers with a complete shopping flow from browsing to order placement.</p>
 <ul>
 <li>Product search, filters and category browsing</li>
@@ -91,20 +109,7 @@ Next: B.Tech
 <a class="card-btn code" href="https://github.com/mathesh232007-design/Mathu-portfolio/tree/main/mathesh-mart-v4" target="_blank">Source Code</a>
 </div></div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800" alt="Billing System">
-<div class="card-body">
-<span class="tag">BILLING</span><span class="tag">BUSINESS SOFTWARE</span>
-<h3>02 — Retail Billing & Inventory</h3>
-<p>Billing and inventory software for small businesses. Designed for real shop owners to manage sales, stock and customers efficiently.</p>
-<ul>
-<li>GST billing and professional bill printing</li>
-<li>Stock in / out and low-stock tracking</li>
-<li>Customer history and daily sales reports</li>
-</ul>
-<a class="card-btn live" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">View Project</a>
-</div></div>
-
+<!-- 03 - PLAYHUB -->
 <div class="card">
 <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800" alt="PlayHub">
 <div class="card-body">
@@ -116,9 +121,11 @@ Next: B.Tech
 <li>Reaction Game and leaderboard system</li>
 <li>Score persistence and clean game UI</li>
 </ul>
-<a class="card-btn live" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">View Project</a>
+<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/playhub/" target="_blank">Live Demo</a>
+<a class="card-btn code" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">Source Code</a>
 </div></div>
 
+<!-- 04 - PROTASK -->
 <div class="card">
 <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800" alt="ProTask">
 <div class="card-body">
@@ -130,7 +137,8 @@ Next: B.Tech
 <li>Built-in timer and productivity analytics</li>
 <li>Team-focused workflow and clean dashboard</li>
 </ul>
-<a class="card-btn live" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">View Project</a>
+<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/protask/" target="_blank">Live Demo</a>
+<a class="card-btn code" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">Source Code</a>
 </div></div>
 
 </div></div>
