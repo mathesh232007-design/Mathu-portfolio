@@ -5,169 +5,113 @@
 <title>E.Mathesh | Full Stack Web Developer</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#ffffff;color:#1b1b1b;line-height:1.6}
+body{background:#fff;color:#1b1b1b;line-height:1.6}
 a{text-decoration:none;color:inherit}
 header{background:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #e5e5e5}
-.logo{font-weight:800;font-size:19px;letter-spacing:.5px}
+.logo{font-weight:800;font-size:19px}
 nav a{margin-left:22px;color:#424242;font-weight:600;font-size:14px}
-.hero{max-width:1100px;margin:auto;padding:70px 24px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.hero{max-width:1100px;margin:auto;padding:60px 24px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
 .hero-text{flex:1;min-width:300px}
-.hero h1{font-size:48px;line-height:1.05;letter-spacing:-1px}
-.hero h1 span{color:#0067c0}
-.hero p{color:#424242;margin:16px 0;font-size:17px;max-width:620px}
-.badge{display:inline-block;background:#f0f6ff;color:#0067c0;padding:7px 12px;border-radius:4px;font-size:13px;font-weight:700;border:1px solid #dbeafe}
-.btn{display:inline-block;padding:12px 22px;border-radius:4px;font-weight:600;margin-right:10px;margin-top:12px;font-size:15px}
-.btn-blue{background:#0067c0;color:#fff} .btn-outline{background:#fff;color:#1b1b1b;border:1px solid #1b1b1b}
+.hero h1{font-size:48px;line-height:1.05}.hero h1 span{color:#0067c0}
+.hero p{color:#424242;margin:16px 0;font-size:17px}
+.badge{display:inline-block;background:#e6f4ea;color:#137333;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;margin:12px 10px 0 0;font-size:15px}
+.btn-blue{background:#0067c0;color:#fff}.btn-outline{background:#fff;color:#1b1b1b;border:1px solid #1b1b1b}
 .avatar{width:190px;height:190px;border-radius:50%;background:#0067c0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:700}
 .meta{margin-top:16px;font-size:14px;color:#616161;line-height:1.8}.meta b{color:#1b1b1b}
 .section{max-width:1100px;margin:auto;padding:40px 24px}
-.section h2{font-size:32px;letter-spacing:-.5px} .section>p{color:#616161;margin:8px 0 22px;font-size:16px}
-.count-badge{background:#0067c0;color:#fff;font-size:14px;padding:6px 12px;border-radius:20px;vertical-align:middle;margin-left:10px;font-weight:700}
+.section h2{font-size:32px}.section>p{color:#616161;margin:8px 0 22px}
+.count-badge{background:#0067c0;color:#fff;font-size:14px;padding:6px 12px;border-radius:20px;margin-left:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-.card{background:#fff;border:1px solid #e5e5e5;border-radius:8px;overflow:hidden}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden}
 .card img{width:100%;height:190px;object-fit:cover}
 .card-body{padding:22px}
-.tag{display:inline-block;background:#f3f3f3;color:#424242;padding:5px 10px;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:.3px;margin:0 6px 8px 0}
+.tag{display:inline-block;background:#f3f3f3;color:#424242;padding:5px 10px;border-radius:4px;font-size:12px;font-weight:700;margin:0 6px 8px 0}
 .tag-green{background:#e6f4ea;color:#137333}
 .card-body h3{font-size:20px;margin:6px 0 8px}
 .card-body p{color:#616161;font-size:14.5px}
 .card-body ul{margin:12px 0 0 18px;color:#424242;font-size:14px;line-height:1.8}
-.card-btn{display:inline-block;margin-top:16px;padding:10px 16px;border-radius:4px;font-weight:600;font-size:14px}
-.live{background:#0067c0;color:#fff} .code{background:#fff;color:#1b1b1b;border:1px solid #1b1b1b}
-.skills{display:flex;gap:10px;flex-wrap:wrap}
-.skill{background:#f3f3f3;padding:10px 16px;border-radius:4px;font-weight:600;font-size:14px}
-.about{background:#f9f9f9;border:1px solid #e5e5e5;border-radius:8px;padding:28px;font-size:16px;color:#424242}
-.about b{color:#1b1b1b}
-.contact-box{background:#0f172a;color:#fff;border-radius:8px;padding:32px}
-.contact-box p{color:#cbd5e1;margin:10px 0 18px}
-footer{background:#fff;border-top:1px solid #e5e5e5;color:#616161;text-align:center;padding:22px;font-size:14px}
-@media(max-width:640px){.hero h1{font-size:34px} nav{display:none}}
+.card-btn{display:inline-block;margin-top:16px;padding:10px 16px;border-radius:6px;font-weight:600;font-size:14px}
+.live{background:#0067c0;color:#fff}.code{background:#fff;color:#1b1b1b;border:1px solid #1b1b1b}
+.skills{display:flex;gap:10px;flex-wrap:wrap}.skill{background:#f3f3f3;padding:10px 16px;border-radius:6px;font-weight:600;font-size:14px}
+.about{background:#f9f9f9;border:1px solid #e5e5e5;border-radius:12px;padding:28px;color:#424242}
+.contact-box{background:#0f172a;color:#fff;border-radius:12px;padding:32px}.contact-box p{color:#cbd5e1;margin:10px 0 18px}
+footer{text-align:center;padding:22px;color:#616161;font-size:14px;border-top:1px solid #e5e5e5}
+@media(max-width:640px){.hero h1{font-size:34px}nav{display:none}}
 </style>
 </head>
 <body>
+<header><div class="logo">E.MATHESH</div><nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 
-<header>
-<div class="logo">E.MATHESH</div>
-<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-</header>
-
-<div class="hero">
-<div class="hero-text">
-<span class="badge">OPEN TO WORK — INTERNSHIP & FRESHER ROLES</span>
+<div class="hero"><div class="hero-text">
+<span class="badge">● OPEN TO WORK - Internship & Fresher Roles</span>
 <h1>E.Mathesh<br><span>Full Stack Web Developer</span></h1>
-<p>I design and build complete web applications — from frontend to backend logic, with a focus on clean architecture, performance, and real-world usability.</p>
-<div class="meta">
-<b>Cuddalore, Tamil Nadu</b><br>
-Diploma in Electronics & Communication Engineering — 2nd Year<br>
-Krishnasamy Memorial Polytechnic College, Cuddalore<br>
-Next: B.Tech
-</div>
+<p>I design and build complete web applications - from frontend to backend logic, with a focus on clean architecture, performance, and real-world usability. All projects are live and working.</p>
+<div class="meta"><b>Cuddalore, Tamil Nadu</b><br>Diploma in Electronics & Communication Engineering - 2nd Year<br>Krishnasamy Memorial Polytechnic College, Cuddalore<br>Next: B.Tech</div>
 <a class="btn btn-blue" href="#projects">View 4 Projects</a>
 <a class="btn btn-outline" href="https://github.com/mathesh232007-design" target="_blank">GitHub</a>
 <a class="btn btn-outline" href="https://lnkd.in/p/ejNpTBp7" target="_blank">LinkedIn</a>
-</div>
-<div class="avatar">E</div>
-</div>
+</div><div class="avatar">E</div></div>
 
 <div class="section" id="projects">
-<h2>Projects <span class="count-badge">04 PROJECTS</span></h2>
-<p>Selected work — 4 Production-ready applications built end-to-end. All Live.</p>
+<h2>Projects <span class="count-badge">04 PROJECTS - ALL LIVE</span></h2>
+<p>Selected work - 4 Production-ready applications built end-to-end. Click Live Demo and test like a real user.</p>
 <div class="grid">
 
-<!-- 01 - FIRST - RETAIL BILLING & INVENTORY - YOUR SCREENSHOT -->
-<div class="card">
-<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800" alt="Retail Billing & Inventory">
-<div class="card-body">
-<span class="tag">BILLING</span><span class="tag">BUSINESS SOFTWARE</span><span class="tag tag-green">★ NO.1 BILLING</span>
-<h3>01 — Retail Billing & Inventory</h3>
+<!-- 01 BILLING -->
+<div class="card"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800" alt="Billing">
+<div class="card-body"><span class="tag">BILLING</span><span class="tag">BUSINESS SOFTWARE</span><span class="tag tag-green">★ NO.1 BILLING</span>
+<h3>01 - Retail Billing & Inventory</h3>
 <p>Billing and inventory software for small businesses. Designed for real shop owners to manage sales, stock and customers efficiently.</p>
-<ul>
-<li>GST billing and professional bill printing</li>
-<li>Stock in / out and low-stock tracking</li>
-<li>Customer history and daily sales reports</li>
-<li>Unlimited products, Date / Day / Time / Name / Phone on bill</li>
-<li>Cash / UPI / Card payment, Discount & Supermarket Receipt</li>
-</ul>
-<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/billing-pro/" target="_blank">Live Demo</a>
+<ul><li>GST billing and professional bill printing</li><li>Stock in / out and low-stock tracking</li><li>Customer history and daily sales reports</li><li>Cash / UPI / Card, Discount, Date / Day / Time on Bill</li></ul>
+<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/billing-pro/" target="_blank">🔴 Live Demo</a>
 <a class="card-btn code" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">Source Code</a>
 </div></div>
 
-<!-- 02 - MATHESH MART -->
-<div class="card">
-<img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800" alt="Mathesh Mart">
-<div class="card-body">
-<span class="tag">E-COMMERCE</span><span class="tag">FULL STACK</span>
-<h3>02 — Mathesh Mart</h3>
-<p>A complete e-commerce platform for Electronics, Fashion, Groceries and Food. Built for real customers with a complete shopping flow from browsing to order placement.</p>
-<ul>
-<li>Product search, filters and category browsing</li>
-<li>Wishlist, ratings and customer reviews</li>
-<li>Order tracking and checkout system</li>
-<li>Dynamic product management — add unlimited products</li>
-</ul>
-<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/mathesh-mart-v4/" target="_blank">Live Demo</a>
-<a class="card-btn code" href="https://github.com/mathesh232007-design/Mathu-portfolio/tree/main/mathesh-mart-v4" target="_blank">Source Code</a>
-</div></div>
-
-<!-- 03 - PLAYHUB -->
-<div class="card">
-<img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800" alt="PlayHub">
-<div class="card-body">
-<span class="tag">GAMING</span><span class="tag">WEB APP</span>
-<h3>03 — PlayHub</h3>
-<p>A gaming platform with 5 games in one application, with scoring, leaderboards and responsive gameplay across devices.</p>
-<ul>
-<li>Memory Match, Snake, Tic-Tac-Toe, Typing Test</li>
-<li>Reaction Game and leaderboard system</li>
-<li>Score persistence and clean game UI</li>
-</ul>
-<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/playhub/" target="_blank">Live Demo</a>
+<!-- 02 MATHESH MART -->
+<div class="card"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800" alt="Mathesh Mart">
+<div class="card-body"><span class="tag">E-COMMERCE</span><span class="tag">FULL STACK</span><span class="tag tag-green">★ ULTRA LEGEND</span>
+<h3>02 - Mathesh Mart</h3>
+<p>A complete e-commerce platform for Electronics, Fashion, Groceries and Food. Complete shopping flow from browsing to order placement.</p>
+<ul><li>Product search, filters and category browsing</li><li>Wishlist, ratings and customer reviews</li><li>Order tracking and checkout system</li><li>Dynamic product management - add unlimited products</li></ul>
+<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/mathesh-mart-v4/" target="_blank">🔴 Live Demo</a>
 <a class="card-btn code" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">Source Code</a>
 </div></div>
 
-<!-- 04 - PROTASK -->
-<div class="card">
-<img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800" alt="ProTask">
-<div class="card-body">
-<span class="tag">PRODUCTIVITY</span><span class="tag">ENTERPRISE</span>
-<h3>04 — ProTask</h3>
-<p>Enterprise task management system for teams — to plan work, track progress and manage deadlines like professional tools.</p>
-<ul>
-<li>Tasks, sub-tasks, priority and deadlines</li>
-<li>Built-in timer and productivity analytics</li>
-<li>Team-focused workflow and clean dashboard</li>
-</ul>
-<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/protask/" target="_blank">Live Demo</a>
+<!-- 03 PLAYHUB -->
+<div class="card"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800" alt="PlayHub">
+<div class="card-body"><span class="tag">GAMING</span><span class="tag">WEB APP</span><span class="tag tag-green">★ ULTRA LEGEND V3</span>
+<h3>03 - PlayHub Pro V3</h3>
+<p>A gaming platform with 8 games in one application, with scoring, leaderboards and responsive gameplay across devices.</p>
+<ul><li>Memory, Snake - Snake Grows + Start Button, Tic-Tac-Toe + Replay</li><li>Typing Master, Reaction Test, RPS, Math Quiz, Word + Guess</li><li>XP + Level System + Best Score Save</li></ul>
+<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/playhub/" target="_blank">🔴 Live Demo</a>
+<a class="card-btn code" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">Source Code</a>
+</div></div>
+
+<!-- 04 PROTASK -->
+<div class="card"><img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800" alt="ProTask">
+<div class="card-body"><span class="tag">PRODUCTIVITY</span><span class="tag">ENTERPRISE</span><span class="tag tag-green">★ ULTRA LEGEND</span>
+<h3>04 - ProTask Pro</h3>
+<p>Enterprise task management system for teams - to plan work, track progress and manage deadlines like professional tools.</p>
+<ul><li>Kanban Board - To Do / Doing / Done</li><li>Priority, Deadline, Assign, Search + Focus Timer</li><li>Productivity Analytics + Progress Bar</li></ul>
+<a class="card-btn live" href="https://mathesh232007-design.github.io/Mathu-portfolio/protask/" target="_blank">🔴 Live Demo</a>
 <a class="card-btn code" href="https://github.com/mathesh232007-design/Mathu-portfolio" target="_blank">Source Code</a>
 </div></div>
 
 </div></div>
 
-<div class="section" id="skills">
-<h2>Skills</h2><p>Technologies I use to build products.</p>
-<div class="skills">
-<span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span><span class="skill">Full Stack Development</span><span class="skill">Manual Testing</span><span class="skill">Playwright</span><span class="skill">Git & GitHub</span><span class="skill">Responsive Design</span><span class="skill">UI / UX</span><span class="skill">Electronics — ECE</span>
-</div></div>
+<div class="section" id="skills"><h2>Skills</h2><p>Technologies I use to build products.</p>
+<div class="skills"><span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span><span class="skill">Full Stack Development</span><span class="skill">Manual Testing</span><span class="skill">Playwright</span><span class="skill">Git & GitHub</span><span class="skill">Responsive Design</span><span class="skill">UI / UX</span><span class="skill">Electronics - ECE</span></div></div>
 
-<div class="section" id="about">
-<h2>About</h2>
-<div class="about">
-<p><b>E.Mathesh</b> — Full Stack Web Developer from Cuddalore, Tamil Nadu. Currently pursuing <b>Diploma in Electronics & Communication Engineering (2nd Year)</b> at <b>Krishnasamy Memorial Polytechnic College, Cuddalore</b>. After diploma, I plan to pursue <b>B.Tech</b>.</p><br>
-<p>My background in ECE gives me a strong foundation in hardware and systems, while my software work focuses on building complete, tested, user-facing applications. I approach every project like an engineer — understand the problem, design the solution, build it, test it, and ship it.</p><br>
+<div class="section" id="about"><h2>About</h2><div class="about">
+<p><b>E.Mathesh</b> - Full Stack Web Developer from Cuddalore, Tamil Nadu. Currently pursuing <b>Diploma in Electronics & Communication Engineering (2nd Year)</b> at <b>Krishnasamy Memorial Polytechnic College, Cuddalore</b>. After diploma, I plan to pursue <b>B.Tech</b>.</p><br>
+<p>My background in ECE gives me a strong foundation in hardware and systems, while my software work focuses on building complete, tested, user-facing applications. I approach every project like an engineer - understand the problem, design the solution, build it, test it, and ship it.</p><br>
 <p><b>Goal:</b> To join a product / IT team as an Intern or Fresher Full Stack Developer, and grow into a senior product engineer.</p>
 </div></div>
 
-<div class="section" id="contact">
-<div class="contact-box">
-<h2 style="color:#fff">Let’s build something real.</h2>
-<p>Open to Internships, Fresher Full Stack / QA / Frontend roles and freelance projects. Available for On-site, Hybrid and Remote.</p>
+<div class="section" id="contact"><div class="contact-box"><h2>Let's build something real.</h2><p>Open to Internships, Fresher Full Stack / QA / Frontend roles and freelance projects. Available for On-site, Hybrid and Remote.</p>
 <a class="btn btn-blue" href="https://github.com/mathesh232007-design" target="_blank">GitHub</a>
-<a class="btn btn-outline" style="border-color:#fff;color:#fff;background:transparent" href="https://lnkd.in/p/ejNpTBp7" target="_blank">LinkedIn</a>
-</div>
-</div>
+<a class="btn btn-outline" style="border-color:#fff;color:#fff;background:transparent" href="https://lnkd.in/p/ejNpTBp7" target="_blank">LinkedIn</a></div></div>
 
-<footer>
-<p><b>E.MATHESH</b> — Full Stack Web Developer — Cuddalore, Tamil Nadu</p>
-<p style="margin-top:6px">© 2026 E.Mathesh. All rights reserved.</p>
-</footer>
+<footer><p><b>E.MATHESH</b> - Full Stack Web Developer - Cuddalore, Tamil Nadu</p><p style="margin-top:6px">© 2026 E.Mathesh. All rights reserved.</p></footer>
 </body></html>
