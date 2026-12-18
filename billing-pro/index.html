@@ -2,129 +2,101 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathesh Mart - Retail Billing Pro | E.Mathesh</title>
+<title>BillPro - No.1 Billing System | E.Mathesh</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f1f5f9;color:#0f172a}
-header{background:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.logo{font-weight:900;font-size:20px}.logo span{color:#0067c0}
-.badge{background:#dcfce7;color:#166534;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700}
-.wrap{max-width:1150px;margin:auto;padding:16px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tab{padding:10px 18px;background:#fff;border:1px solid #ddd;border-radius:20px;cursor:pointer;font-weight:700}
-.tab.active{background:#0067c0;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.kpi{background:#fff;padding:16px;border-radius:14px}
-.kpi small{color:#64748b}.kpi b{font-size:24px;display:block}
-.card{background:#fff;border-radius:16px;padding:18px;margin-top:14px}
-input,select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:10px;margin:5px 0}
+body{background:#f3f4f6}
+header{background:#0f172a;color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:20px}.logo span{color:#22c55e}
+.wrap{max-width:1200px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.kpi{background:#fff;padding:14px;border-radius:12px;text-align:center}.kpi small{color:#64748b}.kpi b{font-size:20px;display:block}
+.card{background:#fff;border-radius:14px;padding:18px;margin-top:14px}
+input,select{padding:11px;border:1px solid #ddd;border-radius:10px;width:100%;margin:5px 0}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.btn{background:#0067c0;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}
-.btn-green{background:#15803d}.btn-dark{background:#0f172a}.btn-outline{background:#fff;color:#111;border:1px solid #ddd}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;text-align:left;border-bottom:1px solid #eee}th{background:#f8fafc}
-.hide{display:none}.low{color:#dc2626;font-weight:700}.ok{color:#15803d;font-weight:700}
-.qtybtn{padding:3px 9px;border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer;font-weight:800}
-/* RECEIPT - SCREEN PREVIEW */
-.receipt{max-width:420px;margin:auto;background:#fff;padding:20px;border:2px dashed #999}
-.receipt h2,.receipt p{text-align:center}.receipt hr{border-top:1px dashed #999;margin:8px 0}
-#printOnly{display:none}
-@media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
-/* PRINT FIX - ONLY RECEIPT PRINTS */
-@media print{
-body{background:#fff}
-header,.wrap,.no-print{display:none!important}
-#printOnly{display:block!important}
-.receipt{border:0;max-width:100%;padding:0}
-}
+.btn{background:#0067c0;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;margin:4px}
+.btn-green{background:#15803d}.btn-red{background:#dc2626}.btn-dark{background:#111827}.btn-orange{background:#ea580c}.btn-outline{background:#fff;color:#111;border:1px solid #ddd}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:14px}th{background:#f8fafc}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{padding:10px 18px;background:#fff;border:1px solid #ddd;border-radius:20px;cursor:pointer;font-weight:700}.tab.active{background:#0067c0;color:#fff}
+.hide{display:none}
+.bill-box{border:2px dashed #111;padding:20px;background:#fff}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}}
+@media(max-width:768px){.row,.row3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="logo">MATHESH MART <span>• BILLING PRO</span></div><div class="badge">● No.1 BILLING • GST • SUPERMARKET GRADE</div></header>
-
+<header><div class="logo">BILL<span>PRO</span> - NO.1 BILLING</div><div style="font-size:13px">📍 Cuddalore • <span id="clock"></span></div></header>
 <div class="wrap">
-<div class="tabs no-print">
-<button class="tab active" onclick="show('dash',this)">Dashboard</button>
-<button class="tab" onclick="show('pos',this)">New Bill / POS</button>
-<button class="tab" onclick="show('inv',this)">Inventory - Unlimited</button>
-<button class="tab" onclick="show('cust',this)">Customers</button>
-<button class="tab" onclick="show('rep',this)">Reports</button>
+<div class="tabs"><button class="tab active" onclick="show('bill',this)">🧾 Billing</button><button class="tab" onclick="show('stock',this)">📦 Stock</button><button class="tab" onclick="show('cust',this)">👥 Customers</button><button class="tab" onclick="show('report',this)">📊 Reports</button></div>
+
+<div id="bill">
+<div class="grid"><div class="kpi"><small>Today Sales</small><b id="kSales">₹0</b></div><div class="kpi"><small>Today Bills</small><b id="kBills">0</b></div><div class="kpi"><small>Total Products</small><b id="kProd">0</b></div><div class="kpi"><small>Low Stock Alert</small><b id="kLow" style="color:#dc2626">0</b></div></div>
+
+<div class="card"><h3>👤 Customer + Shop Details - HR Paatha Impress Aaganum</h3>
+<div class="row3"><input id="shopName" value="Mathesh Super Mart" placeholder="Shop Name"><input id="custName" placeholder="Customer Name - Ex: Kumar"><input id="custPhone" placeholder="Phone - 10 Digit"></div>
+<div class="row3"><input id="custAddr" placeholder="Address"><select id="payMode"><option>Cash</option><option>UPI</option><option>Card</option><option>Credit</option></select><input id="invNo" readonly></div>
 </div>
 
-<div id="dash" class="no-print">
-<div class="grid"><div class="kpi"><small>Total Revenue - Mathesh Mart</small><b id="kRev">Rs.0</b></div><div class="kpi"><small>Total Bills</small><b id="kBills">0</b></div><div class="kpi"><small>Total Products</small><b id="kProd">0</b></div><div class="kpi"><small>Low Stock</small><b id="kLow" style="color:#dc2626">0</b></div></div>
-<div class="card"><h3>Today - <span id="todayStr"></span></h3><p id="recent" style="line-height:1.9;color:#475569"></p></div>
-<div class="card"><h3>Mathesh Mart - Billing System</h3><p style="color:#64748b;font-size:14px;line-height:1.8">This is the official billing system for Mathesh Mart. Same brand as Project 01 E-Commerce. Online store + Offline shop - Both use one billing system. Like DMart, Reliance Fresh & Big Bazaar.</p></div>
+<div class="card"><h3>🛒 Add Product - Search + Barcode Style</h3>
+<div class="row3"><input id="pSearch" placeholder="🔍 Search Product - Ex: Rice, Milk..." oninput="filterProd()"><select id="pSelect"></select><input id="pQty" type="number" value="1" min="1"></div>
+<div class="row"><button class="btn btn-green" onclick="addToBill()">+ Add To Bill</button><button class="btn btn-orange" onclick="addQuickProduct()">+ Quick Add New Product</button></div>
+<p style="font-size:13px;color:#64748b;margin-top:6px">Tip: Product illana - Quick Add la - Name + Price kuduthu - Direct ah Add pannalam. Stock auto kuraiyum.</p>
 </div>
 
-<div id="pos" class="hide no-print">
-<div class="card"><h3>Customer Details</h3>
-<div class="row"><input id="cName" placeholder="Customer Full Name *"><input id="cPhone" placeholder="Phone Number *"></div>
-<div class="row"><input id="cAddr" placeholder="Address / Area - Ex: Cuddalore"><input id="cEmail" placeholder="Email (Optional)"></div>
-<div class="row3"><select id="payMethod"><option>Cash</option><option>UPI - GPay / PhonePe</option><option>Card - Debit / Credit</option><option>Credit - Pay Later</option></select><input id="discount" type="number" value="0" placeholder="Discount Rs."><input id="cashier" placeholder="Cashier - Ex: Mathesh"></div>
-</div>
-<div class="card"><h3>Search & Add Products</h3>
-<input id="search" placeholder="Search - Rice, Milk, Oil..." oninput="renderSearch()">
-<div id="searchRes" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
-<div class="row" style="margin-top:10px"><select id="pSel"></select><input id="pQty" type="number" value="1" min="1"></div>
-<button class="btn" onclick="addItem()">+ Add To Bill</button>
-<table style="margin-top:12px"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr></thead><tbody id="billItems"></tbody></table>
-<h3 style="margin-top:12px">Subtotal Rs.<span id="sub">0</span> | Discount Rs.<span id="discShow">0</span> | GST 18% Rs.<span id="gst">0</span> | <b>Total Rs.<span id="grand">0</span></b></h3>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-green" onclick="completeBill()">✅ Complete & Generate Bill</button><button class="btn btn-dark" onclick="previewBill()">👁️ Preview Bill</button><button class="btn btn-outline" onclick="clearBill()">Clear</button></div>
-</div>
-<div id="previewBox" class="hide"><div class="card"><h3>Bill Preview - Exactly Like Print</h3><div id="receiptPreview"></div><button class="btn btn-dark" style="margin-top:12px" onclick="doPrint()">🖨️ Print Bill - Now Working</button></div></div>
+<div class="card"><h3>🧾 Current Bill - <span id="billCount">0 Items</span></h3>
+<table><thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th>Action</th></tr></thead><tbody id="billRows"></tbody></table>
+<div class="row3"><div><label>Discount %</label><input id="disc" type="number" value="0" oninput="calc()"></div><div><label>GST %</label><input id="gst" type="number" value="5" oninput="calc()"></div><div><label>Paid Amount ₹</label><input id="paid" type="number" value="0" oninput="calc()"></div></div>
+<div style="text-align:right;line-height:2;font-size:16px"><p>Sub Total: <b id="subT">₹0</b></p><p>Discount: <b id="discT">- ₹0</b></p><p>GST: <b id="gstT">+ ₹0</b></p><h3>Grand Total: <span id="grandT" style="color:#15803d">₹0</span></h3><p>Balance / Return: <b id="balT">₹0</b></p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-green" onclick="saveBill()">💾 Save Bill</button><button class="btn btn-dark" onclick="printBill()">🖨️ Print Bill - FIXED</button><button class="btn" onclick="shareBill()">📱 WhatsApp Share</button><button class="btn btn-red" onclick="clearBill()">🗑️ Clear All - FIXED</button></div>
+<p id="msg" style="margin-top:10px;color:#15803d;font-weight:700"></p>
 </div>
 
-<div id="inv" class="hide no-print">
-<div class="card"><h3>Add Product - Unlimited Stock</h3>
-<div class="row"><input id="nName" placeholder="Product Name"><input id="nPrice" type="number" placeholder="Price"></div>
-<div class="row"><input id="nStock" type="number" placeholder="Stock - Ex: 9999"><input id="nCat" placeholder="Category"></div>
-<button class="btn" onclick="addProduct()">Add Product</button></div>
-<div class="card"><h3>Inventory</h3><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody id="invList"></tbody></table></div>
-</div>
-<div id="cust" class="hide no-print"><div class="card"><h3>Customers</h3><div id="custList"></div></div></div>
-<div id="rep" class="hide no-print"><div class="card"><h3>Sales Report</h3><p>Total: <b id="repTotal"></b></p><div id="repList" style="line-height:1.9"></div></div></div>
+<!-- PRINT AREA - THIS FIXES EMPTY PRINT -->
+<div id="printArea" style="display:none"></div>
 </div>
 
-<!-- PRINT ONLY - THIS IS THE FIX -->
-<div id="printOnly"><div id="receiptPrint"></div></div>
+<div id="stock" class="hide"><div class="card"><h3>📦 Stock Management - Low Stock Auto Alert</h3><div class="row3"><input id="sName" placeholder="Product Name"><input id="sPrice" type="number" placeholder="Price ₹"><input id="sStock" type="number" placeholder="Stock Qty"></div><button class="btn btn-green" onclick="addStock()">+ Add Stock</button><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody id="stockRows"></tbody></table></div></div>
+
+<div id="cust" class="hide"><div class="card"><h3>👥 Customer History - Repeat Customer ku Credit Theriyum</h3><table><thead><tr><th>Name</th><th>Phone</th><th>Total Bills</th><th>Total Spent</th></tr></thead><tbody id="custRows"></tbody></table></div></div>
+
+<div id="report" class="hide"><div class="card"><h3>📊 Daily Report - Owner ku Daily Summary</h3><p id="reportText" style="line-height:2"></p><button class="btn btn-dark" onclick="window.print()">Print Report</button><button class="btn btn-red" onclick="clearAllData()">Clear All Data</button></div></div>
+</div>
 
 <script>
-let shop={name:"MATHESH MART",gst:"33ABCDE1234F1Z5",phone:"80890 88571",addr:"Main Road, Cuddalore, Tamil Nadu - 607001"};
-let products=JSON.parse(localStorage.getItem('mm_products')||'[{"name":"Rice 5kg","price":320,"stock":999,"cat":"Grocery"},{"name":"Milk 1L","price":60,"stock":500,"cat":"Dairy"},{"name":"Cooking Oil 1L","price":180,"stock":250,"cat":"Grocery"},{"name":"Bread","price":40,"stock":300,"cat":"Bakery"},{"name":"Tomato 1kg","price":35,"stock":800,"cat":"Vegetables"}]');
-let bills=JSON.parse(localStorage.getItem('mm_bills')||'[]');
-let bill=[],lastBill=null;
-function save(){localStorage.setItem('mm_products',JSON.stringify(products));localStorage.setItem('mm_bills',JSON.stringify(bills));render();}
-function show(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(el)el.classList.add('active');['dash','pos','inv','cust','rep'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');}
-function fmtDate(d){let days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];return days[d.getDay()]+', '+d.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'})+' | '+d.toLocaleTimeString('en-IN');}
-document.getElementById('todayStr').innerText=fmtDate(new Date());
+let products=JSON.parse(localStorage.getItem('bill_products')||'[{"name":"Rice 5kg","price":350,"stock":20},{"name":"Milk 1L","price":55,"stock":30},{"name":"Sugar 1kg","price":45,"stock":15},{"name":"Oil 1L","price":145,"stock":8},{"name":"Soap","price":35,"stock":2},{"name":"Biscuit","price":20,"stock":40}]');
+let bills=JSON.parse(localStorage.getItem('bill_bills')||'[]');
+let cart=[];
+function show(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');['bill','stock','cust','report'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');}
+function genInv(){return 'INV-'+new Date().getFullYear()+'-'+String(bills.length+1).padStart(4,'0');}
+function save(){localStorage.setItem('bill_products',JSON.stringify(products));localStorage.setItem('bill_bills',JSON.stringify(bills));render();}
 function render(){
-let low=products.filter(p=>p.stock<=10).length;let rev=bills.reduce((s,b)=>s+b.total,0);
-document.getElementById('kRev').innerText='Rs.'+rev;document.getElementById('kBills').innerText=bills.length;document.getElementById('kProd').innerText=products.length;document.getElementById('kLow').innerText=low;
-document.getElementById('pSel').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name} - Rs.${p.price} | Stock: ${p.stock}</option>`).join('');
-document.getElementById('recent').innerHTML=bills.length?bills.slice(-5).reverse().map(b=>`• ${b.id} - ${b.cust} (${b.phone}) - Rs.${b.total} - ${b.dateStr}`).join('<br>'):'No bills yet.';
-document.getElementById('invList').innerHTML=products.map((p,i)=>`<tr><td>${p.name}</td><td>${p.cat}</td><td>Rs.${p.price}</td><td>${p.stock}</td><td class="${p.stock<=10?'low':'ok'}">${p.stock<=10?'LOW':'In Stock'}</td><td><button onclick="addStock(${i})">+100</button></td></tr>`).join('');
-document.getElementById('custList').innerHTML=bills.length?[...new Map(bills.map(b=>[b.phone,b])).values()].map(b=>`<p><b>${b.cust}</b> - ${b.phone} - ${bills.filter(x=>x.phone===b.phone).length} Bills - Rs.${bills.filter(x=>x.phone===b.phone).reduce((s,x)=>s+x.total,0)}</p>`).join(''):'No customers yet.';
-document.getElementById('repTotal').innerText='Rs.'+rev;
-document.getElementById('repList').innerHTML=bills.length?bills.map(b=>`• ${b.id} | ${b.cust} | ${b.phone} | Rs.${b.total} | ${b.pay} | ${b.dateStr}`).join('<br>'):'No sales yet.';
+document.getElementById('invNo').value=genInv();
+let sel=document.getElementById('pSelect');sel.innerHTML=products.map((p,i)=>`<option value="${i}">${p.name} - ₹${p.price} - Stock: ${p.stock}</option>`).join('');
+document.getElementById('kProd').innerText=products.length;
+document.getElementById('kLow').innerText=products.filter(p=>p.stock<=5).length;
+let today=new Date().toDateString();let tb=bills.filter(b=>new Date(b.date).toDateString()===today);
+document.getElementById('kSales').innerText='₹'+tb.reduce((a,b)=>a+b.total,0);document.getElementById('kBills').innerText=tb.length;
+document.getElementById('billCount').innerText=cart.length+' Items';
+document.getElementById('billRows').innerHTML=cart.map((c,i)=>`<tr><td>${c.name}</td><td>₹${c.price}</td><td>${c.qty}</td><td>₹${c.price*c.qty}</td><td><button class="btn btn-red" style="padding:5px 10px" onclick="removeItem(${i})">Remove</button></td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:#94a3b8">No items - Add product above</td></tr>';
+document.getElementById('stockRows').innerHTML=products.map((p,i)=>`<tr><td>${p.name}</td><td>₹${p.price}</td><td>${p.stock}</td><td>${p.stock<=5?'🔴 LOW STOCK - Order Now!':'🟢 In Stock'}</td><td><button class="btn btn-red" style="padding:5px 10px" onclick="delProd(${i})">Delete</button></td></tr>`).join('');
+let map={};bills.forEach(b=>{if(!map[b.cust])map[b.cust]={phone:b.phone,count:0,total:0};map[b.cust].count++;map[b.cust].total+=b.total;map[b.cust].phone=b.phone;});
+document.getElementById('custRows').innerHTML=Object.keys(map).map(k=>`<tr><td>${k}</td><td>${map[k].phone}</td><td>${map[k].count}</td><td>₹${map[k].total}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center">No customers yet</td></tr>';
+document.getElementById('reportText').innerHTML=`Today Sales: <b>₹${tb.reduce((a,b)=>a+b.total,0)}</b><br>Total Bills Today: <b>${tb.length}</b><br>Total All Bills: <b>${bills.length}</b><br>Total Revenue: <b>₹${bills.reduce((a,b)=>a+b.total,0)}</b><br>Low Stock Products: <b>${products.filter(p=>p.stock<=5).map(p=>p.name).join(', ')||'None'}</b>`;
+calc();
 }
-function addStock(i){products[i].stock+=100;save();}
-function renderSearch(){let q=document.getElementById('search').value.toLowerCase();let f=products.filter(p=>p.name.toLowerCase().includes(q));document.getElementById('searchRes').innerHTML=f.slice(0,8).map(p=>`<button class="btn btn-outline" onclick="quickAdd('${p.name}')">${p.name} - Rs.${p.price}</button>`).join('');}
-function quickAdd(n){let p=products.find(x=>x.name===n);bill.push({name:p.name,price:p.price,qty:1,total:p.price});updateBill();}
-function addProduct(){let n=document.getElementById('nName').value,p=+document.getElementById('nPrice').value,s=+document.getElementById('nStock').value||9999,c=document.getElementById('nCat').value||'General';if(!n||!p){alert('Enter Name & Price');return;}products.push({name:n,price:p,stock:s,cat:c});save();alert('Added!');}
-function addItem(){let i=+document.getElementById('pSel').value,q=+document.getElementById('pQty').value||1;let p=products[i];bill.push({name:p.name,price:p.price,qty:q,total:p.price*q});updateBill();}
-function changeQty(i,d){bill[i].qty+=d;if(bill[i].qty<=0)bill.splice(i,1);else bill[i].total=bill[i].price*bill[i].qty;updateBill();}
-function removeItem(i){bill.splice(i,1);updateBill();}
-function updateBill(){document.getElementById('billItems').innerHTML=bill.map((b,i)=>`<tr><td>${b.name}</td><td><button class="qtybtn" onclick="changeQty(${i},-1)">-</button> ${b.qty} <button class="qtybtn" onclick="changeQty(${i},1)">+</button></td><td>Rs.${b.price}</td><td>Rs.${b.total}</td><td><button onclick="removeItem(${i})">❌</button></td></tr>`).join('');let sub=bill.reduce((s,b)=>s+b.total,0);let disc=+document.getElementById('discount').value||0;let gst=Math.round((sub-disc)*0.18);document.getElementById('sub').innerText=sub;document.getElementById('discShow').innerText=disc;document.getElementById('gst').innerText=gst;document.getElementById('grand').innerText=sub-disc+gst;}
-document.getElementById('discount').addEventListener('input',updateBill);
-function makeBill(){let now=new Date();let sub=bill.reduce((s,b)=>s+b.total,0);let disc=+document.getElementById('discount').value||0;let gst=Math.round((sub-disc)*0.18);return{id:'MM-'+Math.floor(100000+Math.random()*900000),cust:document.getElementById('cName').value||'Walk-in Customer',phone:document.getElementById('cPhone').value||'Not Given',addr:document.getElementById('cAddr').value||'Cuddalore',email:document.getElementById('cEmail').value||'',pay:document.getElementById('payMethod').value,cashier:document.getElementById('cashier').value||'Mathesh',items:[...bill],sub,disc,gst,total:sub-disc+gst,dateStr:fmtDate(now),day:now.toLocaleDateString('en-IN',{weekday:'long'})};}
-function receiptHTML(b){
-let items=b.items.map(it=>`<div style="display:flex;justify-content:space-between"><span>${it.name} x ${it.qty} @ Rs.${it.price}</span><span>Rs.${it.total}</span></div>`).join('');
-return `<div class="receipt"><h2>${shop.name}</h2><p>${shop.addr}<br>Phone: ${shop.phone} | GSTIN: ${shop.gst}</p><hr><p><b>TAX INVOICE - RETAIL BILL</b></p><p>Bill No: ${b.id}<br>Date: ${b.dateStr}<br>Day: ${b.day}<br>Cashier: ${b.cashier}</p><hr><p style="text-align:left"><b>CUSTOMER DETAILS:</b><br>Name: ${b.cust}<br>Phone: ${b.phone}<br>Address: ${b.addr}<br>${b.email?'Email: '+b.email+'<br>':''}Payment Method: ${b.pay}</p><hr>${items}<hr><div style="display:flex;justify-content:space-between"><span>Subtotal:</span><span>Rs.${b.sub}</span></div><div style="display:flex;justify-content:space-between"><span>Discount:</span><span>- Rs.${b.disc}</span></div><div style="display:flex;justify-content:space-between"><span>GST (18%):</span><span>Rs.${b.gst}</span></div><div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800"><span>GRAND TOTAL:</span><span>Rs.${b.total}</span></div><hr><p>UPI Payment: matheshmart@okaxis<br>Return Policy: 7 Days Easy Return With Bill<br>Thank You! Visit Again!</p><p><b>*** MATHESH MART - CUDDALORE ***</b><br>Developed by E.Mathesh - Full Stack Developer</p></div>`;
-}
-function previewBill(){if(!bill.length){alert('Add items first');return;}lastBill=makeBill();document.getElementById('receiptPreview').innerHTML=receiptHTML(lastBill);document.getElementById('receiptPrint').innerHTML=receiptHTML(lastBill);document.getElementById('previewBox').classList.remove('hide');}
-function completeBill(){if(!bill.length){alert('Add items first');return;}if(!document.getElementById('cName').value||!document.getElementById('cPhone').value){alert('Enter Customer Name & Phone!');return;}let b=makeBill();lastBill=b;bills.push(b);bill.forEach(it=>{let pr=products.find(x=>x.name===it.name);if(pr)pr.stock-=it.qty;});bill=[];updateBill();save();document.getElementById('receiptPreview').innerHTML=receiptHTML(b);document.getElementById('receiptPrint').innerHTML=receiptHTML(b);document.getElementById('previewBox').classList.remove('hide');alert('Bill '+b.id+' Saved! Now Click Print!');}
-function doPrint(){if(!lastBill){alert('First Preview Bill, then Print!');return;}document.getElementById('receiptPrint').innerHTML=receiptHTML(lastBill);setTimeout(()=>window.print(),200);}
-function clearBill(){bill=[];updateBill();}
-render();renderSearch();
+function filterProd(){let q=document.getElementById('pSearch').value.toLowerCase();let sel=document.getElementById('pSelect');let idx=products.findIndex(p=>p.name.toLowerCase().includes(q));if(idx>=0)sel.value=idx;}
+function addToBill(){let idx=+document.getElementById('pSelect').value;let qty=+document.getElementById('pQty').value||1;let p=products[idx];if(p.stock<qty){alert('Stock illa! Stock irukku: '+p.stock);return;}cart.push({name:p.name,price:p.price,qty});p.stock-=qty;save();document.getElementById('msg').innerText='✅ Added: '+p.name;}
+function addQuickProduct(){let n=prompt('Product Name:');let pr=+prompt('Price ₹:');if(!n||!pr)return;products.push({name:n,price:pr,stock:100});save();cart.push({name:n,price:pr,qty:1});save();}
+function removeItem(i){let c=cart[i];let p=products.find(x=>x.name===c.name);if(p)p.stock+=c.qty;cart.splice(i,1);save();}
+function calc(){let sub=cart.reduce((a,c)=>a+c.price*c.qty,0);let d=+document.getElementById('disc').value||0;let g=+document.getElementById('gst').value||0;let paid=+document.getElementById('paid').value||0;let discAmt=sub*d/100;let gstAmt=(sub-discAmt)*g/100;let grand=sub-discAmt+gstAmt;document.getElementById('subT').innerText='₹'+sub;document.getElementById('discT').innerText='- ₹'+Math.round(discAmt);document.getElementById('gstT').innerText='+ ₹'+Math.round(gstAmt);document.getElementById('grandT').innerText='₹'+Math.round(grand);document.getElementById('balT').innerText='₹'+Math.round(paid-grand);return {sub,discAmt,gstAmt,grand};}
+function saveBill(){if(!cart.length){alert('Cart Empty! Product Add pannu!');return;}let t=calc();let cust=document.getElementById('custName').value||'Walk-in Customer';bills.push({inv:document.getElementById('invNo').value,cust,phone:document.getElementById('custPhone').value||'-',total:Math.round(t.grand),date:new Date().toISOString(),items:[...cart],pay:document.getElementById('payMode').value});save();document.getElementById('msg').innerText='✅ Bill Saved! Invoice: '+document.getElementById('invNo').value;alert('Bill Saved!');}
+function clearBill(){if(!confirm('Clear full bill? Cart + Customer + Discount ellam clear aagum!'))return;cart.forEach(c=>{let p=products.find(x=>x.name===c.name);if(p)p.stock+=c.qty;});cart=[];document.getElementById('custName').value='';document.getElementById('custPhone').value='';document.getElementById('custAddr').value='';document.getElementById('disc').value=0;document.getElementById('paid').value=0;document.getElementById('pSearch').value='';document.getElementById('msg').innerText='🗑️ Cleared! New Bill Ready!';save();}
+function addStock(){let n=document.getElementById('sName').value;let pr=+document.getElementById('sPrice').value;let st=+document.getElementById('sStock').value;if(!n||!pr)return alert('Enter Name + Price!');products.push({name:n,price:pr,stock:st||0});document.getElementById('sName').value='';document.getElementById('sPrice').value='';document.getElementById('sStock').value='';save();}
+function delProd(i){if(confirm('Delete product?')){products.splice(i,1);save();}}
+function clearAllData(){if(confirm('Full data clear pannava?')){localStorage.removeItem('bill_bills');bills=[];save();}}
+function printBill(){if(!cart.length){alert('Cart Empty! First product add pannu, aprom Print pannu!');return;}let t=calc();let date=new Date().toLocaleString('en-IN');let rows=cart.map(c=>`<tr><td>${c.name}</td><td>${c.qty}</td><td>₹${c.price}</td><td>₹${c.price*c.qty}</td></tr>`).join('');let html=`<div style="font-family:Arial;padding:20px;max-width:600px;margin:auto"><h2 style="text-align:center">${document.getElementById('shopName').value}</h2><p style="text-align:center">Cuddalore, Tamil Nadu • GST Billing</p><hr><p><b>Invoice:</b> ${document.getElementById('invNo').value} &nbsp; <b>Date:</b> ${date}</p><p><b>Customer:</b> ${document.getElementById('custName').value||'Walk-in Customer'} &nbsp; <b>Phone:</b> ${document.getElementById('custPhone').value||'-'}</p><p><b>Payment:</b> ${document.getElementById('payMode').value}</p><table style="width:100%;border-collapse:collapse;margin-top:10px"><tr><th style="border-bottom:1px solid #000;text-align:left">Item</th><th style="border-bottom:1px solid #000">Qty</th><th style="border-bottom:1px solid #000">Price</th><th style="border-bottom:1px solid #000">Total</th></tr>${rows}</table><hr><p>Sub Total: ₹${t.sub}</p><p>Discount: - ₹${Math.round(t.discAmt)}</p><p>GST: + ₹${Math.round(t.gstAmt)}</p><h3>Grand Total: ₹${Math.round(t.grand)}</h3><p style="text-align:center;margin-top:20px">Thank You! Visit Again! 🙏<br>Powered by BillPro - E.Mathesh</p></div>`;let pa=document.getElementById('printArea');pa.innerHTML=html;pa.style.display='block';window.print();setTimeout(()=>{pa.style.display='none';},500);saveBill();}
+function shareBill(){let t=calc();let txt=`*${document.getElementById('shopName').value}*%0AInvoice: ${document.getElementById('invNo').value}%0AItems: ${cart.map(c=>c.name+' x'+c.qty).join(', ')}%0ATotal: ₹${Math.round(t.grand)}%0AThank You!`;let ph=document.getElementById('custPhone').value;window.open(`https://wa.me/91${ph}?text=${txt}`,'_blank');}
+setInterval(()=>{document.getElementById('clock').innerText=new Date().toLocaleString('en-IN',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});},1000);
+render();
 </script>
 </body></html>
