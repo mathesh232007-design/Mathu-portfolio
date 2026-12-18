@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathesh Mart - Online Shopping | E. Mathesh</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f8fafc;color:#111827}
+header{background:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06);position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
+.logo{font-weight:900;font-size:24px}.logo span{color:#0067c0}
+.cart-top{font-weight:700;font-size:14px;background:#eef2ff;padding:8px 14px;border-radius:20px}
+.hero{background:linear-gradient(135deg,#0067c0,#7c3aed);color:#fff;padding:36px 24px;text-align:center}
+.hero h1{font-size:36px}.hero p{color:#e0e7ff;margin-top:8px}
+.wrap{max-width:1150px;margin:auto;padding:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:10px 20px;background:#fff;border:1px solid #ddd;border-radius:20px;cursor:pointer;font-weight:700}
+.tab.active{background:#0067c0;color:#fff;border-color:#0067c0}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card img{width:100%;height:170px;object-fit:cover;display:block}
+.body{padding:16px}
+.body b{font-size:17px}
+.body p{font-size:13px;color:#64748b;margin:6px 0}
+.price{color:#15803d;font-weight:800;font-size:20px}
+.old{color:#94a3b8;text-decoration:line-through;font-size:14px;margin-left:6px}
+.btn{background:#0067c0;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;width:100%;margin-top:10px;font-size:14px}
+.btn-green{background:#15803d}.btn-outline{background:#fff;color:#111;border:1px solid #ddd}.btn-red{background:#dc2626}
+.cart-box{background:#fff;border-radius:16px;padding:22px;margin-top:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;flex-wrap:wrap;gap:8px}
+.hide{display:none}
+.success{background:#dcfce7;color:#166534;padding:14px;border-radius:10px;font-weight:700;margin-top:12px;text-align:center}
+@media(max-width:640px){.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MATHESH <span>MART</span></div>
+<div class="cart-top">Cart: <span id="cartCount">0</span> Items | Total: <span id="cartTotal">₹0</span></div>
+</header>
+
+<div class="hero">
+<h1>Shop Smart. Shop Mathesh Mart.</h1>
+<p>Electronics, Fashion, Grocery & Food - Best Price, Fast Delivery, Cash on Delivery</p>
+</div>
+
+<div class="wrap">
+
+<div class="tabs">
+<button class="tab active" onclick="setCat('All',this)">All Products</button>
+<button class="tab" onclick="setCat('Electronics',this)">Electronics</button>
+<button class="tab" onclick="setCat('Fashion',this)">Fashion</button>
+<button class="tab" onclick="setCat('Grocery',this)">Grocery</button>
+<button class="tab" onclick="showTab('orders',this)">My Orders</button>
+<button class="tab" onclick="showTab('wishlistTab',this)">Wishlist</button>
+</div>
+
+<div id="shop">
+<input id="search" placeholder="Search Products - Mobile, Shirt, Rice, Shoes..." oninput="render()">
+<div class="grid" id="grid"></div>
+
+<div class="cart-box">
+<h3>Your Cart</h3>
+<div id="cartItems" style="margin-top:10px"><p style="color:#94a3b8">Your cart is empty - Add products above</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+<input id="custName" placeholder="Your Name" style="flex:1;min-width:180px">
+<input id="custPhone" placeholder="Phone Number" style="flex:1;min-width:180px">
+</div>
+<select id="payMode"><option>Cash on Delivery</option><option>UPI</option><option>Card</option></select>
+<p style="font-size:14px;margin-top:8px">Delivery Charge: <b>Free</b> | Total Payable: <b id="payTotal" style="color:#15803d;font-size:18px">₹0</b></p>
+<button class="btn btn-green" onclick="checkout()">Place Order</button>
+<div id="orderMsg"></div>
+</div>
+</div>
+
+<div id="orders" class="hide">
+<div class="cart-box"><h3>My Orders - Order Tracking</h3><div id="orderList" style="margin-top:10px"></div></div>
+</div>
+
+<div id="wishlistTab" class="hide">
+<div class="cart-box"><h3>My Wishlist</h3><div id="wishList" style="margin-top:10px"></div></div>
+</div>
+
+</div>
+
+<script>
+let products = [
+{name:'iPhone 15', price:69999, old:79999, cat:'Electronics', rating:'4.8', img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500'},
+{name:'Samsung Galaxy S24', price:24999, old:29999, cat:'Electronics', rating:'4.6', img:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500'},
+{name:'Wireless Headphones', price:1999, old:2999, cat:'Electronics', rating:'4.7', img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500'},
+{name:'Laptop - 16GB RAM', price:54999, old:64999, cat:'Electronics', rating:'4.9', img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500'},
+{name:'Smart Watch', price:2999, old:4999, cat:'Electronics', rating:'4.5', img:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500'},
+{name:'Men T-Shirt', price:499, old:999, cat:'Fashion', rating:'4.4', img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'},
+{name:'Running Shoes', price:1499, old:2499, cat:'Fashion', rating:'4.6', img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500'},
+{name:'Denim Jacket', price:1299, old:1999, cat:'Fashion', rating:'4.3', img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500'},
+{name:'Rice 5kg - Premium', price:350, old:420, cat:'Grocery', rating:'4.8', img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500'},
+{name:'Milk 1L - Fresh', price:55, old:65, cat:'Grocery', rating:'4.9', img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500'},
+{name:'Cooking Oil 1L', price:145, old:180, cat:'Grocery', rating:'4.7', img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500'},
+{name:'Coffee Powder 500g', price:280, old:340, cat:'Grocery', rating:'4.8', img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500'}
+];
+
+let cart = JSON.parse(localStorage.getItem('mart_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('mart_wish') || '[]');
+let orders = JSON.parse(localStorage.getItem('mart_orders') || '[]');
+let currentCat = 'All';
+
+function showTab(id, el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ['shop','orders','wishlistTab'].forEach(x=>document.getElementById(x).classList.add('hide'));
+  document.getElementById(id).classList.remove('hide');
+  renderOrders(); renderWishlist();
+}
+function setCat(c, el){
+  currentCat = c;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ['shop','orders','wishlistTab'].forEach(x=>document.getElementById(x).classList.add('hide'));
+  document.getElementById('shop').classList.remove('hide');
+  render();
+}
+function save(){
+  localStorage.setItem('mart_cart', JSON.stringify(cart));
+  localStorage.setItem('mart_wish', JSON.stringify(wishlist));
+  localStorage.setItem('mart_orders', JSON.stringify(orders));
+  render(); renderOrders(); renderWishlist();
+}
+function render(){
+  let q = (document.getElementById('search').value || '').toLowerCase();
+  let f = products.filter(p => (currentCat==='All' || p.cat===currentCat) && p.name.toLowerCase().includes(q));
+  document.getElementById('grid').innerHTML = f.map((p,i)=>{
+    let idx = products.indexOf(p);
+    let inWish = wishlist.includes(idx);
+    return `<div class="card"><img src="${p.img}" alt="${p.name}"><div class="body"><b>${p.name}</b><p>${p.cat} | ⭐ ${p.rating} | In Stock | Free Delivery</p><div><span class="price">₹${p.price.toLocaleString('en-IN')}</span><span class="old">₹${p.old.toLocaleString('en-IN')}</span></div><button class="btn" onclick="addToCart(${idx})">Add To Cart</button><button class="btn btn-outline" onclick="toggleWish(${idx})">${inWish?'❤️ Remove from Wishlist':'🤍 Add to Wishlist'}</button></div></div>`;
+  }).join('') || '<p style="grid-column:1/-1;text-align:center;color:#94a3b8">No products found</p>';
+
+  let total = cart.reduce((a,p)=>a+p.price,0);
+  document.getElementById('cartCount').innerText = cart.length;
+  document.getElementById('cartTotal').innerText = '₹' + total.toLocaleString('en-IN');
+  document.getElementById('payTotal').innerText = '₹' + total.toLocaleString('en-IN');
+  document.getElementById('cartItems').innerHTML = cart.map((p,i)=>`<div class="cart-item"><span><b>${p.name}</b> - ₹${p.price.toLocaleString('en-IN')}</span><button class="btn btn-red" style="width:auto;padding:6px 12px" onclick="removeCart(${i})">Remove</button></div>`).join('') || '<p style="color:#94a3b8">Your cart is empty</p>';
+}
+function addToCart(i){ cart.push(products[i]); save(); alert(products[i].name + ' Added To Cart!'); }
+function removeCart(i){ cart.splice(i,1); save(); }
+function toggleWish(i){
+  if(wishlist.includes(i)) wishlist = wishlist.filter(x=>x!==i);
+  else wishlist.push(i);
+  save();
+}
+function checkout(){
+  if(!cart.length){ alert('Cart is empty! Add products first!'); return; }
+  let name = document.getElementById('custName').value || 'Customer';
+  let total = cart.reduce((a,p)=>a+p.price,0);
+  let orderId = 'MM-' + String(orders.length+1).padStart(4,'0');
+  orders.push({id:orderId, name:name, items:cart.map(p=>p.name).join(', '), total:total, pay:document.getElementById('payMode').value, date:new Date().toLocaleDateString('en-IN'), status:'Order Placed - Arriving in 2 Days'});
+  cart = [];
+  save();
+  document.getElementById('orderMsg').innerHTML = `<div class="success">Order Placed Successfully! Order ID: ${orderId} | Total: ₹${total.toLocaleString('en-IN')} | Thank You, ${name}!</div>`;
+  alert('Order Placed! Order ID: ' + orderId);
+}
+function renderOrders(){
+  document.getElementById('orderList').innerHTML = orders.map(o=>`<div style="border:1px solid #eee;border-radius:10px;padding:14px;margin-bottom:10px"><b>${o.id}</b> - ${o.date}<br>${o.items}<br>Total: <b>₹${o.total.toLocaleString('en-IN')}</b> | Payment: ${o.pay}<br><span style="color:#15803d;font-weight:700">${o.status}</span></div>`).join('') || '<p style="color:#94a3b8">No orders yet - Place your first order!</p>';
+}
+function renderWishlist(){
+  document.getElementById('wishList').innerHTML = wishlist.map(i=>`<div style="border:1px solid #eee;border-radius:10px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><span><b>${products[i].name}</b> - ₹${products[i].price.toLocaleString('en-IN')}</span><button class="btn" style="width:auto" onclick="addToCart(${i})">Add To Cart</button></div>`).join('') || '<p style="color:#94a3b8">Wishlist is empty</p>';
+}
+render(); renderOrders(); renderWishlist();
+</script>
+</body>
+</html>
