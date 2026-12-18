@@ -2,82 +2,129 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PlayHub Pro V3 | Fixed | E.Mathesh</title>
+<title>Mathesh Mart - Retail Billing Pro | E.Mathesh</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f2f2f2;color:#1b1b1b}
-header{background:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
-.logo{font-weight:900;font-size:22px}.logo span{color:#0067c0}
-.badge{background:#e6f4ea;color:#137333;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700}
-.wrap{max-width:1150px;margin:auto;padding:20px}
-.hero{background:#0f172a;color:#fff;border-radius:16px;padding:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
-.hero h1{font-size:32px}.hero p{color:#cbd5e1;margin-top:8px}
-.xpbar{background:#334155;height:10px;border-radius:20px;margin-top:10px;overflow:hidden}.xpbar div{background:#22c55e;height:100%;width:0%}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px}
-.kpi{background:#fff;padding:16px;border-radius:14px;text-align:center}
+body{background:#f1f5f9;color:#0f172a}
+header{background:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.logo{font-weight:900;font-size:20px}.logo span{color:#0067c0}
+.badge{background:#dcfce7;color:#166534;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.wrap{max-width:1150px;margin:auto;padding:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:10px 18px;background:#fff;border:1px solid #ddd;border-radius:20px;cursor:pointer;font-weight:700}
+.tab.active{background:#0067c0;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.kpi{background:#fff;padding:16px;border-radius:14px}
 .kpi small{color:#64748b}.kpi b{font-size:24px;display:block}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
-.card{background:#fff;border-radius:16px;padding:22px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.card .ico{font-size:42px}.card h3{margin:10px 0 6px}.card p{color:#64748b;font-size:14px;line-height:1.6}
-.btn{background:#0067c0;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer;margin:6px}
-.btn-green{background:#15803d}.btn-outline{background:#fff;color:#111;border:1px solid #ddd}
-.btn-red{background:#dc2626}
-.gameBox{background:#fff;border-radius:16px;padding:24px;margin-top:16px;text-align:center}
-input,select{padding:11px;border:1px solid #ddd;border-radius:10px;width:230px;margin:6px}
-.hide{display:none}
-.board{width:300px;height:300px;background:#0f172a;margin:15px auto;position:relative;border-radius:12px;overflow:hidden;border:3px solid #22c55e}
-.snake{position:absolute;width:20px;height:20px;background:#22c55e;border-radius:4px;border:1px solid #fff}
-.snake-head{position:absolute;width:20px;height:20px;background:#facc15;border-radius:4px;border:1px solid #fff}
-.food{position:absolute;width:20px;height:20px;background:#ef4444;border-radius:50%}
-.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:15px auto}
-.mem button{height:60px;font-size:22px;border-radius:10px;border:0;background:#e2e8f0;cursor:pointer;font-weight:700}
-.bigbtn{padding:16px 22px;font-size:22px;border-radius:12px;border:0;background:#f1f5f9;cursor:pointer;margin:6px}
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.card{background:#fff;border-radius:16px;padding:18px;margin-top:14px}
+input,select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:10px;margin:5px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{background:#0067c0;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+.btn-green{background:#15803d}.btn-dark{background:#0f172a}.btn-outline{background:#fff;color:#111;border:1px solid #ddd}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;text-align:left;border-bottom:1px solid #eee}th{background:#f8fafc}
+.hide{display:none}.low{color:#dc2626;font-weight:700}.ok{color:#15803d;font-weight:700}
+.qtybtn{padding:3px 9px;border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer;font-weight:800}
+/* RECEIPT - SCREEN PREVIEW */
+.receipt{max-width:420px;margin:auto;background:#fff;padding:20px;border:2px dashed #999}
+.receipt h2,.receipt p{text-align:center}.receipt hr{border-top:1px dashed #999;margin:8px 0}
+#printOnly{display:none}
+@media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
+/* PRINT FIX - ONLY RECEIPT PRINTS */
+@media print{
+body{background:#fff}
+header,.wrap,.no-print{display:none!important}
+#printOnly{display:block!important}
+.receipt{border:0;max-width:100%;padding:0}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">PLAY<span>HUB</span> PRO V3</div><div class="badge">● ALL BUGS FIXED • SNAKE GROWS • REPLAY</div></header>
-<div class="wrap">
-<div class="hero"><div><h1>Play. Learn. Level Up.</h1><p>One platform. 8 professional games. Earn XP, unlock levels. Microsoft + Zoho grade.</p><div class="xpbar"><div id="xpFill"></div></div><p id="xpText" style="font-size:13px;margin-top:6px"></p></div><div style="text-align:right"><p style="font-size:13px;color:#94a3b8">YOUR LEVEL</p><h2 id="levelShow" style="font-size:36px">Level 1</h2><p>🔥 Streak: 1 Day • Best Score Saved</p></div></div>
-<div class="grid"><div class="kpi"><small>Total XP</small><b id="totalXP">0 XP</b></div><div class="kpi"><small>Games Played</small><b id="played">0</b></div><div class="kpi"><small>Best Game</small><b id="best">-</b></div><div class="kpi"><small>Snake Best</small><b id="snakeBest">0</b></div></div>
+<header><div class="logo">MATHESH MART <span>• BILLING PRO</span></div><div class="badge">● No.1 BILLING • GST • SUPERMARKET GRADE</div></header>
 
-<div id="home">
-<div class="games">
-<div class="card"><div class="ico">🧠</div><h3>1. Memory Match</h3><p>NEW: 3 Difficulty - Easy / Medium / Hard + Timer + Moves Count</p><button class="btn" onclick="openGame('memory')">Play Now →</button></div>
-<div class="card"><div class="ico">🐍</div><h3>2. Snake Legend - FIXED</h3><p>FIXED: Start Button + Snake Grows Bigger + Speed + Pause</p><button class="btn" onclick="openGame('snake')">Play Fixed →</button></div>
-<div class="card"><div class="ico">❌⭕</div><h3>3. Tic-Tac-Toe - FIXED</h3><p>FIXED: Play Again Button + Score: You vs AI + Draw Count</p><button class="btn" onclick="openGame('ttt')">Play Fixed →</button></div>
-<div class="card"><div class="ico">⌨️</div><h3>4. Typing Master</h3><p>NEW: 3 Levels - Easy / Medium / Hard + WPM + Accuracy + Timer 30s</p><button class="btn" onclick="openGame('typing')">Play Now →</button></div>
-<div class="card"><div class="ico">⚡</div><h3>5. Reaction Test</h3><p>NEW: Best of 3 Rounds + Average Reaction + Pro Rank</p><button class="btn" onclick="openGame('reaction')">Play Now →</button></div>
-<div class="card"><div class="ico">✂️🪨📄</div><h3>6. Rock Paper Scissors</h3><p>NEW: Best of 5 + History + Streak + Computer Strategy</p><button class="btn btn-green" onclick="openGame('rps')">Play New →</button></div>
-<div class="card"><div class="ico">🔢</div><h3>7. Math Quiz Pro</h3><p>NEW: +, -, x Mix + Timer 10s per Q + Level Up</p><button class="btn btn-green" onclick="openGame('math')">Play New →</button></div>
-<div class="card"><div class="ico">🔤</div><h3>8. Word + Guess Combo</h3><p>NEW: Word Scramble + Guess Number - 2 in 1 + Hints</p><button class="btn btn-green" onclick="openGame('word')">Play New →</button></div>
+<div class="wrap">
+<div class="tabs no-print">
+<button class="tab active" onclick="show('dash',this)">Dashboard</button>
+<button class="tab" onclick="show('pos',this)">New Bill / POS</button>
+<button class="tab" onclick="show('inv',this)">Inventory - Unlimited</button>
+<button class="tab" onclick="show('cust',this)">Customers</button>
+<button class="tab" onclick="show('rep',this)">Reports</button>
 </div>
-<div class="gameBox" style="text-align:left"><h3>🏆 Leaderboard</h3><div id="leaderHome" style="line-height:2"></div></div>
+
+<div id="dash" class="no-print">
+<div class="grid"><div class="kpi"><small>Total Revenue - Mathesh Mart</small><b id="kRev">Rs.0</b></div><div class="kpi"><small>Total Bills</small><b id="kBills">0</b></div><div class="kpi"><small>Total Products</small><b id="kProd">0</b></div><div class="kpi"><small>Low Stock</small><b id="kLow" style="color:#dc2626">0</b></div></div>
+<div class="card"><h3>Today - <span id="todayStr"></span></h3><p id="recent" style="line-height:1.9;color:#475569"></p></div>
+<div class="card"><h3>Mathesh Mart - Billing System</h3><p style="color:#64748b;font-size:14px;line-height:1.8">This is the official billing system for Mathesh Mart. Same brand as Project 01 E-Commerce. Online store + Offline shop - Both use one billing system. Like DMart, Reliance Fresh & Big Bazaar.</p></div>
 </div>
-<div id="gameArea" class="hide"><button class="btn btn-outline" onclick="backHome()">← Back To Home</button><div class="gameBox" id="gameContent"></div></div>
+
+<div id="pos" class="hide no-print">
+<div class="card"><h3>Customer Details</h3>
+<div class="row"><input id="cName" placeholder="Customer Full Name *"><input id="cPhone" placeholder="Phone Number *"></div>
+<div class="row"><input id="cAddr" placeholder="Address / Area - Ex: Cuddalore"><input id="cEmail" placeholder="Email (Optional)"></div>
+<div class="row3"><select id="payMethod"><option>Cash</option><option>UPI - GPay / PhonePe</option><option>Card - Debit / Credit</option><option>Credit - Pay Later</option></select><input id="discount" type="number" value="0" placeholder="Discount Rs."><input id="cashier" placeholder="Cashier - Ex: Mathesh"></div>
 </div>
+<div class="card"><h3>Search & Add Products</h3>
+<input id="search" placeholder="Search - Rice, Milk, Oil..." oninput="renderSearch()">
+<div id="searchRes" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+<div class="row" style="margin-top:10px"><select id="pSel"></select><input id="pQty" type="number" value="1" min="1"></div>
+<button class="btn" onclick="addItem()">+ Add To Bill</button>
+<table style="margin-top:12px"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr></thead><tbody id="billItems"></tbody></table>
+<h3 style="margin-top:12px">Subtotal Rs.<span id="sub">0</span> | Discount Rs.<span id="discShow">0</span> | GST 18% Rs.<span id="gst">0</span> | <b>Total Rs.<span id="grand">0</span></b></h3>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-green" onclick="completeBill()">✅ Complete & Generate Bill</button><button class="btn btn-dark" onclick="previewBill()">👁️ Preview Bill</button><button class="btn btn-outline" onclick="clearBill()">Clear</button></div>
+</div>
+<div id="previewBox" class="hide"><div class="card"><h3>Bill Preview - Exactly Like Print</h3><div id="receiptPreview"></div><button class="btn btn-dark" style="margin-top:12px" onclick="doPrint()">🖨️ Print Bill - Now Working</button></div></div>
+</div>
+
+<div id="inv" class="hide no-print">
+<div class="card"><h3>Add Product - Unlimited Stock</h3>
+<div class="row"><input id="nName" placeholder="Product Name"><input id="nPrice" type="number" placeholder="Price"></div>
+<div class="row"><input id="nStock" type="number" placeholder="Stock - Ex: 9999"><input id="nCat" placeholder="Category"></div>
+<button class="btn" onclick="addProduct()">Add Product</button></div>
+<div class="card"><h3>Inventory</h3><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody id="invList"></tbody></table></div>
+</div>
+<div id="cust" class="hide no-print"><div class="card"><h3>Customers</h3><div id="custList"></div></div></div>
+<div id="rep" class="hide no-print"><div class="card"><h3>Sales Report</h3><p>Total: <b id="repTotal"></b></p><div id="repList" style="line-height:1.9"></div></div></div>
+</div>
+
+<!-- PRINT ONLY - THIS IS THE FIX -->
+<div id="printOnly"><div id="receiptPrint"></div></div>
 
 <script>
-let scores=JSON.parse(localStorage.getItem('ph3_scores')||'[]');
-let xp=parseInt(localStorage.getItem('ph3_xp')||'0');
-let snakeBest=parseInt(localStorage.getItem('ph3_snakebest')||'0');
-let tttScore={you:0,ai:0,draw:0};
-function addXP(n,game){xp+=n;scores.push({game,score:n,date:new Date().toLocaleDateString()});localStorage.setItem('ph3_xp',xp);localStorage.setItem('ph3_scores',JSON.stringify(scores));updateKPI();alert('+'+n+' XP Added! Total: '+xp+' XP');}
-function updateKPI(){let lvl=Math.floor(xp/100)+1;let prog=xp%100;document.getElementById('totalXP').innerText=xp+' XP';document.getElementById('played').innerText=scores.length;document.getElementById('best').innerText=scores.length?scores.reduce((a,b)=>a.score>b.score?a:b).game:'-';document.getElementById('levelShow').innerText='Level '+lvl;document.getElementById('xpFill').style.width=prog+'%';document.getElementById('xpText').innerText=xp+' XP • '+prog+'% to Level '+(lvl+1);document.getElementById('snakeBest').innerText=snakeBest;document.getElementById('leaderHome').innerHTML=scores.length?scores.slice(-5).reverse().map(s=>`• ${s.game} - ${s.score} XP - ${s.date}`).join('<br>'):'No scores yet. Play first game!';}
-function backHome(){document.getElementById('home').classList.remove('hide');document.getElementById('gameArea').classList.add('hide');if(window.snakeInterval)clearInterval(window.snakeInterval);}
-let currentGame='';
-function openGame(g){currentGame=g;document.getElementById('home').classList.add('hide');document.getElementById('gameArea').classList.remove('hide');let c=document.getElementById('gameContent');
-if(g==='memory'){c.innerHTML=`<h2>🧠 Memory Match - NEW</h2><p>Select Difficulty:</p><select id="memDiff"><option value="8">Easy - 8 Cards</option><option value="12">Medium - 12 Cards</option><option value="16">Hard - 16 Cards</option></select><br><button class="btn btn-green" onclick="startMemory()">▶ Start Game</button><div id="memArea"></div><p id="memMsg"></p><p>Moves: <span id="memMoves">0</span> | Time: <span id="memTime">0</span>s</p>`;window.startMemory=()=>{let count=+document.getElementById('memDiff').value;let all=['🍎','🍌','🍇','🍓','🥝','🍊','🍉','🍒'];let pairs=all.slice(0,count/2);let em=[...pairs,...pairs].sort(()=>Math.random()-.5);let first=null,lock=false,matched=0,moves=0,time=0;let t=setInterval(()=>{time++;let el=document.getElementById('memTime');if(el)el.innerText=time;},1000);document.getElementById('memArea').innerHTML=`<div class="mem" style="grid-template-columns:repeat(4,1fr)">${em.map((e,i)=>`<button onclick="flipMem(this)" data-v="${e}">?</button>`).join('')}</div>`;window.flipMem=btn=>{if(lock||btn.innerText!=='?')return;btn.innerText=btn.dataset.v;moves++;document.getElementById('memMoves').innerText=moves;if(!first){first=btn;return;}if(first.dataset.v===btn.dataset.v){matched++;first=null;if(matched===pairs.length){clearInterval(t);document.getElementById('memMsg').innerText=`🎉 You Win! Moves: ${moves} Time: ${time}s`;addXP(100,'Memory');}}else{lock=true;let f=first;first=null;setTimeout(()=>{btn.innerText='?';f.innerText='?';lock=false;},600);}};};}
-// SNAKE - FULLY FIXED - GROWS + START + PAUSE
-if(g==='snake'){c.innerHTML=`<h2>🐍 Snake Legend - FIXED ✅</h2><p>Score: <span id="sScore">0</span> | Length: <span id="sLen">3</span> | Best: ${snakeBest}</p><p style="color:#64748b">Press START, then use Arrow Keys. Eat Red Food - Snake Grows!</p><div class="board" id="board"><p style="color:#fff;padding-top:130px">Click START to Play</p></div><div class="ctrl"><button class="btn btn-green" onclick="startSnake()">▶ START GAME</button><button class="btn btn-outline" onclick="pauseSnake()">⏸ Pause</button><button class="btn btn-red" onclick="resetSnake()">↻ Restart</button></div><div style="margin-top:10px"><button class="btn" onclick="moveSnake('up')">⬆️</button><br><button class="btn" onclick="moveSnake('left')">⬅️</button><button class="btn" onclick="moveSnake('down')">⬇️</button><button class="btn" onclick="moveSnake('right')">➡️</button></div><p id="snakeMsg"></p>`;window.snakeInterval=null;let snake=[{x:140,y:140},{x:120,y:140},{x:100,y:140}];let dx=20,dy=0,fx=60,fy=60,sc=0,paused=false,running=false;window.moveSnake=d=>{if(d==='up'&&dy===0){dx=0;dy=-20}if(d==='down'&&dy===0){dx=0;dy=20}if(d==='left'&&dx===0){dx=-20;dy=0}if(d==='right'&&dx===0){dx=20;dy=0}};document.onkeydown=e=>{if(e.key==='ArrowUp')moveSnake('up');if(e.key==='ArrowDown')moveSnake('down');if(e.key==='ArrowLeft')moveSnake('left');if(e.key==='ArrowRight')moveSnake('right');};window.pauseSnake=()=>{paused=!paused;document.getElementById('snakeMsg').innerText=paused?'⏸ Paused - Click Pause Again to Resume':'▶ Playing...';};window.resetSnake=()=>{if(window.snakeInterval)clearInterval(window.snakeInterval);openGame('snake');};window.startSnake=()=>{if(running)return;running=true;document.getElementById('snakeMsg').innerText='▶ Playing! Eat Red Food!';window.snakeInterval=setInterval(()=>{if(paused)return;let head={x:snake[0].x+dx,y:snake[0].y+dy};if(head.x<0||head.y<0||head.x>=300||head.y>=300||snake.some(s=>s.x===head.x&&s.y===head.y)){clearInterval(window.snakeInterval);running=false;if(sc>snakeBest){snakeBest=sc;localStorage.setItem('ph3_snakebest',snakeBest);}document.getElementById('snakeMsg').innerHTML=`💥 Game Over! Score: ${sc} | Length: ${snake.length} | <b>Click START to Play Again!</b>`;if(sc>0)addXP(sc,'Snake');updateKPI();return;}snake.unshift(head);if(head.x===fx&&head.y===fy){sc+=10;fx=Math.floor(Math.random()*15)*20;fy=Math.floor(Math.random()*15)*20;document.getElementById('sScore').innerText=sc;document.getElementById('sLen').innerText=snake.length;}else{snake.pop();}document.getElementById('board').innerHTML=snake.map((s,i)=>`<div class="${i===0?'snake-head':'snake'}" style="left:${s.x}px;top:${s.y}px"></div>`).join('')+`<div class="food" style="left:${fx}px;top:${fy}px"></div>`;},140);};drawSnake();function drawSnake(){document.getElementById('board').innerHTML=snake.map((s,i)=>`<div class="${i===0?'snake-head':'snake'}" style="left:${s.x}px;top:${s.y}px"></div>`).join('')+`<div class="food" style="left:${fx}px;top:${fy}px"></div>`;}}
-// TIC TAC TOE - FIXED WITH REPLAY
-if(g==='ttt'){c.innerHTML=`<h2>❌ Tic-Tac-Toe vs AI - FIXED ✅</h2><p>You: ${tttScore.you} | AI: ${tttScore.ai} | Draw: ${tttScore.draw} | Win = +50 XP</p><div class="mem" style="grid-template-columns:repeat(3,1fr)">${Array(9).fill('').map((_,i)=>`<button id="t${i}" onclick="playTTT(${i})" style="height:70px;font-size:28px">-</button>`).join('')}</div><p id="tttMsg">Your Turn - You are X</p><div id="tttBtns"></div>`;let b=Array(9).fill('');let over=false;window.playTTT=i=>{if(b[i]||over)return;b[i]='X';document.getElementById('t'+i).innerText='X';if(checkWin('X')){tttScore.you++;over=true;document.getElementById('tttMsg').innerText='🎉 YOU WIN!';document.getElementById('tttBtns').innerHTML=`<button class="btn btn-green" onclick="openGame('ttt')">🔄 Play Again</button><button class="btn btn-outline" onclick="backHome()">Back Home</button>`;addXP(50,'Tic-Tac-Toe');return;}let empty=b.map((v,idx)=>v?null:idx).filter(v=>v!==null);if(!empty.length){tttScore.draw++;over=true;document.getElementById('tttMsg').innerText='🤝 Draw!';document.getElementById('tttBtns').innerHTML=`<button class="btn btn-green" onclick="openGame('ttt')">🔄 Play Again</button>`;return;}let ai=empty[Math.floor(Math.random()*empty.length)];b[ai]='O';document.getElementById('t'+ai).innerText='O';if(checkWin('O')){tttScore.ai++;over=true;document.getElementById('tttMsg').innerText='🤖 AI Wins!';document.getElementById('tttBtns').innerHTML=`<button class="btn btn-green" onclick="openGame('ttt')">🔄 Play Again - Beat AI!</button>`;}};function checkWin(p){let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];return w.some(a=>a.every(idx=>b[idx]===p));}}
-if(g==='typing'){c.innerHTML=`<h2>⌨️ Typing Master - NEW</h2><select id="typeLevel"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select><br><button class="btn btn-green" onclick="startTyping()">▶ Start Test (30s)</button><p id="typeText" style="margin:12px 0;font-weight:700"></p><input id="typeInput" placeholder="Start typing..."><br><button class="btn" onclick="checkTyping()">Check Score</button><p id="typeRes"></p><p>Time Left: <span id="typeTimer">30</span>s</p>`;window.startTyping=()=>{let lvl=document.getElementById('typeLevel').value;let texts={easy:'Mathesh Mart is the best store',medium:'Mathesh Mart is the best online store in Cuddalore for shopping',hard:'Mathesh Mart is the best online store in Cuddalore for electronics fashion and groceries with fast delivery'};let txt=texts[lvl];document.getElementById('typeText').innerText=txt;window.typeTarget=txt;let t=30;let iv=setInterval(()=>{t--;let el=document.getElementById('typeTimer');if(el)el.innerText=t;if(t<=0)clearInterval(iv);},1000);};window.checkTyping=()=>{let t=document.getElementById('typeInput').value;let target=window.typeTarget||'Mathesh Mart is the best store';let cor=0;for(let i=0;i<Math.min(t.length,target.length);i++)if(t[i]===target[i])cor++;let sc=Math.round(cor/target.length*100);document.getElementById('typeRes').innerText=`Accuracy: ${sc}% | WPM: ${Math.round(t.split(' ').length)}`;addXP(sc,'Typing');}}
-if(g==='reaction'){c.innerHTML=`<h2>⚡ Reaction Test - NEW: Best of 3</h2><p>Round <span id="rRound">1</span>/3 • Average will show at end</p><div id="reactBox" style="width:280px;height:150px;background:#dc2626;margin:15px auto;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;cursor:pointer">WAIT...</div><p id="reactRes"></p><button class="btn btn-green" onclick="openGame('reaction')">🔄 Play Again</button>`;let results=[];let round=1;function startRound(){setTimeout(()=>{let box=document.getElementById('reactBox');if(!box)return;box.style.background='#22c55e';box.innerText='CLICK NOW!';let start=Date.now();box.onclick=()=>{let ms=Date.now()-start;results.push(ms);document.getElementById('reactRes').innerText+=`Round ${round}: ${ms}ms | `;if(round>=3){let avg=Math.round(results.reduce((a,b)=>a+b,0)/3);document.getElementById('reactRes').innerText+=` Avg: ${avg}ms - ${avg<250?'🔥 PRO GAMER!':avg<400?'Good!':'Keep Practicing!'}`;addXP(Math.max(10,200-Math.floor(avg/2)),'Reaction');return;}round++;document.getElementById('rRound').innerText=round;box.style.background='#dc2626';box.innerText='WAIT...';box.onclick=null;startRound();};},1500);}startRound();}
-if(g==='rps'){c.innerHTML=`<h2>✂️ Rock Paper Scissors - NEW</h2><p>Best of 5 • History + Streak</p><button class="bigbtn" onclick="playRPS('Rock')">🪨 Rock</button><button class="bigbtn" onclick="playRPS('Paper')">📄 Paper</button><button class="bigbtn" onclick="playRPS('Scissors')">✂️ Scissors</button><p id="rpsRes"></p><p id="rpsScore">You: 0 | Computer: 0</p><p id="rpsHist" style="font-size:13px;color:#64748b"></p><button class="btn btn-green" onclick="openGame('rps')">🔄 Play Again</button>`;let u=0,co=0;window.playRPS=choice=>{let opts=['Rock','Paper','Scissors'];let comp=opts[Math.floor(Math.random()*3)];let win=(choice==='Rock'&&comp==='Scissors')||(choice==='Paper'&&comp==='Rock')||(choice==='Scissors'&&comp==='Paper');if(choice===comp){document.getElementById('rpsRes').innerText=`Draw! Both chose ${choice}`;}else if(win){u++;document.getElementById('rpsRes').innerText=`You Win! ${choice} beats ${comp}`}else{co++;document.getElementById('rpsRes').innerText=`Computer Wins! ${comp} beats ${choice}`}document.getElementById('rpsHist').innerText+=`${choice} vs ${comp} | `;document.getElementById('rpsScore').innerText=`You: ${u} | Computer: ${co}`;if(u===3){document.getElementById('rpsRes').innerText='🏆 YOU WIN MATCH!';addXP(40,'RPS');}if(co===3){document.getElementById('rpsRes').innerText='Computer Wins Match!';}};}
-if(g==='math'){let a=Math.floor(Math.random()*20)+5,b=Math.floor(Math.random()*20)+5,op=['+','-','x'][Math.floor(Math.random()*3)],ans=op==='+'?a+b:op==='-'?a-b:a*b,score=0,q=1;c.innerHTML=`<h2>🔢 Math Quiz Pro - NEW</h2><p>Question ${q}/5 • +, -, x Mix • Score: <span id="mScore">0</span> • Time: <span id="mTime">10</span>s</p><h3 style="font-size:28px;margin:14px 0" id="mQ">${a} ${op} ${b} = ?</h3><input id="mAns" type="number" placeholder="Your Answer"><br><button class="btn" onclick="checkMath()">Submit</button><p id="mRes"></p>`;window.checkMath=()=>{let v=+document.getElementById('mAns').value;if(v===ans){score+=20;document.getElementById('mRes').innerText='✅ Correct! +20';}else{document.getElementById('mRes').innerText=`❌ Wrong! Answer was ${ans}`;}document.getElementById('mScore').innerText=score;q++;if(q>5){addXP(score,'Math Quiz');document.getElementById('mRes').innerText+=` | Finished! Total ${score} XP`;return;}a=Math.floor(Math.random()*20)+5;b=Math.floor(Math.random()*20)+5;op=['+','-','x'][Math.floor(Math.random()*3)];ans=op==='+'?a+b:op==='-'?a-b:a*b;document.getElementById('mQ').innerText=`${a} ${op} ${b} = ?`;document.getElementById('mAns').value='';};}
-if(g==='word'){c.innerHTML=`<h2>🔤 Word + Guess - NEW 2 in 1</h2><p>Choose:</p><button class="btn" onclick="startWord()">Word Scramble</button><button class="btn btn-green" onclick="startGuess()">Guess Number (1-100)</button><div id="wordArea"></div>`;window.startWord=()=>{let words=[{w:'COMPUTER',h:'Machine you use to code'},{w:'MOBILE',h:'You hold it in hand'},{w:'CUDDALORE',h:'Your city'},{w:'GAMING',h:'Playing games'},{w:'SCHOOL',h:'You study there'}];let cur=words[Math.floor(Math.random()*words.length)];let scr=cur.w.split('').sort(()=>Math.random()-.5).join('');document.getElementById('wordArea').innerHTML=`<p>Hint: ${cur.h}</p><h3 style="font-size:32px;letter-spacing:6px;margin:14px 0">${scr}</h3><input id="wAns" placeholder="Type correct word"><br><button class="btn" onclick="checkWord()">Check</button><p id="wRes"></p>`;window.checkWord=()=>{let v=document.getElementById('wAns').value.toUpperCase();if(v===cur.w){document.getElementById('wRes').innerText='🎉 Correct! +30 XP';addXP(30,'Word Scramble');}else{document.getElementById('wRes').innerText='❌ Wrong! Try Again! Hint: '+cur.h;}};};window.startGuess=()=>{let target=Math.floor(Math.random()*100)+1,tries=0;document.getElementById('wordArea').innerHTML=`<p>Computer picked 1-100. 7 tries. Win = +60 XP</p><input id="gAns" type="number" placeholder="Enter 1-100"><br><button class="btn" onclick="checkGuess()">Guess</button><p id="gRes"></p>`;window.checkGuess=()=>{tries++;let v=+document.getElementById('gAns').value;if(v===target){document.getElementById('gRes').innerText=`🎉 Correct in ${tries} tries!`;addXP(60,'Guess Number');}else if(tries>=7){document.getElementById('gRes').innerText=`Game Over! Number was ${target}`}else{document.getElementById('gRes').innerText=(v<target?'📈 Too Low! Go Higher!':'📉 Too High! Go Lower!')+` | Tries Left: ${7-tries}`;}};};}
+let shop={name:"MATHESH MART",gst:"33ABCDE1234F1Z5",phone:"80890 88571",addr:"Main Road, Cuddalore, Tamil Nadu - 607001"};
+let products=JSON.parse(localStorage.getItem('mm_products')||'[{"name":"Rice 5kg","price":320,"stock":999,"cat":"Grocery"},{"name":"Milk 1L","price":60,"stock":500,"cat":"Dairy"},{"name":"Cooking Oil 1L","price":180,"stock":250,"cat":"Grocery"},{"name":"Bread","price":40,"stock":300,"cat":"Bakery"},{"name":"Tomato 1kg","price":35,"stock":800,"cat":"Vegetables"}]');
+let bills=JSON.parse(localStorage.getItem('mm_bills')||'[]');
+let bill=[],lastBill=null;
+function save(){localStorage.setItem('mm_products',JSON.stringify(products));localStorage.setItem('mm_bills',JSON.stringify(bills));render();}
+function show(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(el)el.classList.add('active');['dash','pos','inv','cust','rep'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');}
+function fmtDate(d){let days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];return days[d.getDay()]+', '+d.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'})+' | '+d.toLocaleTimeString('en-IN');}
+document.getElementById('todayStr').innerText=fmtDate(new Date());
+function render(){
+let low=products.filter(p=>p.stock<=10).length;let rev=bills.reduce((s,b)=>s+b.total,0);
+document.getElementById('kRev').innerText='Rs.'+rev;document.getElementById('kBills').innerText=bills.length;document.getElementById('kProd').innerText=products.length;document.getElementById('kLow').innerText=low;
+document.getElementById('pSel').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name} - Rs.${p.price} | Stock: ${p.stock}</option>`).join('');
+document.getElementById('recent').innerHTML=bills.length?bills.slice(-5).reverse().map(b=>`• ${b.id} - ${b.cust} (${b.phone}) - Rs.${b.total} - ${b.dateStr}`).join('<br>'):'No bills yet.';
+document.getElementById('invList').innerHTML=products.map((p,i)=>`<tr><td>${p.name}</td><td>${p.cat}</td><td>Rs.${p.price}</td><td>${p.stock}</td><td class="${p.stock<=10?'low':'ok'}">${p.stock<=10?'LOW':'In Stock'}</td><td><button onclick="addStock(${i})">+100</button></td></tr>`).join('');
+document.getElementById('custList').innerHTML=bills.length?[...new Map(bills.map(b=>[b.phone,b])).values()].map(b=>`<p><b>${b.cust}</b> - ${b.phone} - ${bills.filter(x=>x.phone===b.phone).length} Bills - Rs.${bills.filter(x=>x.phone===b.phone).reduce((s,x)=>s+x.total,0)}</p>`).join(''):'No customers yet.';
+document.getElementById('repTotal').innerText='Rs.'+rev;
+document.getElementById('repList').innerHTML=bills.length?bills.map(b=>`• ${b.id} | ${b.cust} | ${b.phone} | Rs.${b.total} | ${b.pay} | ${b.dateStr}`).join('<br>'):'No sales yet.';
 }
-updateKPI();
+function addStock(i){products[i].stock+=100;save();}
+function renderSearch(){let q=document.getElementById('search').value.toLowerCase();let f=products.filter(p=>p.name.toLowerCase().includes(q));document.getElementById('searchRes').innerHTML=f.slice(0,8).map(p=>`<button class="btn btn-outline" onclick="quickAdd('${p.name}')">${p.name} - Rs.${p.price}</button>`).join('');}
+function quickAdd(n){let p=products.find(x=>x.name===n);bill.push({name:p.name,price:p.price,qty:1,total:p.price});updateBill();}
+function addProduct(){let n=document.getElementById('nName').value,p=+document.getElementById('nPrice').value,s=+document.getElementById('nStock').value||9999,c=document.getElementById('nCat').value||'General';if(!n||!p){alert('Enter Name & Price');return;}products.push({name:n,price:p,stock:s,cat:c});save();alert('Added!');}
+function addItem(){let i=+document.getElementById('pSel').value,q=+document.getElementById('pQty').value||1;let p=products[i];bill.push({name:p.name,price:p.price,qty:q,total:p.price*q});updateBill();}
+function changeQty(i,d){bill[i].qty+=d;if(bill[i].qty<=0)bill.splice(i,1);else bill[i].total=bill[i].price*bill[i].qty;updateBill();}
+function removeItem(i){bill.splice(i,1);updateBill();}
+function updateBill(){document.getElementById('billItems').innerHTML=bill.map((b,i)=>`<tr><td>${b.name}</td><td><button class="qtybtn" onclick="changeQty(${i},-1)">-</button> ${b.qty} <button class="qtybtn" onclick="changeQty(${i},1)">+</button></td><td>Rs.${b.price}</td><td>Rs.${b.total}</td><td><button onclick="removeItem(${i})">❌</button></td></tr>`).join('');let sub=bill.reduce((s,b)=>s+b.total,0);let disc=+document.getElementById('discount').value||0;let gst=Math.round((sub-disc)*0.18);document.getElementById('sub').innerText=sub;document.getElementById('discShow').innerText=disc;document.getElementById('gst').innerText=gst;document.getElementById('grand').innerText=sub-disc+gst;}
+document.getElementById('discount').addEventListener('input',updateBill);
+function makeBill(){let now=new Date();let sub=bill.reduce((s,b)=>s+b.total,0);let disc=+document.getElementById('discount').value||0;let gst=Math.round((sub-disc)*0.18);return{id:'MM-'+Math.floor(100000+Math.random()*900000),cust:document.getElementById('cName').value||'Walk-in Customer',phone:document.getElementById('cPhone').value||'Not Given',addr:document.getElementById('cAddr').value||'Cuddalore',email:document.getElementById('cEmail').value||'',pay:document.getElementById('payMethod').value,cashier:document.getElementById('cashier').value||'Mathesh',items:[...bill],sub,disc,gst,total:sub-disc+gst,dateStr:fmtDate(now),day:now.toLocaleDateString('en-IN',{weekday:'long'})};}
+function receiptHTML(b){
+let items=b.items.map(it=>`<div style="display:flex;justify-content:space-between"><span>${it.name} x ${it.qty} @ Rs.${it.price}</span><span>Rs.${it.total}</span></div>`).join('');
+return `<div class="receipt"><h2>${shop.name}</h2><p>${shop.addr}<br>Phone: ${shop.phone} | GSTIN: ${shop.gst}</p><hr><p><b>TAX INVOICE - RETAIL BILL</b></p><p>Bill No: ${b.id}<br>Date: ${b.dateStr}<br>Day: ${b.day}<br>Cashier: ${b.cashier}</p><hr><p style="text-align:left"><b>CUSTOMER DETAILS:</b><br>Name: ${b.cust}<br>Phone: ${b.phone}<br>Address: ${b.addr}<br>${b.email?'Email: '+b.email+'<br>':''}Payment Method: ${b.pay}</p><hr>${items}<hr><div style="display:flex;justify-content:space-between"><span>Subtotal:</span><span>Rs.${b.sub}</span></div><div style="display:flex;justify-content:space-between"><span>Discount:</span><span>- Rs.${b.disc}</span></div><div style="display:flex;justify-content:space-between"><span>GST (18%):</span><span>Rs.${b.gst}</span></div><div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800"><span>GRAND TOTAL:</span><span>Rs.${b.total}</span></div><hr><p>UPI Payment: matheshmart@okaxis<br>Return Policy: 7 Days Easy Return With Bill<br>Thank You! Visit Again!</p><p><b>*** MATHESH MART - CUDDALORE ***</b><br>Developed by E.Mathesh - Full Stack Developer</p></div>`;
+}
+function previewBill(){if(!bill.length){alert('Add items first');return;}lastBill=makeBill();document.getElementById('receiptPreview').innerHTML=receiptHTML(lastBill);document.getElementById('receiptPrint').innerHTML=receiptHTML(lastBill);document.getElementById('previewBox').classList.remove('hide');}
+function completeBill(){if(!bill.length){alert('Add items first');return;}if(!document.getElementById('cName').value||!document.getElementById('cPhone').value){alert('Enter Customer Name & Phone!');return;}let b=makeBill();lastBill=b;bills.push(b);bill.forEach(it=>{let pr=products.find(x=>x.name===it.name);if(pr)pr.stock-=it.qty;});bill=[];updateBill();save();document.getElementById('receiptPreview').innerHTML=receiptHTML(b);document.getElementById('receiptPrint').innerHTML=receiptHTML(b);document.getElementById('previewBox').classList.remove('hide');alert('Bill '+b.id+' Saved! Now Click Print!');}
+function doPrint(){if(!lastBill){alert('First Preview Bill, then Print!');return;}document.getElementById('receiptPrint').innerHTML=receiptHTML(lastBill);setTimeout(()=>window.print(),200);}
+function clearBill(){bill=[];updateBill();}
+render();renderSearch();
 </script>
 </body></html>
