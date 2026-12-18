@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProTask Pro | E.Mathesh</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f3f4f6}header{background:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px}.logo span{color:#0067c0}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.kpi{background:#fff;padding:16px;border-radius:14px;text-align:center}.kpi b{font-size:24px;display:block}
+.card{background:#fff;border-radius:14px;padding:18px;margin-top:14px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:5px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:#0067c0;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;margin:4px}
+.btn-green{background:#15803d}.btn-red{background:#dc2626}.btn-outline{background:#fff;color:#111;border:1px solid #ddd}
+.kanban{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+.col{background:#f8fafc;border-radius:14px;padding:14px;min-height:280px}.col h3{text-align:center;margin-bottom:10px}
+.task{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border-left:5px solid #0067c0}
+.task p{font-size:13px;color:#64748b;margin:6px 0}
+.progress{height:10px;background:#e5e7eb;border-radius:20px;overflow:hidden}.progress div{background:#22c55e;height:100%}
+@media(max-width:768px){.kanban{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">PRO<span>TASK</span> PRO</div><div style="font-size:13px;font-weight:700;color:#137333">● MICROSOFT + ZOHO GRADE</div></header>
+<div class="wrap">
+<div class="grid"><div class="kpi"><small>Total</small><b id="kTotal">0</b></div><div class="kpi"><small>Done</small><b id="kDone">0</b></div><div class="kpi"><small>Doing</small><b id="kDoing">0</b></div><div class="kpi"><small>Productivity</small><b id="kProd">0%</b></div></div>
+<div class="card"><div class="progress"><div id="progFill" style="width:0%"></div></div><p id="progText" style="font-size:13px;color:#64748b;margin-top:6px"></p></div>
+<div class="card"><h3>➕ Add New Task</h3>
+<input id="tTitle" placeholder="Task Title - Ex: Complete Billing Page">
+<div class="row"><input id="tAssign" placeholder="Assign To - Ex: Mathesh"><input id="tDue" type="date"></div>
+<div class="row"><select id="tPri"><option>High</option><option>Medium</option><option>Low</option></select><select id="tStatus"><option>To Do</option><option>Doing</option><option>Done</option></select></div>
+<button class="btn" onclick="addTask()">+ Add Task</button>
+<input id="search" placeholder="🔍 Search Tasks..." oninput="render()" style="margin-top:10px"></div>
+<div class="kanban">
+<div class="col"><h3>📝 To Do</h3><div id="colTodo"></div></div>
+<div class="col"><h3>⚡ Doing</h3><div id="colDoing"></div></div>
+<div class="col"><h3>✅ Done</h3><div id="colDone"></div></div>
+</div>
+</div>
+<script>
+let tasks=JSON.parse(localStorage.getItem('pt_tasks')||'[{"title":"Design ShopNova Home Page","assignee":"Mathesh","due":"2026-12-20","priority":"High","status":"Done"},{"title":"Build Billing GST Print","assignee":"Mathesh","due":"2026-12-22","priority":"High","status":"Doing"},{"title":"Fix Snake Game","assignee":"Mathesh","due":"2026-12-23","priority":"Medium","status":"To Do"}]');
+function save(){localStorage.setItem('pt_tasks',JSON.stringify(tasks));render();}
+function addTask(){let t=document.getElementById('tTitle').value;if(!t){alert('Enter Task Title!');return;}tasks.push({title:t,assignee:document.getElementById('tAssign').value||'Mathesh',due:document.getElementById('tDue').value||'2026-12-25',priority:document.getElementById('tPri').value,status:document.getElementById('tStatus').value});document.getElementById('tTitle').value='';save();}
+function move(i,s){tasks[i].status=s;save();}
+function del(i){if(confirm('Delete?')){tasks.splice(i,1);save();}}
+function html(t,i){return `<div class="task"><b>${t.title}</b><p>👤 ${t.assignee} • 📅 ${t.due} • ${t.priority} Priority</p><div><button class="btn btn-outline" style="padding:6px 10px;font-size:12px" onclick="move(${i},'To Do')">To Do</button><button class="btn" style="padding:6px 10px;font-size:12px" onclick="move(${i},'Doing')">Doing</button><button class="btn btn-green" style="padding:6px 10px;font-size:12px" onclick="move(${i},'Done')">Done</button><button class="btn btn-red" style="padding:6px 10px;font-size:12px" onclick="del(${i})">Delete</button></div></div>`;}
+function render(){let q=(document.getElementById('search')?.value||'').toLowerCase();let f=tasks.map((t,i)=>({t,i})).filter(x=>x.t.title.toLowerCase().includes(q));let pct=tasks.length?Math.round(tasks.filter(t=>t.status==='Done').length/tasks.length*100):0;document.getElementById('kTotal').innerText=tasks.length;document.getElementById('kDone').innerText=tasks.filter(t=>t.status==='Done').length;document.getElementById('kDoing').innerText=tasks.filter(t=>t.status==='Doing').length;document.getElementById('kProd').innerText=pct+'%';document.getElementById('progFill').style.width=pct+'%';document.getElementById('progText').innerText=pct+'% Completed';document.getElementById('colTodo').innerHTML=f.filter(x=>x.t.status==='To Do').map(x=>html(x.t,x.i)).join('')||'No tasks';document.getElementById('colDoing').innerHTML=f.filter(x=>x.t.status==='Doing').map(x=>html(x.t,x.i)).join('')||'No tasks';document.getElementById('colDone').innerHTML=f.filter(x=>x.t.status==='Done').map(x=>html(x.t,x.i)).join('')||'No tasks';}
+render();
+</script>
+</body></html>
