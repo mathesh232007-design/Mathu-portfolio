@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayHub Pro - 8 Games in One App | E. Mathesh</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0f172a;color:#fff}
+header{padding:24px 20px;text-align:center}
+.logo{font-size:32px;font-weight:900}.logo span{color:#22c55e}
+header p{color:#94a3b8;margin-top:6px}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.stat{background:#1e293b;padding:10px 20px;border-radius:20px;font-weight:700;font-size:14px}
+.wrap{max-width:1000px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:#1e293b;border-radius:16px;padding:24px;text-align:center;cursor:pointer;border:2px solid transparent}
+.card:hover{border-color:#22c55e;background:#334155}
+.card h2{font-size:40px}.card h3{margin:10px 0 6px}.card p{font-size:13px;color:#94a3b8}
+.box{background:#fff;color:#111;border-radius:16px;padding:24px;margin-top:18px;display:none;text-align:center}
+.box h3{font-size:22px;margin-bottom:14px}
+.btn{background:#0067c0;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer;margin:5px;font-size:15px}
+.btn-green{background:#22c55e;color:#000}.btn-red{background:#dc2626}.btn-dark{background:#111827}
+input{padding:11px;border:1px solid #ddd;border-radius:10px;width:220px;font-size:15px;margin:6px}
+.game-btn{font-size:22px;padding:14px 20px}
+.ttt-board{display:grid;grid-template-columns:repeat(3,70px);gap:6px;justify-content:center;margin:12px auto}
+.ttt-board button{height:64px;font-size:26px;background:#f1f5f9;color:#111}
+.snake-box{width:300px;height:200px;background:#111827;margin:12px auto;position:relative;border-radius:10px;overflow:hidden}
+#snake{position:absolute;width:20px;height:20px;background:#22c55e;border-radius:4px;top:90px;left:140px}
+#food{position:absolute;width:16px;height:16px;background:#ef4444;border-radius:50%;top:40px;left:80px}
+.result{font-weight:700;margin-top:12px;font-size:16px}
+@media(max-width:640px){.logo{font-size:26px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">PLAY<span>HUB</span> PRO</div>
+<p>8 Games - One App - Play, Win XP, Level Up!</p>
+<div class="stats">
+<span class="stat">⭐ XP: <span id="xp">0</span></span>
+<span class="stat">🏆 Level: <span id="lvl">1</span></span>
+<span class="stat">🎮 Best Score: <span id="best">0</span></span>
+</div>
+</header>
+
+<div class="wrap">
+<div class="grid">
+<div class="card" onclick="openGame('rps')"><h2>✂️</h2><h3>Rock Paper Scissors</h3><p>Beat the computer - Classic game</p></div>
+<div class="card" onclick="openGame('guess')"><h2>🔢</h2><h3>Number Guess</h3><p>Guess number 1 to 100</p></div>
+<div class="card" onclick="openGame('math')"><h2>🧮</h2><h3>Math Quiz</h3><p>Fast maths - Test your brain</p></div>
+<div class="card" onclick="openGame('ttt')"><h2>❌⭕</h2><h3>Tic Tac Toe</h3><p>X vs O - 2 Player fun</p></div>
+<div class="card" onclick="openGame('memory')"><h2>🧠</h2><h3>Memory Game</h3><p>Remember the number</p></div>
+<div class="card" onclick="openGame('typing')"><h2>⌨️</h2><h3>Typing Master</h3><p>Type fast and accurate</p></div>
+<div class="card" onclick="openGame('reaction')"><h2>⚡</h2><h3>Reaction Test</h3><p>How fast are you?</p></div>
+<div class="card" onclick="openGame('snake')"><h2>🐍</h2><h3>Snake Game</h3><p>Eat food - Snake grows</p></div>
+</div>
+
+<div class="box" id="gameBox">
+<h3 id="gameTitle"></h3>
+<div id="gameContent"></div>
+<p class="result" id="gameResult"></p>
+<button class="btn btn-dark" onclick="closeGame()">Close Game</button>
+</div>
+</div>
+
+<script>
+let xp = +(localStorage.getItem('ph_xp') || 0);
+let best = +(localStorage.getItem('ph_best') || 0);
+
+function updateStats(){
+  document.getElementById('xp').innerText = xp;
+  document.getElementById('lvl').innerText = Math.floor(xp/100) + 1;
+  document.getElementById('best').innerText = best;
+  localStorage.setItem('ph_xp', xp);
+  localStorage.setItem('ph_best', best);
+}
+function win(points){
+  xp += points;
+  if(xp > best) best = xp;
+  updateStats();
+  document.getElementById('gameResult').innerText = 'You Win! +' + points + ' XP 🎉';
+}
+function closeGame(){
+  document.getElementById('gameBox').style.display = 'none';
+  document.getElementById('gameResult').innerText = '';
+}
+
+function openGame(g){
+  let box = document.getElementById('gameBox');
+  box.style.display = 'block';
+  document.getElementById('gameResult').innerText = '';
+  let title = document.getElementById('gameTitle');
+  let c = document.getElementById('gameContent');
+  window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
+
+  if(g==='rps'){
+    title.innerText = 'Rock Paper Scissors';
+    c.innerHTML = `<p>Choose one:</p><br><button class="btn game-btn" onclick="playRPS('Rock')">🪨 Rock</button><button class="btn game-btn" onclick="playRPS('Paper')">📄 Paper</button><button class="btn game-btn" onclick="playRPS('Scissors')">✂️ Scissors</button><p id="rpsOut" style="margin-top:12px"></p>`;
+  }
+  if(g==='guess'){
+    let n = Math.floor(Math.random()*100)+1;
+    title.innerText = 'Number Guess - 1 to 100';
+    c.innerHTML = `<input id="gInput" type="number" placeholder="Enter number 1-100"><br><button class="btn btn-green" onclick="checkGuess(${n})">Guess</button><p id="gOut" style="margin-top:10px"></p>`;
+  }
+  if(g==='math'){
+    let a = Math.floor(Math.random()*20)+1, b = Math.floor(Math.random()*20)+1;
+    title.innerText = 'Math Quiz';
+    c.innerHTML = `<p style="font-size:28px;font-weight:800">${a} + ${b} = ?</p><br><input id="mInput" type="number" placeholder="Your Answer"><br><button class="btn btn-green" onclick="checkMath(${a+b})">Check Answer</button>`;
+  }
+  if(g==='ttt'){
+    title.innerText = 'Tic Tac Toe';
+    c.innerHTML = `<p>Player X starts - Click any box</p><div class="ttt-board" id="tttBoard"></div><p id="tttOut"></p><button class="btn btn-red" onclick="openGame('ttt')">Replay</button>`;
+    let board = ['','','','','','','','',''];
+    let turn = 'X';
+    let bd = document.getElementById('tttBoard');
+    bd.innerHTML = board.map((_,i)=>`<button onclick="tttPlay(${i})" id="ttt${i}"></button>`).join('');
+    window.tttPlay = (i)=>{
+      if(board[i]) return;
+      board[i] = turn;
+      document.getElementById('ttt'+i).innerText = turn;
+      let wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      if(wins.some(w=>board[w[0]] && board[w[0]]===board[w[1]] && board[w[1]]===board[w[2]])){
+        document.getElementById('tttOut').innerText = turn + ' Wins!';
+        win(20); return;
+      }
+      if(!board.includes('')){ document.getElementById('tttOut').innerText = 'Draw!'; return; }
+      turn = turn==='X' ? 'O' : 'X';
+    };
+  }
+  if(g==='memory'){
+    let num = Math.floor(1000 + Math.random()*9000);
+    title.innerText = 'Memory Game';
+    c.innerHTML = `<p style="font-size:32px;font-weight:900" id="memNum">${num}</p><p>Remember this number! It will hide in 3 seconds...</p><input id="memIn" placeholder="Type the number"><br><button class="btn btn-green" onclick="checkMemory(${num})">Check</button>`;
+    setTimeout(()=>{ let el=document.getElementById('memNum'); if(el) el.innerText='????'; }, 3000);
+  }
+  if(g==='typing'){
+    title.innerText = 'Typing Master';
+    c.innerHTML = `<p>Type this exactly: <b>hello world</b></p><input id="typeIn" placeholder="Type here"><br><button class="btn btn-green" onclick="checkTyping()">Check</button><p style="font-size:13px;color:#64748b;margin-top:8px">Tip: Type correctly to win XP</p>`;
+  }
+  if(g==='reaction'){
+    title.innerText = 'Reaction Test';
+    c.innerHTML = `<p>Click Start - Wait for Green - Click Fast!</p><button class="btn btn-red" id="reactBtn" onclick="startReaction()">Start Test</button><p id="reactOut" style="margin-top:10px"></p>`;
+  }
+  if(g==='snake'){
+    title.innerText = 'Snake Game';
+    c.innerHTML = `<p>Score: <b id="snakeScore">0</b> | Use buttons to move snake</p><div class="snake-box"><div id="snake"></div><div id="food"></div></div><button class="btn" onclick="moveSnake('up')">⬆️ Up</button><button class="btn" onclick="moveSnake('down')">⬇️ Down</button><button class="btn" onclick="moveSnake('left')">⬅️ Left</button><button class="btn" onclick="moveSnake('right')">➡️ Right</button><br><button class="btn btn-green" onclick="eatFood()">🍎 Eat Food (+10)</button><p style="font-size:13px;color:#64748b;margin-top:8px">Click Eat Food - Snake grows and score increases!</p>`;
+    window.snakeScore = 0;
+    window.snakeSize = 20;
+  }
+}
+
+function playRPS(user){
+  let choices = ['Rock','Paper','Scissors'];
+  let comp = choices[Math.floor(Math.random()*3)];
+  let res = '';
+  if(user===comp) res = 'Draw!';
+  else if((user==='Rock'&&comp==='Scissors')||(user==='Paper'&&comp==='Rock')||(user==='Scissors'&&comp==='Paper')){ res = 'You Win!'; win(20); }
+  else res = 'You Lose!';
+  document.getElementById('rpsOut').innerText = 'Computer: ' + comp + ' - ' + res;
+}
+function checkGuess(n){
+  let v = +document.getElementById('gInput').value;
+  let out = document.getElementById('gOut');
+  if(v===n){ out.innerText = 'Correct! You Win!'; win(20); }
+  else if(v<n) out.innerText = 'Too Low! Try Higher ⬆️';
+  else out.innerText = 'Too High! Try Lower ⬇️';
+}
+function checkMath(ans){
+  let v = +document.getElementById('mInput').value;
+  if(v===ans){ win(20); }
+  else { document.getElementById('gameResult').innerText = 'Wrong! Correct Answer: ' + ans; }
+}
+function checkMemory(num){
+  let v = document.getElementById('memIn').value;
+  if(v==num){ win(20); }
+  else { document.getElementById('gameResult').innerText = 'Wrong! Number was: ' + num; }
+}
+function checkTyping(){
+  let v = document.getElementById('typeIn').value;
+  if(v==='hello world'){ win(20); }
+  else { document.getElementById('gameResult').innerText = 'Try Again! Type exactly: hello world'; }
+}
+function startReaction(){
+  let btn = document.getElementById('reactBtn');
+  btn.innerText = 'Wait for Green...';
+  btn.style.background = '#dc2626';
+  let start = Date.now() + 1000 + Math.random()*2000;
+  setTimeout(()=>{
+    btn.innerText = 'CLICK NOW! - GREEN!';
+    btn.style.background = '#22c55e';
+    let t0 = Date.now();
+    btn.onclick = ()=>{
+      let ms = Date.now() - t0;
+      document.getElementById('reactOut').innerText = 'Your Reaction: ' + ms + ' ms - Amazing!';
+      win(20);
+      btn.onclick = ()=>startReaction();
+      btn.innerText = 'Play Again';
+      btn.style.background = '#dc2626';
+    };
+  }, start - Date.now());
+}
+function moveSnake(dir){
+  let s = document.getElementById('snake');
+  let top = parseInt(s.style.top || 90);
+  let left = parseInt(s.style.left || 140);
+  if(dir==='up') top -= 20;
+  if(dir==='down') top += 20;
+  if(dir==='left') left -= 20;
+  if(dir==='right') left += 20;
+  s.style.top = Math.max(0, Math.min(180, top)) + 'px';
+  s.style.left = Math.max(0, Math.min(280, left)) + 'px';
+}
+function eatFood(){
+  window.snakeScore += 10;
+  document.getElementById('snakeScore').innerText = window.snakeScore;
+  let s = document.getElementById('snake');
+  window.snakeSize += 5;
+  s.style.width = window.snakeSize + 'px';
+  s.style.height = window.snakeSize + 'px';
+  let f = document.getElementById('food');
+  f.style.top = Math.floor(Math.random()*170) + 'px';
+  f.style.left = Math.floor(Math.random()*270) + 'px';
+  if(window.snakeScore >= 30){ win(30); }
+}
+
+updateStats();
+</script>
+</body>
+</html>
