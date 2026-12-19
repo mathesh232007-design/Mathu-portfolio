@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BillPro - Professional Retail Billing | D-Mart Style</title>
+<title>MATHESH™ - Professional Retail Billing</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#f1f3f6;color:#212121}
 header{background:#0f172a;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20}
-.logo{font-size:24px;font-weight:900}.logo span{color:#22c55e;font-size:13px;display:block;font-weight:600;letter-spacing:1px}
+.logo{font-size:26px;font-weight:900;letter-spacing:0.5px}.logo span{color:#22c55e;font-size:12px;display:block;font-weight:700;letter-spacing:2px}
 header button{background:#fff;color:#0f172a;border:0;padding:9px 16px;border-radius:6px;font-weight:800;cursor:pointer}
 .top{display:flex;gap:10px;flex-wrap:wrap}
 .top button{background:#1e293b;color:#fff}
@@ -19,7 +19,7 @@ header button{background:#fff;color:#0f172a;border:0;padding:9px 16px;border-rad
 @media(max-width:800px){.grid{grid-template-columns:1fr}}
 .panel{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;margin:6px 0;font-size:14px}
-.btn{width:100%;padding:11px;border:0;border-radius:6px;font-weight:700;cursor:pointer;margin-top:8px}.btn-green{background:#16a34a;color:#fff}.btn-blue{background:#2563eb;color:#fff}.btn-orange{background:#ea580c;color:#fff}.btn-outline{background:#fff;border:1px solid #ddd}
+.btn{width:100%;padding:11px;border:0;border-radius:6px;font-weight:700;cursor:pointer;margin-top:8px}.btn-green{background:#16a34a;color:#fff}.btn-blue{background:#2563eb;color:#fff}.btn-orange{background:#ea580c;color:#fff}.btn-outline{background:#fff;border:1px solid #ddd}.btn-dark{background:#0f172a;color:#fff}
 .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
 .prod{border:1px solid #eee;border-radius:10px;overflow:hidden;cursor:pointer;background:#fff}.prod:hover{box-shadow:0 4px 14px rgba(0,0,0,.12)}.prod img{width:100%;height:130px;object-fit:cover;display:block;background:#f8fafc}.prod div{padding:10px}.prod b{font-size:13px;display:block;line-height:1.3;min-height:34px}.prod span{font-size:12px;color:#64748b}
 .bill-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.bill-item img{width:60px;height:60px;object-fit:cover;border-radius:8px;background:#f8fafc}
@@ -30,14 +30,14 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radiu
 .order-card{border:1px solid #e0e0e0;border-radius:10px;padding:16px;margin-bottom:12px;background:#fff}
 @media print{body *{visibility:hidden}.bill-paper,.bill-paper *{visibility:visible}.bill-paper{position:absolute;left:0;top:0;width:100%;max-width:100%;border:0}}
 </style></head><body>
-<header><div class="logo">BillPro<span>RETAIL BILLING • D-MART STYLE</span></div><div class="top"><button onclick="showTab('bill')">🧾 New Bill</button><button onclick="showTab('history')">📜 History</button><button onclick="showTab('customers')">👥 Customers</button><button onclick="showTab('admin')">➕ Add Product</button><span id="clock" style="font-weight:700"></span></div></header>
+<header><div class="logo">MATHESH™<span>RETAIL • TECHNOLOGY • TRUST</span></div><div class="top"><button onclick="showTab('bill')">🧾 New Bill</button><button onclick="showTab('history')">📜 History</button><button onclick="showTab('customers')">👥 Customers</button><button onclick="showTab('admin')">➕ Add Product</button><span id="clock" style="font-weight:700"></span></div></header>
 <div class="wrap">
 <div id="bill">
-<div class="banner"><div><span style="background:#dcfce7;color:#15803d;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">LIVE BILLING • MATHESH MART</span><h1>Retail Billing System</h1><p>Supermarket Style Billing - With Product Photos - Fast, Professional, Accurate</p><div class="stat"><div><b id="todaySales">Rs. 0</b><span>TODAY SALES</span></div><div><b id="todayBills">0</b><span>TODAY BILLS</span></div><div><b id="totalProds">0</b><span>PRODUCTS WITH PHOTOS</span></div><div><b id="billNoTop">Bill No: 1</b><span>NEXT BILL</span></div></div></div><div style="text-align:right"><b id="dateTop" style="font-size:16px"></b><br><span id="timeTop" style="color:#64748b"></span><br><span style="background:#e6f4ea;color:#137333;padding:6px 12px;border-radius:20px;font-weight:700;font-size:12px">● Store Open</span></div></div>
+<div class="banner"><div><span style="background:#dcfce7;color:#15803d;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">LIVE BILLING • MATHESH™</span><h1>Retail Billing System</h1><p>Microsoft Style Professional Billing - With Product Photos - Fast, Accurate, Trusted</p><div class="stat"><div><b id="todaySales">Rs. 0</b><span>TODAY SALES</span></div><div><b id="todayBills">0</b><span>TODAY BILLS</span></div><div><b id="totalProds">0</b><span>PRODUCTS WITH PHOTOS</span></div><div><b id="billNoTop">Bill No: 1</b><span>NEXT BILL</span></div></div></div><div style="text-align:right"><b id="dateTop" style="font-size:16px"></b><br><span id="timeTop" style="color:#64748b"></span><br><span style="background:#e6f4ea;color:#137333;padding:6px 12px;border-radius:20px;font-weight:700;font-size:12px">● Store Open</span><br><span style="font-size:12px;color:#64748b">Owner: mathesh232007@gmail.com</span></div></div>
 <div class="grid">
-<div class="panel"><h3>Customer Details</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="custName" placeholder="Customer Full Name *"><input id="custPhone" placeholder="Phone Number * - 10 Digits"><input id="custEmail" placeholder="Email Address - For Bill Send"><input id="custPin" placeholder="Pincode"></div><textarea id="custAddr" placeholder="Full Address - House No, Street, Area, City" rows="2"></textarea><select id="payMode"><option>Cash</option><option>UPI - GPay / PhonePe / Paytm</option><option>Card - Credit / Debit</option></select>
+<div class="panel"><h3>Customer Details</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="custName" placeholder="Customer Full Name *"><input id="custPhone" placeholder="Phone Number * - 10 Digits"><input id="custEmail" placeholder="Customer Email Address - For Bill Send"><input id="custPin" placeholder="Pincode"></div><textarea id="custAddr" placeholder="Full Address - House No, Street, Area, City" rows="2"></textarea><select id="payMode"><option>Cash</option><option>UPI - GPay / PhonePe / Paytm</option><option>Card - Credit / Debit</option></select>
 <h3 style="margin-top:14px">Products With Photos - Click Product To Add To Bill</h3><input id="pSearch" placeholder="Search - Rice, Milk, Shirt, Mobile..." oninput="renderProds()"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="tab active" onclick="setCat('All',this)">All</button><button class="tab" onclick="setCat('Grocery',this)">Grocery</button><button class="tab" onclick="setCat('Fashion',this)">Fashion</button><button class="tab" onclick="setCat('Electronics',this)">Electronics</button><button class="tab" onclick="setCat('Sweets',this)">Sweets</button><button class="tab" onclick="setCat('Mobiles',this)">Mobiles</button><button class="tab" onclick="setCat('Home',this)">Home</button></div><div class="prod-grid" id="prodGrid"></div></div>
-<div class="panel"><h3>Current Bill - <span id="billNo">Bill No: 1</span></h3><p id="billDate" style="color:#64748b;font-size:13px"></p><div id="billItems"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div>Sub Total: <b id="subTotal">Rs. 0</b></div><div>Discount (5%): <b id="disc">Rs. 0</b></div><div>GST (5%): <b id="gst">Rs. 0</b></div><div style="font-size:18px">Grand Total: <b id="grandTotal" style="color:#16a34a">Rs. 0</b></div></div><input id="paidAmt" type="number" placeholder="Amount Paid by Customer - Rs."><p>Balance Return: <b id="balance">Rs. 0</b></p><button class="btn btn-green" onclick="generateBill()">Generate Bill + Print</button><button class="btn btn-blue" onclick="sendBillWhatsApp()">Send Bill on WhatsApp</button><button class="btn btn-orange" onclick="sendBillEmail()">Send Bill on Gmail</button><button class="btn btn-outline" onclick="clearBill()">Clear Bill</button><div id="billMsg"></div>
+<div class="panel"><h3>Current Bill - <span id="billNo">Bill No: 1</span></h3><p id="billDate" style="color:#64748b;font-size:13px"></p><div id="billItems"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div>Sub Total: <b id="subTotal">Rs. 0</b></div><div>Discount (5%): <b id="disc">Rs. 0</b></div><div>GST (5%): <b id="gst">Rs. 0</b></div><div style="font-size:18px">Grand Total: <b id="grandTotal" style="color:#16a34a">Rs. 0</b></div></div><input id="paidAmt" type="number" placeholder="Amount Paid by Customer - Rs."><p>Balance Return: <b id="balance">Rs. 0</b></p><button class="btn btn-green" onclick="generateBill()">Generate Bill + Print</button><button class="btn btn-blue" onclick="sendBillWhatsApp()">Send Bill on WhatsApp</button><button class="btn btn-orange" onclick="sendBillEmail('customer')">📧 Send Bill To Customer Gmail</button><button class="btn btn-dark" onclick="sendBillEmail('owner')">📧 Send Bill To Owner Gmail (mathesh232007@gmail.com)</button><button class="btn btn-green" onclick="sendBillEmail('both')">📧 Send Bill To Both - Customer + Owner</button><button class="btn btn-outline" onclick="clearBill()">Clear Bill</button><div id="billMsg"></div><p style="font-size:12px;color:#64748b;margin-top:8px">Gmail Fix: Click any Gmail button - Your Gmail App will open with Bill ready - Just press Send. Customer Gmail pottalum pogum, Owner Gmail ku pogum.</p>
 <div style="margin-top:16px"><h4>❤️ Wishlist - Frequently Bought</h4><div id="wishArea"></div></div></div>
 </div>
 <div class="panel" id="previewPanel" style="display:none;margin-top:16px"><h3>Bill Preview With Photos - For Print</h3><div class="bill-paper" id="billPaper"></div><button class="btn btn-green" onclick="window.print()">🖨️ Print Bill</button></div>
@@ -50,6 +50,8 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radiu
 
 <script>
 const SHOP_PHONE="918089088571";
+const SHOP_NAME="MATHESH™";
+const OWNER_EMAIL="mathesh232007@gmail.com";
 const FALLBACK='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600';
 let BASE=[
 {name:'India Gate Basmati Rice - 5kg',price:549,cat:'Grocery',img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600'},
@@ -76,7 +78,7 @@ let BASE=[
 {name:'Urban Ladder Sofa - Grey',price:24999,cat:'Home',img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600'}
 ];
 let products=[...JSON.parse(localStorage.getItem('bill_user')||'[]'),...BASE.map((p,i)=>({...p,id:'P'+(i+1)}))];
-let bill=[];let wishlist=[];let bills=JSON.parse(localStorage.getItem('bill_bills')||'[]');let customers=JSON.parse(localStorage.getItem('bill_cust')||'[]');let curCat='All';let uploaded='';
+let bill=[];let wishlist=[];let bills=JSON.parse(localStorage.getItem('bill_bills')||'[]');let customers=JSON.parse(localStorage.getItem('bill_cust')||'[]');let curCat='All';let uploaded='';let lastBill=null;
 function showTab(id){['bill','history','customers','admin'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');renderHistory();renderCust();}
 function setCat(c,el){curCat=c;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderProds();}
 function renderProds(){
@@ -97,37 +99,56 @@ document.getElementById('billNo').innerText='Bill No: '+(bills.length+1);documen
 let today=new Date().toDateString();let tb=bills.filter(b=>b.dateOnly===today);document.getElementById('todaySales').innerText='Rs. '+tb.reduce((a,b)=>a+b.total,0);document.getElementById('todayBills').innerText=tb.length;
 document.getElementById('wishArea').innerHTML=wishlist.map(id=>{let p=products.find(x=>x.id===id);if(!p)return '';return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee"><span style="display:flex;gap:8px;align-items:center"><img src="${p.img}" style="width:35px;height:35px;object-fit:cover;border-radius:6px"> ❤️ ${p.name} - Rs. ${p.price}</span><button style="width:auto;padding:4px 10px" onclick="addToBill('${p.id}')">Add</button></div>`}).join('')||'<p style="color:#888;font-size:13px">No wishlist items yet.</p>';
 }
-function getBillText(){
-let name=document.getElementById('custName').value,phone=document.getElementById('custPhone').value,email=document.getElementById('custEmail').value,addr=document.getElementById('custAddr').value;
+function buildBillData(billItems, billNo){
+let name=document.getElementById('custName').value||lastBill?.name||'Customer',phone=document.getElementById('custPhone').value||lastBill?.phone||'',email=document.getElementById('custEmail').value||lastBill?.email||'',addr=document.getElementById('custAddr').value||lastBill?.addr||'';
 let d=new Date();let full=d.toLocaleString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
-let sub=bill.reduce((a,x)=>a+x.price*x.qty,0);let disc=Math.round(sub*0.05);let gst=Math.round((sub-disc)*0.05);let grand=sub-disc+gst;
-let items=bill.map(x=>x.name+' - '+x.qty+' x Rs.'+x.price+' = Rs.'+(x.qty*x.price)).join('%0A');
-return {full,grand,msg:`*MATHESH MART - BILL*%0A%0ABill No: ${bills.length+1}%0ADate: ${full}%0A%0A*Customer:*%0AName: ${name}%0APhone: ${phone}%0AEmail: ${email}%0AAddress: ${addr}%0A%0A*Products:*%0A${items}%0A%0ASub Total: Rs. ${sub}%0ADiscount: Rs. ${disc}%0AGST: Rs. ${gst}%0A*Grand Total: Rs. ${grand}*%0APayment: ${document.getElementById('payMode').value}%0A%0AThank You - Visit Again!`,html:`<h2>MATHESH MART</h2><p style="text-align:center">Cuddalore | Phone: +91 8089088571<br>------------------------------</p><p><b>Bill No:</b> ${bills.length+1}<br><b>Date:</b> ${full}<br><b>Customer:</b> ${name}<br><b>Phone:</b> ${phone}<br><b>Email:</b> ${email}<br><b>Address:</b> ${addr}<br><b>Payment:</b> ${document.getElementById('payMode').value}</p><p>------------------------------<br>${bill.map(x=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><img src="${x.img}" onerror="this.onerror=null;this.src='${FALLBACK}'"><span>${x.name}<br>${x.qty} x Rs. ${x.price} = Rs. ${x.qty*x.price}</span></div>`).join('')}------------------------------<br>Sub Total: Rs. ${sub}<br>Discount: Rs. ${disc}<br>GST: Rs. ${gst}<br><b>Grand Total: Rs. ${grand}</b><br>------------------------------<br><span style="text-align:center;display:block">Thank You - Visit Again!</span></p>`};
+let sub=billItems.reduce((a,x)=>a+x.price*x.qty,0);let disc=Math.round(sub*0.05);let gst=Math.round((sub-disc)*0.05);let grand=sub-disc+gst;
+let itemsText=billItems.map(x=>x.name+' - '+x.qty+' x Rs.'+x.price+' = Rs.'+(x.qty*x.price)).join('\n');
+let plain=`MATHESH - Retail Billing\nBill No: ${billNo}\nDate: ${full}\n\nCustomer Details:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nAddress: ${addr}\n\nProducts:\n${itemsText}\n\nSub Total: Rs. ${sub}\nDiscount: Rs. ${disc}\nGST: Rs. ${gst}\nGrand Total: Rs. ${grand}\nPayment: ${document.getElementById('payMode').value}\n\nThank You - Visit Again!\nMATHESH - Cuddalore | +91 8089088571 | ${OWNER_EMAIL}`;
+let html=`<div style="text-align:center"><h2 style="font-size:26px;letter-spacing:1px">MATHESH™</h2><p style="font-size:11px;letter-spacing:2px;color:#64748b">RETAIL • TECHNOLOGY • TRUST</p><p style="font-size:12px">Cuddalore | Phone: +91 8089088571 | ${OWNER_EMAIL}</p><p>------------------------------</p></div><p><b>Bill No:</b> ${billNo}<br><b>Date:</b> ${full}<br><b>Customer:</b> ${name}<br><b>Phone:</b> ${phone}<br><b>Email:</b> ${email}<br><b>Address:</b> ${addr}<br><b>Payment:</b> ${document.getElementById('payMode').value}</p><p>------------------------------<br>${billItems.map(x=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><img src="${x.img}" onerror="this.onerror=null;this.src='${FALLBACK}'"><span>${x.name}<br>${x.qty} x Rs. ${x.price} = Rs. ${x.qty*x.price}</span></div>`).join('')}------------------------------<br>Sub Total: Rs. ${sub}<br>Discount: Rs. ${disc}<br>GST: Rs. ${gst}<br><b>Grand Total: Rs. ${grand}</b><br>------------------------------<br><span style="text-align:center;display:block">Thank You - Visit Again! - MATHESH™</span></p>`;
+let waItems=billItems.map(x=>x.name+' - '+x.qty+' x Rs.'+x.price+' = Rs.'+(x.qty*x.price)).join('%0A');
+let waMsg=`*MATHESH - BILL*%0A%0ABill No: ${billNo}%0ADate: ${full}%0A%0A*Customer:*%0AName: ${name}%0APhone: ${phone}%0AEmail: ${email}%0AAddress: ${addr}%0A%0A*Products:*%0A${waItems}%0A%0ASub Total: Rs. ${sub}%0ADiscount: Rs. ${disc}%0AGST: Rs. ${gst}%0A*Grand Total: Rs. ${grand}*%0APayment: ${document.getElementById('payMode').value}%0A%0AThank You - Visit Again!`;
+return {full,grand,plain,html,waMsg,name,phone,email,addr};
+}
+function getBillText(){
+let items = bill.length? bill : (lastBill? lastBill.itemPhotos.map(p=>({name:p.name,price:p.price,qty:p.qty,img:p.img})) : []);
+return buildBillData(items, bills.length+1);
 }
 function generateBill(){
 if(!bill.length)return alert('Please add products to bill.');
 let name=document.getElementById('custName').value,phone=document.getElementById('custPhone').value;
 if(!name||!phone)return alert('Please enter Customer Name and Phone Number.');
 if(phone.length!==10)return alert('Please enter valid 10-digit phone number.');
-let d=new Date();let t=getBillText();
+let d=new Date();let t=buildBillData(bill, bills.length+1);
 let newBill={id:bills.length+1,name,phone,email:document.getElementById('custEmail').value,addr:document.getElementById('custAddr').value,items:bill.map(x=>x.name+' ('+x.qty+')').join(', '),itemPhotos:bill.map(x=>({name:x.name,img:x.img,qty:x.qty,price:x.price})),total:t.grand,pay:document.getElementById('payMode').value,full:d.toLocaleString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}),dateOnly:d.toDateString()};
-bills.unshift(newBill);
+bills.unshift(newBill);lastBill=newBill;
 if(!customers.find(c=>c.phone===phone))customers.unshift({name,phone,email:newBill.email,addr:newBill.addr,total:0});
 localStorage.setItem('bill_bills',JSON.stringify(bills));localStorage.setItem('bill_cust',JSON.stringify(customers));
 document.getElementById('billPaper').innerHTML=t.html;document.getElementById('previewPanel').style.display='block';
-document.getElementById('billMsg').innerHTML='<div class="success">Bill Generated! Bill No: '+newBill.id+' | Total: Rs. '+t.grand+' | Saved in History. Click Print or Send on WhatsApp / Gmail.</div>';
-bill=[];renderBill();alert('Bill Generated! Bill No: '+newBill.id);
+document.getElementById('billMsg').innerHTML='<div class="success">Bill Generated! Bill No: '+newBill.id+' | Total: Rs. '+t.grand+' | Saved in History. Now click Gmail button - Bill will open in Gmail ready to Send.</div>';
+bill=[];renderBill();alert('Bill Generated! Bill No: '+newBill.id+' - Now click Send to Gmail button.');
 }
 function sendBillWhatsApp(){
 if(!bills.length&&!bill.length)return alert('Generate a bill first.');
 let phone=document.getElementById('custPhone').value||bills[0]?.phone||'';
 if(!phone||phone.length!==10)return alert('Please enter valid 10-digit customer WhatsApp number.');
-let t=getBillText();window.open(`https://wa.me/91${phone}?text=${t.msg}`,'_blank');
+let t=getBillText();window.open(`https://wa.me/91${phone}?text=${t.waMsg}`,'_blank');
 }
-function sendBillEmail(){
-let email=document.getElementById('custEmail').value||bills[0]?.email||'';
-if(!email)return alert('Please enter customer Email Address.');
-let t=getBillText();let subj='Mathesh Mart - Bill No '+(bills.length+1);window.open(`https://mail.google.com/mail/?view=cm&to=${email}&su=${encodeURIComponent(subj)}&body=${decodeURIComponent(t.msg.replaceAll('%0A','\n'))}`,'_blank');
+function sendBillEmail(mode){
+let custEmail=(document.getElementById('custEmail').value||'').trim();
+let lastEmail=lastBill?.email||bills[0]?.email||'';
+if(mode==='customer'&&!custEmail&&!lastEmail)return alert('Please enter Customer Email Address in Customer Details first.');
+if(mode==='customer'){custEmail=custEmail||lastEmail;}
+let to = mode==='customer'? custEmail : mode==='owner'? OWNER_EMAIL : (custEmail? custEmail+','+OWNER_EMAIL : OWNER_EMAIL);
+let t=getBillText();
+let billNo = lastBill? lastBill.id : (bills.length+1);
+let subj='MATHESH - Bill No '+billNo+' - Rs. '+t.grand;
+let body=t.plain;
+let mailtoLink='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+window.location.href=mailtoLink;
+setTimeout(()=>{window.open('https://mail.google.com/mail/?view=cm&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body),'_blank');},800);
+document.getElementById('billMsg').innerHTML='<div class="success">Gmail Opened! To: '+to+'<br>Bill No: '+billNo+' | Total: Rs. '+t.grand+'<br>Just press SEND in Gmail - Bill will reach Customer + Owner.</div>';
+alert('Gmail Opened - To: '+to+' - Just press SEND in Gmail!');
 }
 function clearBill(){bill=[];renderBill();}
 function previewFile(inp){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{uploaded=e.target.result;document.getElementById('previewImg').src=uploaded;document.getElementById('previewImg').style.display='block';};r.readAsDataURL(f);}
