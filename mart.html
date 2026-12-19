@@ -3,170 +3,263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathesh Mart - Online Shopping | E. Mathesh</title>
+<title>Mathesh Mart - Online Shopping | Flipkart Style E-Commerce</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f8fafc;color:#111827}
-header{background:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06);position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
-.logo{font-weight:900;font-size:24px}.logo span{color:#0067c0}
-.cart-top{font-weight:700;font-size:14px;background:#eef2ff;padding:8px 14px;border-radius:20px}
-.hero{background:linear-gradient(135deg,#0067c0,#7c3aed);color:#fff;padding:36px 24px;text-align:center}
-.hero h1{font-size:36px}.hero p{color:#e0e7ff;margin-top:8px}
-.wrap{max-width:1150px;margin:auto;padding:20px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tab{padding:10px 20px;background:#fff;border:1px solid #ddd;border-radius:20px;cursor:pointer;font-weight:700}
-.tab.active{background:#0067c0;color:#fff;border-color:#0067c0}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.card img{width:100%;height:170px;object-fit:cover;display:block}
-.body{padding:16px}
-.body b{font-size:17px}
-.body p{font-size:13px;color:#64748b;margin:6px 0}
-.price{color:#15803d;font-weight:800;font-size:20px}
-.old{color:#94a3b8;text-decoration:line-through;font-size:14px;margin-left:6px}
-.btn{background:#0067c0;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;width:100%;margin-top:10px;font-size:14px}
-.btn-green{background:#15803d}.btn-outline{background:#fff;color:#111;border:1px solid #ddd}.btn-red{background:#dc2626}
-.cart-box{background:#fff;border-radius:16px;padding:22px;margin-top:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.cart-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;flex-wrap:wrap;gap:8px}
+body{background:#f1f3f6;color:#212121}
+header{background:#2874f0;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:900;font-style:italic}
+.logo span{color:#ffe500;font-size:14px;display:block;font-style:normal;font-weight:600}
+.search-bar{flex:1;min-width:220px;max-width:520px;display:flex;background:#fff;border-radius:6px;overflow:hidden}
+.search-bar input{border:0;padding:11px;flex:1;outline:none}
+.search-bar button{background:#fff;border:0;padding:0 14px;cursor:pointer;font-size:16px}
+.top-links{display:flex;gap:16px;font-weight:600;font-size:14px;align-items:center;flex-wrap:wrap}
+.top-links button{background:#fff;color:#2874f0;border:0;padding:8px 16px;border-radius:4px;font-weight:800;cursor:pointer}
+.top-links span{cursor:pointer}
+.cat-bar{background:#fff;display:flex;gap:18px;overflow-x:auto;padding:12px 20px;font-weight:600;font-size:13px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cat-bar span{cursor:pointer}
+.cat-bar span.active{color:#2874f0;border-bottom:2px solid #2874f0}
+.wrap{max-width:1250px;margin:auto;padding:16px}
+.banner{background:linear-gradient(90deg,#2874f0,#7c3aed);color:#fff;border-radius:10px;padding:28px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.banner h1{font-size:28px}
+.banner p{opacity:.9;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card:hover{box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.card img{width:100%;height:190px;object-fit:cover}
+.body{padding:14px}
+.body b{font-size:15px;line-height:1.3;display:block;min-height:38px}
+.muted{font-size:12px;color:#878787}
+.green{color:#388e3c;font-weight:700;font-size:13px}
+.price{font-size:19px;font-weight:800;margin-top:6px}
+.old{color:#878787;text-decoration:line-through;font-size:13px;margin-left:6px}
+.off{color:#388e3c;font-size:13px;font-weight:700;margin-left:6px}
+.btn{width:100%;padding:10px;border:0;border-radius:6px;font-weight:700;cursor:pointer;margin-top:8px}
+.btn-blue{background:#ff9f00;color:#fff}
+.btn-orange{background:#fb641b;color:#fff}
+.btn-outline{background:#fff;border:1px solid #ddd;color:#212121}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;margin:6px 0;font-size:14px}
+.panel{background:#fff;border-radius:10px;padding:20px;margin-top:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee;align-items:center;flex-wrap:wrap}
+.cart-item img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.tab{padding:9px 18px;background:#fff;border:1px solid #ddd;border-radius:20px;font-weight:700;cursor:pointer}
+.tab.active{background:#2874f0;color:#fff;border-color:#2874f0}
 .hide{display:none}
-.success{background:#dcfce7;color:#166534;padding:14px;border-radius:10px;font-weight:700;margin-top:12px;text-align:center}
-@media(max-width:640px){.hero h1{font-size:28px}}
+.success{background:#e6f4ea;color:#137333;padding:14px;border-radius:8px;font-weight:700}
+.order-card{border:1px solid #e0e0e0;border-radius:10px;padding:16px;margin-bottom:12px}
+.track{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.track span{background:#e8f0fe;color:#2874f0;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.track span.done{background:#e6f4ea;color:#137333}
+.badge{background:#388e3c;color:#fff;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:700}
+@media(max-width:640px){.banner h1{font-size:22px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">MATHESH <span>MART</span></div>
-<div class="cart-top">Cart: <span id="cartCount">0</span> Items | Total: <span id="cartTotal">₹0</span></div>
+<div class="logo">Mathesh Mart<span>Explore Plus +</span></div>
+<div class="search-bar"><input id="search" placeholder="Search for products, brands and more - Mobile, Dress, Rice, Sweets..." oninput="render()"><button onclick="render()">🔍</button></div>
+<div class="top-links"><span onclick="showTab('shop')">Home</span><span onclick="showTab('wishlistTab')">❤️ Wishlist (<b id="wishCount">0</b>)</span><span onclick="showTab('orders')">📦 Orders</span><span onclick="showTab('admin')">➕ Add Product</span><button onclick="showTab('cart')">🛒 CART (<b id="cartCount">0</b>)</button></div>
 </header>
 
-<div class="hero">
-<h1>Shop Smart. Shop Mathesh Mart.</h1>
-<p>Electronics, Fashion, Grocery & Food - Best Price, Fast Delivery, Cash on Delivery</p>
+<div class="cat-bar">
+<span data-c="All" class="active" onclick="setCat('All',this)">All</span>
+<span onclick="setCat('Mobiles',this)">Mobiles</span>
+<span onclick="setCat('Electronics',this)">Electronics</span>
+<span onclick="setCat('Fashion',this)">Fashion & Dresses</span>
+<span onclick="setCat('Grocery',this)">Grocery</span>
+<span onclick="setCat('Sweets',this)">Sweets</span>
+<span onclick="setCat('Home',this)">Home</span>
 </div>
 
 <div class="wrap">
 
-<div class="tabs">
-<button class="tab active" onclick="setCat('All',this)">All Products</button>
-<button class="tab" onclick="setCat('Electronics',this)">Electronics</button>
-<button class="tab" onclick="setCat('Fashion',this)">Fashion</button>
-<button class="tab" onclick="setCat('Grocery',this)">Grocery</button>
-<button class="tab" onclick="showTab('orders',this)">My Orders</button>
-<button class="tab" onclick="showTab('wishlistTab',this)">Wishlist</button>
-</div>
-
 <div id="shop">
-<input id="search" placeholder="Search Products - Mobile, Shirt, Rice, Shoes..." oninput="render()">
-<div class="grid" id="grid"></div>
-
-<div class="cart-box">
-<h3>Your Cart</h3>
-<div id="cartItems" style="margin-top:10px"><p style="color:#94a3b8">Your cart is empty - Add products above</p></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-<input id="custName" placeholder="Your Name" style="flex:1;min-width:180px">
-<input id="custPhone" placeholder="Phone Number" style="flex:1;min-width:180px">
+<div class="banner"><div><h1>Big Saving Days - Up to 80% Off</h1><p>Free Delivery | Cash on Delivery | 7 Days Easy Return | Top Rated Products</p></div><div style="font-size:40px">🛍️</div></div>
+<div class="tabs">
+<button class="tab active" onclick="setSort('popular',this)">Popular</button>
+<button class="tab" onclick="setSort('low',this)">Price: Low to High</button>
+<button class="tab" onclick="setSort('high',this)">Price: High to Low</button>
+<button class="tab" onclick="setSort('rating',this)">Top Rated</button>
 </div>
-<select id="payMode"><option>Cash on Delivery</option><option>UPI</option><option>Card</option></select>
-<p style="font-size:14px;margin-top:8px">Delivery Charge: <b>Free</b> | Total Payable: <b id="payTotal" style="color:#15803d;font-size:18px">₹0</b></p>
-<button class="btn btn-green" onclick="checkout()">Place Order</button>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<select id="priceFilter" onchange="render()" style="max-width:220px"><option value="">All Prices</option><option value="500">Under ₹500</option><option value="5000">Under ₹5000</option><option value="20000">Under ₹20000</option></select>
+<select id="ratingFilter" onchange="render()" style="max-width:220px"><option value="">All Ratings</option><option value="4.5">4.5★ & Above</option><option value="4">4★ & Above</option></select>
+</div>
+<div class="grid" id="grid"></div>
+</div>
+
+<div id="cart" class="hide">
+<div class="panel">
+<h2>Shopping Cart</h2>
+<div id="cartItems"></div>
+<div id="checkoutForm" style="margin-top:16px">
+<h3>Delivery Details - Full Customer Details</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<input id="cName" placeholder="Full Name *">
+<input id="cPhone" placeholder="Phone Number * - 10 Digits">
+<input id="cEmail" placeholder="Email Address * - example@gmail.com">
+<input id="cPincode" placeholder="Pincode *">
+</div>
+<textarea id="cAddr" placeholder="Full Delivery Address * - House No, Street, Area, City, State" rows="3"></textarea>
+<select id="payMode"><option>Cash on Delivery (COD)</option><option>UPI - GPay / PhonePe / Paytm</option><option>Card - Credit / Debit</option><option>Net Banking</option></select>
+<p>Total Payable: <b id="payTotal" style="font-size:20px;color:#388e3c">₹0</b> | Delivery: <b style="color:#388e3c">FREE</b></p>
+<button class="btn btn-orange" onclick="checkout()">PLACE ORDER</button>
+<button class="btn btn-blue" onclick="sendWhatsApp()">📲 Send Order on WhatsApp</button>
 <div id="orderMsg"></div>
+</div>
 </div>
 </div>
 
 <div id="orders" class="hide">
-<div class="cart-box"><h3>My Orders - Order Tracking</h3><div id="orderList" style="margin-top:10px"></div></div>
+<div class="panel"><h2>My Orders - Order Tracking</h2><p style="color:#666;font-size:14px">Track your order - Order Placed → Packed → Shipped → Out for Delivery → Delivered</p><div id="orderList" style="margin-top:14px"></div></div>
 </div>
 
 <div id="wishlistTab" class="hide">
-<div class="cart-box"><h3>My Wishlist</h3><div id="wishList" style="margin-top:10px"></div></div>
+<div class="panel"><h2>My Wishlist</h2><div id="wishList"></div></div>
+</div>
+
+<div id="admin" class="hide">
+<div class="panel">
+<h2>Add New Product - Seller Panel</h2>
+<p style="color:#666;font-size:14px">You can add unlimited products. It will appear in shop immediately and stay saved.</p>
+<input id="nName" placeholder="Product Name - Example: Cotton Saree Red">
+<select id="nCat"><option>Mobiles</option><option>Electronics</option><option>Fashion</option><option>Grocery</option><option>Sweets</option><option>Home</option></select>
+<input id="nPrice" type="number" placeholder="Price ₹">
+<input id="nOld" type="number" placeholder="Old Price ₹ - For Discount">
+<input id="nImg" placeholder="Product Image URL - HD Image Link (Unsplash / Any Link)">
+<input id="nRating" type="number" step="0.1" placeholder="Rating - 4.5">
+<button class="btn btn-blue" onclick="addProduct()">+ Add Product To Store</button>
+<p id="adminMsg" style="color:green;font-weight:700;margin-top:10px"></p>
+<button class="btn btn-outline" onclick="resetProducts()">Reset To Default Products</button>
+</div>
 </div>
 
 </div>
 
 <script>
-let products = [
-{name:'iPhone 15', price:69999, old:79999, cat:'Electronics', rating:'4.8', img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500'},
-{name:'Samsung Galaxy S24', price:24999, old:29999, cat:'Electronics', rating:'4.6', img:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500'},
-{name:'Wireless Headphones', price:1999, old:2999, cat:'Electronics', rating:'4.7', img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500'},
-{name:'Laptop - 16GB RAM', price:54999, old:64999, cat:'Electronics', rating:'4.9', img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500'},
-{name:'Smart Watch', price:2999, old:4999, cat:'Electronics', rating:'4.5', img:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500'},
-{name:'Men T-Shirt', price:499, old:999, cat:'Fashion', rating:'4.4', img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'},
-{name:'Running Shoes', price:1499, old:2499, cat:'Fashion', rating:'4.6', img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500'},
-{name:'Denim Jacket', price:1299, old:1999, cat:'Fashion', rating:'4.3', img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500'},
-{name:'Rice 5kg - Premium', price:350, old:420, cat:'Grocery', rating:'4.8', img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500'},
-{name:'Milk 1L - Fresh', price:55, old:65, cat:'Grocery', rating:'4.9', img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500'},
-{name:'Cooking Oil 1L', price:145, old:180, cat:'Grocery', rating:'4.7', img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500'},
-{name:'Coffee Powder 500g', price:280, old:340, cat:'Grocery', rating:'4.8', img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500'}
+let defaultProducts=[
+{name:'iPhone 15 (128GB, Blue)',price:69999,old:79999,cat:'Mobiles',rating:4.8,reviews:12450,img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600'},
+{name:'Samsung Galaxy S24 5G',price:24999,old:32999,cat:'Mobiles',rating:4.6,reviews:8900,img:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600'},
+{name:'OnePlus Nord - 8GB RAM',price:19999,old:24999,cat:'Mobiles',rating:4.5,reviews:5600,img:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600'},
+{name:'Sony Wireless Headphones',price:1999,old:3999,cat:'Electronics',rating:4.7,reviews:12400,img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600'},
+{name:'HP Laptop 16GB RAM / 512GB',price:54999,old:64999,cat:'Electronics',rating:4.9,reviews:3400,img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600'},
+{name:'Smart Watch - Fitness Tracker',price:2999,old:5999,cat:'Electronics',rating:4.5,reviews:9800,img:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600'},
+{name:'Men Cotton T-Shirt - Pack of 3',price:499,old:1299,cat:'Fashion',rating:4.4,reviews:21000,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600'},
+{name:'Women Cotton Saree - Red',price:899,old:1999,cat:'Fashion',rating:4.6,reviews:15400,img:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600'},
+{name:'Running Shoes - Unisex',price:1499,old:2999,cat:'Fashion',rating:4.6,reviews:18700,img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600'},
+{name:'Denim Jacket - Premium',price:1299,old:2499,cat:'Fashion',rating:4.3,reviews:4200,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600'},
+{name:'Basmati Rice 5kg - Premium',price:350,old:450,cat:'Grocery',rating:4.8,reviews:9800,img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600'},
+{name:'Fresh Milk 1L',price:55,old:65,cat:'Grocery',rating:4.9,reviews:12000,img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600'},
+{name:'Gulab Jamun - 1kg Box',price:280,old:350,cat:'Sweets',rating:4.9,reviews:7600,img:'https://images.unsplash.com/photo-1601303516361-9e8d0b1e1b0f?w=600'},
+{name:'Mysore Pak - 500g - Special',price:220,old:280,cat:'Sweets',rating:4.8,reviews:5400,img:'https://images.unsplash.com/photo-1589119908995-c6837d2e93b5?w=600'},
+{name:'Laddu - Tirupati Style 1kg',price:320,old:400,cat:'Sweets',rating:4.9,reviews:8900,img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600'},
+{name:'Bed Sheet - Cotton King Size',price:799,old:1599,cat:'Home',rating:4.5,reviews:6700,img:'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600'}
 ];
 
-let cart = JSON.parse(localStorage.getItem('mart_cart') || '[]');
-let wishlist = JSON.parse(localStorage.getItem('mart_wish') || '[]');
-let orders = JSON.parse(localStorage.getItem('mart_orders') || '[]');
-let currentCat = 'All';
+let products=JSON.parse(localStorage.getItem('martPro_products')||JSON.stringify(defaultProducts));
+let cart=JSON.parse(localStorage.getItem('martPro_cart')||'[]');
+let wishlist=JSON.parse(localStorage.getItem('martPro_wish')||'[]');
+let orders=JSON.parse(localStorage.getItem('martPro_orders')||'[]');
+let currentCat='All', currentSort='popular';
 
-function showTab(id, el){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  ['shop','orders','wishlistTab'].forEach(x=>document.getElementById(x).classList.add('hide'));
-  document.getElementById(id).classList.remove('hide');
-  renderOrders(); renderWishlist();
+function save(){
+  localStorage.setItem('martPro_products',JSON.stringify(products));
+  localStorage.setItem('martPro_cart',JSON.stringify(cart));
+  localStorage.setItem('martPro_wish',JSON.stringify(wishlist));
+  localStorage.setItem('martPro_orders',JSON.stringify(orders));
+  render(); renderOrders(); renderWish();
 }
-function setCat(c, el){
-  currentCat = c;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+function showTab(id){
+  ['shop','cart','orders','wishlistTab','admin'].forEach(x=>document.getElementById(x).classList.add('hide'));
+  document.getElementById(id).classList.remove('hide');
+  renderOrders(); renderWish();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setCat(c,el){
+  currentCat=c;
+  document.querySelectorAll('.cat-bar span').forEach(s=>s.classList.remove('active'));
   el.classList.add('active');
-  ['shop','orders','wishlistTab'].forEach(x=>document.getElementById(x).classList.add('hide'));
-  document.getElementById('shop').classList.remove('hide');
+  showTab('shop'); render();
+}
+function setSort(s,el){
+  currentSort=s;
+  document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
   render();
 }
-function save(){
-  localStorage.setItem('mart_cart', JSON.stringify(cart));
-  localStorage.setItem('mart_wish', JSON.stringify(wishlist));
-  localStorage.setItem('mart_orders', JSON.stringify(orders));
-  render(); renderOrders(); renderWishlist();
-}
 function render(){
-  let q = (document.getElementById('search').value || '').toLowerCase();
-  let f = products.filter(p => (currentCat==='All' || p.cat===currentCat) && p.name.toLowerCase().includes(q));
-  document.getElementById('grid').innerHTML = f.map((p,i)=>{
-    let idx = products.indexOf(p);
-    let inWish = wishlist.includes(idx);
-    return `<div class="card"><img src="${p.img}" alt="${p.name}"><div class="body"><b>${p.name}</b><p>${p.cat} | ⭐ ${p.rating} | In Stock | Free Delivery</p><div><span class="price">₹${p.price.toLocaleString('en-IN')}</span><span class="old">₹${p.old.toLocaleString('en-IN')}</span></div><button class="btn" onclick="addToCart(${idx})">Add To Cart</button><button class="btn btn-outline" onclick="toggleWish(${idx})">${inWish?'❤️ Remove from Wishlist':'🤍 Add to Wishlist'}</button></div></div>`;
-  }).join('') || '<p style="grid-column:1/-1;text-align:center;color:#94a3b8">No products found</p>';
-
-  let total = cart.reduce((a,p)=>a+p.price,0);
-  document.getElementById('cartCount').innerText = cart.length;
-  document.getElementById('cartTotal').innerText = '₹' + total.toLocaleString('en-IN');
-  document.getElementById('payTotal').innerText = '₹' + total.toLocaleString('en-IN');
-  document.getElementById('cartItems').innerHTML = cart.map((p,i)=>`<div class="cart-item"><span><b>${p.name}</b> - ₹${p.price.toLocaleString('en-IN')}</span><button class="btn btn-red" style="width:auto;padding:6px 12px" onclick="removeCart(${i})">Remove</button></div>`).join('') || '<p style="color:#94a3b8">Your cart is empty</p>';
+  let q=(document.getElementById('search').value||'').toLowerCase();
+  let pf=document.getElementById('priceFilter').value;
+  let rf=+document.getElementById('ratingFilter').value||0;
+  let f=products.filter(p=>(currentCat==='All'||p.cat===currentCat)&&p.name.toLowerCase().includes(q)&&(pf===''||p.price<=+pf)&&p.rating>=rf);
+  if(currentSort==='low')f.sort((a,b)=>a.price-b.price);
+  if(currentSort==='high')f.sort((a,b)=>b.price-a.price);
+  if(currentSort==='rating')f.sort((a,b)=>b.rating-a.rating);
+  document.getElementById('grid').innerHTML=f.map(p=>{
+    let idx=products.indexOf(p);
+    let off=Math.round((1-p.price/p.old)*100);
+    let inWish=wishlist.includes(idx);
+    return `<div class="card"><img src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600'"><div class="body"><span class="badge">Top Rated</span><b>${p.name}</b><div class="muted">${p.cat} | ⭐ ${p.rating} | ${p.reviews.toLocaleString('en-IN')} Ratings</div><div class="price">₹${p.price.toLocaleString('en-IN')}<span class="old">₹${p.old.toLocaleString('en-IN')}</span><span class="off">${off}% off</span></div><div class="green">Free delivery • 7 Days Return • In Stock</div><button class="btn btn-blue" onclick="addCart(${idx})">ADD TO CART</button><button class="btn btn-orange" onclick="buyNow(${idx})">BUY NOW</button><button class="btn btn-outline" onclick="toggleWish(${idx})">${inWish?'❤️ Remove Wishlist':'🤍 Add to Wishlist'}</button></div></div>`;
+  }).join('')||'<p style="grid-column:1/-1;text-align:center;padding:30px">No products found. Try another search.</p>';
+  let total=cart.reduce((a,p)=>a+p.price,0);
+  document.getElementById('cartCount').innerText=cart.length;
+  document.getElementById('wishCount').innerText=wishlist.length;
+  document.getElementById('payTotal').innerText='₹'+total.toLocaleString('en-IN');
+  document.getElementById('cartItems').innerHTML=cart.map((p,i)=>`<div class="cart-item"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br><span class="muted">${p.cat} | ⭐ ${p.rating}</span><br><b>₹${p.price.toLocaleString('en-IN')}</b></div><button class="btn btn-outline" style="width:auto" onclick="removeCart(${i})">Remove</button></div>`).join('')||'<p style="color:#878787">Cart is empty</p>';
 }
-function addToCart(i){ cart.push(products[i]); save(); alert(products[i].name + ' Added To Cart!'); }
-function removeCart(i){ cart.splice(i,1); save(); }
-function toggleWish(i){
-  if(wishlist.includes(i)) wishlist = wishlist.filter(x=>x!==i);
-  else wishlist.push(i);
+function addCart(i){cart.push(products[i]);save();alert(products[i].name+' Added to Cart!');}
+function buyNow(i){cart.push(products[i]);save();showTab('cart');}
+function removeCart(i){cart.splice(i,1);save();}
+function toggleWish(i){if(wishlist.includes(i))wishlist=wishlist.filter(x=>x!==i);else wishlist.push(i);save();}
+function addProduct(){
+  let n=document.getElementById('nName').value;
+  let pr=+document.getElementById('nPrice').value;
+  if(!n||!pr)return alert('Enter Name + Price!');
+  products.unshift({name:n,price:pr,old:+document.getElementById('nOld').value||pr*1.3,cat:document.getElementById('nCat').value,rating:+document.getElementById('nRating').value||4.5,reviews:0,img:document.getElementById('nImg').value||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600'});
   save();
+  document.getElementById('adminMsg').innerText='Product Added Successfully! It is now live in shop.';
+  document.getElementById('nName').value='';document.getElementById('nPrice').value='';document.getElementById('nImg').value='';
+}
+function resetProducts(){if(confirm('Reset to default products?')){products=[...defaultProducts];save();}}
+function getNow(){
+  let d=new Date();
+  return {full:d.toLocaleString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}), date:d.toLocaleDateString('en-IN'), time:d.toLocaleTimeString('en-IN')};
 }
 function checkout(){
-  if(!cart.length){ alert('Cart is empty! Add products first!'); return; }
-  let name = document.getElementById('custName').value || 'Customer';
-  let total = cart.reduce((a,p)=>a+p.price,0);
-  let orderId = 'MM-' + String(orders.length+1).padStart(4,'0');
-  orders.push({id:orderId, name:name, items:cart.map(p=>p.name).join(', '), total:total, pay:document.getElementById('payMode').value, date:new Date().toLocaleDateString('en-IN'), status:'Order Placed - Arriving in 2 Days'});
-  cart = [];
-  save();
-  document.getElementById('orderMsg').innerHTML = `<div class="success">Order Placed Successfully! Order ID: ${orderId} | Total: ₹${total.toLocaleString('en-IN')} | Thank You, ${name}!</div>`;
-  alert('Order Placed! Order ID: ' + orderId);
+  if(!cart.length)return alert('Cart is empty!');
+  let name=document.getElementById('cName').value,phone=document.getElementById('cPhone').value,email=document.getElementById('cEmail').value,addr=document.getElementById('cAddr').value,pin=document.getElementById('cPincode').value;
+  if(!name||!phone||!email||!addr||!pin)return alert('Please fill all customer details - Name, Phone, Email, Address, Pincode!');
+  if(phone.length!==10)return alert('Enter valid 10-digit phone number!');
+  let total=cart.reduce((a,p)=>a+p.price,0);
+  let now=getNow();
+  let oid='MM'+Date.now().toString().slice(-6);
+  orders.unshift({id:oid,name,phone,email,addr,pin,items:cart.map(p=>p.name).join(', '),count:cart.length,total,pay:document.getElementById('payMode').value,orderTime:now.full,delivery:'Expected Delivery: '+new Date(Date.now()+2*86400000).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),status:'Order Placed'});
+  cart=[];save();
+  document.getElementById('orderMsg').innerHTML=`<div class="success">Order Placed! Order ID: ${oid}<br>Customer: ${name} | ${phone} | ${email}<br>Delivery: ${addr}, ${pin}<br>Total: ₹${total.toLocaleString('en-IN')} | ${now.full}<br>WhatsApp message also ready - Click WhatsApp button!</div>`;
+  alert('Order Placed! ID: '+oid);
+  showTab('orders');
+}
+function sendWhatsApp(){
+  if(!cart.length&&!orders.length)return alert('Cart empty!');
+  let name=document.getElementById('cName').value||orders[0]?.name||'Customer';
+  let phone=document.getElementById('cPhone').value||orders[0]?.phone||'';
+  let email=document.getElementById('cEmail').value||orders[0]?.email||'';
+  let addr=document.getElementById('cAddr').value||orders[0]?.addr||'';
+  let items=cart.length?cart.map(p=>p.name+' - ₹'+p.price).join('%0A'):orders[0]?.items||'';
+  let total=cart.length?cart.reduce((a,p)=>a+p.price,0):orders[0]?.total||0;
+  let now=getNow();
+  let msg=`*MATHESH MART - NEW ORDER*%0A%0AOrder ID: ${orders[0]?.id||'MM-NEW'}%0ADate: ${now.full}%0A%0A*Customer Details:*%0AName: ${name}%0APhone: ${phone}%0AEmail: ${email}%0AAddress: ${addr}%0A%0A*Products:*%0A${items}%0A%0ATotal: ₹${total}%0APayment: ${document.getElementById('payMode').value}%0A%0AThank You!`;
+  window.open(`https://wa.me/919999999999?text=${msg}`,'_blank');
 }
 function renderOrders(){
-  document.getElementById('orderList').innerHTML = orders.map(o=>`<div style="border:1px solid #eee;border-radius:10px;padding:14px;margin-bottom:10px"><b>${o.id}</b> - ${o.date}<br>${o.items}<br>Total: <b>₹${o.total.toLocaleString('en-IN')}</b> | Payment: ${o.pay}<br><span style="color:#15803d;font-weight:700">${o.status}</span></div>`).join('') || '<p style="color:#94a3b8">No orders yet - Place your first order!</p>';
+  document.getElementById('orderList').innerHTML=orders.map(o=>`<div class="order-card"><b>Order ID: ${o.id}</b> | ${o.orderTime}<br><b>Customer:</b> ${o.name} | 📞 ${o.phone} | ✉️ ${o.email}<br><b>Address:</b> ${o.addr}, ${o.pin}<br><b>Products (${o.count}):</b> ${o.items}<br><b>Total: ₹${o.total.toLocaleString('en-IN')}</b> | Payment: ${o.pay}<br><b>${o.delivery}</b><div class="track"><span class="done">✓ Order Placed</span><span>Packed</span><span>Shipped</span><span>Out for Delivery</span><span>Delivered</span></div><button class="btn btn-blue" style="max-width:220px" onclick="alert('Tracking: Your order is Packed and will be shipped soon!')">Track Order</button></div>`).join('')||'<p style="color:#878787">No orders yet.</p>';
 }
-function renderWishlist(){
-  document.getElementById('wishList').innerHTML = wishlist.map(i=>`<div style="border:1px solid #eee;border-radius:10px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><span><b>${products[i].name}</b> - ₹${products[i].price.toLocaleString('en-IN')}</span><button class="btn" style="width:auto" onclick="addToCart(${i})">Add To Cart</button></div>`).join('') || '<p style="color:#94a3b8">Wishlist is empty</p>';
+function renderWish(){
+  document.getElementById('wishList').innerHTML=wishlist.map(i=>`<div class="cart-item"><img src="${products[i].img}"><div style="flex:1"><b>${products[i].name}</b><br>⭐ ${products[i].rating} | ₹${products[i].price.toLocaleString('en-IN')}</div><button class="btn btn-blue" style="width:auto" onclick="addCart(${i})">Add To Cart</button><button class="btn btn-outline" style="width:auto" onclick="toggleWish(${i})">Remove</button></div>`).join('')||'<p style="color:#878787">Wishlist is empty</p>';
 }
-render(); renderOrders(); renderWishlist();
+render();renderOrders();renderWish();
 </script>
 </body>
 </html>
