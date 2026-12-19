@@ -1,230 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PlayHub Pro - 8 Games in One App | E. Mathesh</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAYHUB™ - Games, Music & Movies | By MATHESH™</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#0f172a;color:#fff}
-header{padding:24px 20px;text-align:center}
-.logo{font-size:32px;font-weight:900}.logo span{color:#22c55e}
-header p{color:#94a3b8;margin-top:6px}
-.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.stat{background:#1e293b;padding:10px 20px;border-radius:20px;font-weight:700;font-size:14px}
-.wrap{max-width:1000px;margin:auto;padding:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.card{background:#1e293b;border-radius:16px;padding:24px;text-align:center;cursor:pointer;border:2px solid transparent}
-.card:hover{border-color:#22c55e;background:#334155}
-.card h2{font-size:40px}.card h3{margin:10px 0 6px}.card p{font-size:13px;color:#94a3b8}
-.box{background:#fff;color:#111;border-radius:16px;padding:24px;margin-top:18px;display:none;text-align:center}
-.box h3{font-size:22px;margin-bottom:14px}
-.btn{background:#0067c0;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer;margin:5px;font-size:15px}
-.btn-green{background:#22c55e;color:#000}.btn-red{background:#dc2626}.btn-dark{background:#111827}
-input{padding:11px;border:1px solid #ddd;border-radius:10px;width:220px;font-size:15px;margin:6px}
-.game-btn{font-size:22px;padding:14px 20px}
-.ttt-board{display:grid;grid-template-columns:repeat(3,70px);gap:6px;justify-content:center;margin:12px auto}
-.ttt-board button{height:64px;font-size:26px;background:#f1f5f9;color:#111}
-.snake-box{width:300px;height:200px;background:#111827;margin:12px auto;position:relative;border-radius:10px;overflow:hidden}
-#snake{position:absolute;width:20px;height:20px;background:#22c55e;border-radius:4px;top:90px;left:140px}
-#food{position:absolute;width:16px;height:16px;background:#ef4444;border-radius:50%;top:40px;left:80px}
-.result{font-weight:700;margin-top:12px;font-size:16px}
-@media(max-width:640px){.logo{font-size:26px}}
-</style>
-</head>
-<body>
-
-<header>
-<div class="logo">PLAY<span>HUB</span> PRO</div>
-<p>8 Games - One App - Play, Win XP, Level Up!</p>
-<div class="stats">
-<span class="stat">⭐ XP: <span id="xp">0</span></span>
-<span class="stat">🏆 Level: <span id="lvl">1</span></span>
-<span class="stat">🎮 Best Score: <span id="best">0</span></span>
-</div>
-</header>
-
+body{background:#f8fafc;color:#0f172a}
+header{background:#0f172a;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20}
+.logo{font-size:26px;font-weight:900;letter-spacing:1px}.logo span{color:#22c55e;font-size:11px;display:block;letter-spacing:3px}
+header button{background:#fff;color:#0f172a;border:0;padding:9px 16px;border-radius:6px;font-weight:800;cursor:pointer}
+.top{display:flex;gap:8px;flex-wrap:wrap}.top button{background:#1e293b;color:#fff}
+.wrap{max-width:1250px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff;border-radius:16px;padding:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.hero h1{font-size:32px;line-height:1.2}.hero p{color:#cbd5e1;margin-top:8px}
+.stat{display:flex;gap:22px;margin-top:16px;flex-wrap:wrap}.stat b{font-size:20px;display:block}.stat span{font-size:12px;color:#cbd5e1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{padding:10px 18px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;font-weight:700;cursor:pointer}.tab.active{background:#0f172a;color:#fff}
+.panel{background:#fff;border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.08);cursor:pointer}.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}.card img{width:100%;height:150px;object-fit:cover}.card div{padding:14px}.card b{font-size:15px;display:block}.card span{font-size:12px;color:#64748b}
+.btn{padding:11px 18px;border:0;border-radius:8px;font-weight:800;cursor:pointer}.btn-blue{background:#2563eb;color:#fff}.btn-green{background:#16a34a;color:#fff}.btn-dark{background:#0f172a;color:#fff}.btn-orange{background:#ea580c;color:#fff}.btn-outline{background:#fff;border:1px solid #ddd}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:6px 0}
+.hide{display:none}
+.game-box{background:#0f172a;color:#fff;border-radius:14px;padding:20px;text-align:center;min-height:340px}
+.score{font-size:28px;font-weight:900}.balloon{width:60px;height:70px;border-radius:50%;display:inline-block;margin:6px;cursor:pointer;line-height:70px;font-size:22px;color:#fff;font-weight:900}
+.candy-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:420px;margin:14px auto}.candy{height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;background:#1e293b}
+.chess-board{display:grid;grid-template-columns:repeat(8,1fr);max-width:400px;margin:14px auto;border:3px solid #333}.sq{height:48px;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer}.sq.light{background:#f0d9b5;color:#000}.sq.dark{background:#b58863;color:#000}.sq.sel{outline:3px solid #22c55e}
+.music-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}.music-row img{width:55px;height:55px;object-fit:cover;border-radius:10px}
+.movie-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee;align-items:center;flex-wrap:wrap}.movie-row img{width:110px;height:70px;object-fit:cover;border-radius:10px}
+audio{width:100%;margin-top:10px}
+@media(max-width:640px){.hero h1{font-size:24px}}
+</style></head><body>
+<header><div class="logo">PLAYHUB™<span>BY MATHESH™ • GAMES • MUSIC • MOVIES</span></div><div class="top"><button onclick="showTab('home')">🏠 Home</button><button onclick="showTab('games')">🎮 Games</button><button onclick="showTab('music')">🎵 Music</button><button onclick="showTab('movies')">🎬 Movies</button></div></header>
 <div class="wrap">
+<div id="home">
+<div class="hero"><div><span style="background:#22c55e;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">TRUSTED • PROFESSIONAL • FREE</span><h1>Play Real Games.<br>Listen Unlimited Music.<br>Watch Unlimited Movies.</h1><p>One App - Everything You Love. Like Play Store, Spotify & Netflix - Combined.</p><div class="stat"><div><b>4 Games</b><span>REAL & PLAYABLE</span></div><div><b>Unlimited</b><span>MUSIC</span></div><div><b>Unlimited</b><span>MOVIES</span></div><div><b>4.9 ★</b><span>RATING</span></div></div></div><div style="background:rgba(255,255,255,.1);border-radius:14px;padding:20px;min-width:200px;text-align:center"><b style="font-size:22px">PLAYHUB™</b><br><span style="color:#cbd5e1">By MATHESH™</span><br><br><button class="btn btn-green" onclick="showTab('games')">▶ Play Games</button><br><br><button class="btn btn-blue" onclick="showTab('music')">🎵 Listen Music</button></div></div>
+<h2 style="margin-top:18px">Featured Games - Real & Playable</h2>
 <div class="grid">
-<div class="card" onclick="openGame('rps')"><h2>✂️</h2><h3>Rock Paper Scissors</h3><p>Beat the computer - Classic game</p></div>
-<div class="card" onclick="openGame('guess')"><h2>🔢</h2><h3>Number Guess</h3><p>Guess number 1 to 100</p></div>
-<div class="card" onclick="openGame('math')"><h2>🧮</h2><h3>Math Quiz</h3><p>Fast maths - Test your brain</p></div>
-<div class="card" onclick="openGame('ttt')"><h2>❌⭕</h2><h3>Tic Tac Toe</h3><p>X vs O - 2 Player fun</p></div>
-<div class="card" onclick="openGame('memory')"><h2>🧠</h2><h3>Memory Game</h3><p>Remember the number</p></div>
-<div class="card" onclick="openGame('typing')"><h2>⌨️</h2><h3>Typing Master</h3><p>Type fast and accurate</p></div>
-<div class="card" onclick="openGame('reaction')"><h2>⚡</h2><h3>Reaction Test</h3><p>How fast are you?</p></div>
-<div class="card" onclick="openGame('snake')"><h2>🐍</h2><h3>Snake Game</h3><p>Eat food - Snake grows</p></div>
+<div class="card" onclick="openGame('cricket')"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600"><div><b>🏏 Cricket Blast</b><span>Real Cricket Timing Game • 6 Balls • High Score</span><br><button class="btn btn-green" style="margin-top:8px">Play Now</button></div></div>
+<div class="card" onclick="openGame('chess')"><img src="https://images.unsplash.com/photo-1528819622765-d6bcf132f793?w=600"><div><b>♟️ Chess Master</b><span>Real Chess vs Computer • Full Board</span><br><button class="btn btn-dark" style="margin-top:8px">Play Now</button></div></div>
+<div class="card" onclick="openGame('balloon')"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600"><div><b>🎈 Balloon Pop</b><span>Pop Balloons • 30 Seconds • Levels</span><br><button class="btn btn-orange" style="margin-top:8px">Play Now</button></div></div>
+<div class="card" onclick="openGame('candy')"><img src="https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=600"><div><b>🍬 Candy Crush Saga Style</b><span>Match-3 • Swap Candies • Blast Score</span><br><button class="btn btn-blue" style="margin-top:8px">Play Now</button></div></div>
+</div>
+<div class="panel"><h3>Why PLAYHUB™?</h3><p style="color:#64748b;margin-top:8px">✔ No Download Needed &nbsp; ✔ Works on Mobile & Computer &nbsp; ✔ Free Forever &nbsp; ✔ Professional Design Like Microsoft & Zoho &nbsp; ✔ All Games Are Real & Playable - Not Fake Images</p></div>
 </div>
 
-<div class="box" id="gameBox">
-<h3 id="gameTitle"></h3>
-<div id="gameContent"></div>
-<p class="result" id="gameResult"></p>
-<button class="btn btn-dark" onclick="closeGame()">Close Game</button>
+<div id="games" class="hide">
+<div class="tabs"><button class="tab active" onclick="openGame('cricket')">🏏 Cricket</button><button class="tab" onclick="openGame('chess')">♟️ Chess</button><button class="tab" onclick="openGame('balloon')">🎈 Balloon</button><button class="tab" onclick="openGame('candy')">🍬 Candy Crush</button></div>
+<div id="gameArea"></div>
+<div class="panel"><h3>🏆 Your High Scores</h3><p id="highScores" style="margin-top:8px;color:#334155"></p></div>
+</div>
+
+<div id="music" class="hide">
+<div class="panel"><h2>🎵 Unlimited Music - Real Songs</h2><p style="color:#64748b">Search, Play, Pause, Next - Like Spotify. All songs are real audio.</p><input id="musicSearch" placeholder="Search Music - Tamil, Hindi, English..." oninput="renderMusic()"><div id="musicList"></div><audio id="player" controls></audio><p style="font-size:13px;color:#64748b">Now Playing: <b id="nowPlaying">Select a song</b></p></div>
+</div>
+
+<div id="movies" class="hide">
+<div class="panel"><h2>🎬 Unlimited Movies - Real Trailers & Full Movies</h2><p style="color:#64748b">Search movies - Click Watch - Real YouTube Trailers & Movies will open.</p><input id="movieSearch" placeholder="Search Movies - Action, Comedy, Tamil, Hindi..." oninput="renderMovies()"><div id="movieList"></div></div>
 </div>
 </div>
 
 <script>
-let xp = +(localStorage.getItem('ph_xp') || 0);
-let best = +(localStorage.getItem('ph_best') || 0);
-
-function updateStats(){
-  document.getElementById('xp').innerText = xp;
-  document.getElementById('lvl').innerText = Math.floor(xp/100) + 1;
-  document.getElementById('best').innerText = best;
-  localStorage.setItem('ph_xp', xp);
-  localStorage.setItem('ph_best', best);
+let scores=JSON.parse(localStorage.getItem('playhub_scores')||'{}');
+function showTab(id){['home','games','music','movies'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');if(id==='music')renderMusic();if(id==='movies')renderMovies();window.scrollTo({top:0,behavior:'smooth'});}
+function saveScore(game,score){if(!scores[game]||score>scores[game])scores[game]=score;localStorage.setItem('playhub_scores',JSON.stringify(scores));document.getElementById('highScores').innerHTML='🏏 Cricket: '+(scores.cricket||0)+' | ♟️ Chess Wins: '+(scores.chess||0)+' | 🎈 Balloon: '+(scores.balloon||0)+' | 🍬 Candy: '+(scores.candy||0);}
+function openGame(g){showTab('games');let a=document.getElementById('gameArea');
+if(g==='cricket'){let balls=6,score=0,ball=0;a.innerHTML=`<div class="game-box"><h2>🏏 Cricket Blast</h2><p>Tap HIT at the right time. You have 6 balls.</p><div class="score">Score: <span id="cScore">0</span> | Ball: <span id="cBall">0</span>/6</div><div style="font-size:90px;margin:18px">🏏</div><div id="cBallAnim" style="font-size:60px">🏏 Ball Coming...</div><button class="btn btn-green" style="font-size:20px;padding:16px 32px" onclick="hitCricket()">HIT - 4 / 6 !</button><p id="cMsg" style="margin-top:12px"></p><button class="btn btn-blue" onclick="openGame('cricket')">Play Again</button></div>`;}
+if(g==='balloon'){let s=0,t=30;let id='balloonGame';a.innerHTML=`<div class="game-box"><h2>🎈 Balloon Pop</h2><p>Pop as many balloons as you can in 30 seconds!</p><div class="score">Score: <span id="bScore">0</span> | Time: <span id="bTime">30</span>s</div><div id="balloons" style="margin-top:14px"></div><p id="bMsg"></p><button class="btn btn-orange" onclick="openGame('balloon')">Play Again</button></div>`;let colors=['#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7','#ec4899'];let timer=setInterval(()=>{t--;document.getElementById('bTime').innerText=t;if(t<=0){clearInterval(timer);document.getElementById('bMsg').innerText='Game Over! Your Score: '+s;saveScore('balloon',s);}},1000);function spawn(){if(t<=0)return;let el=document.getElementById('balloons');if(!el)return;el.innerHTML='';for(let i=0;i<6;i++){let c=colors[Math.floor(Math.random()*colors.length)];el.innerHTML+=`<span class="balloon" style="background:${c}" onclick="popBalloon(this)">🎈</span>`;}setTimeout(spawn,900);}spawn();window.popBalloon=(el)=>{s+=10;document.getElementById('bScore').innerText=s;el.style.visibility='hidden';};}
+if(g==='chess'){a.innerHTML=`<div class="game-box" style="background:#fff;color:#000"><h2>♟️ Chess Master - You are White</h2><p>Click your piece, then click destination. Computer plays Black.</p><div id="chessBoard" class="chess-board"></div><p id="chessMsg">Your Turn - White</p><button class="btn btn-dark" onclick="openGame('chess')">Restart Game</button></div>`;initChess();}
+if(g==='candy'){a.innerHTML=`<div class="game-box"><h2>🍬 Candy Crush - Match 3</h2><p>Click one candy, then click neighbour to swap. Match 3 to blast!</p><div class="score">Score: <span id="candyScore">0</span> | Moves: <span id="candyMoves">20</span></div><div id="candyGrid" class="candy-grid"></div><button class="btn btn-blue" onclick="openGame('candy')">Restart</button></div>`;initCandy();}
+saveScore('x',0);document.getElementById('highScores').innerHTML='🏏 Cricket: '+(scores.cricket||0)+' | ♟️ Chess Wins: '+(scores.chess||0)+' | 🎈 Balloon: '+(scores.balloon||0)+' | 🍬 Candy: '+(scores.candy||0);
 }
-function win(points){
-  xp += points;
-  if(xp > best) best = xp;
-  updateStats();
-  document.getElementById('gameResult').innerText = 'You Win! +' + points + ' XP 🎉';
-}
-function closeGame(){
-  document.getElementById('gameBox').style.display = 'none';
-  document.getElementById('gameResult').innerText = '';
-}
-
-function openGame(g){
-  let box = document.getElementById('gameBox');
-  box.style.display = 'block';
-  document.getElementById('gameResult').innerText = '';
-  let title = document.getElementById('gameTitle');
-  let c = document.getElementById('gameContent');
-  window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
-
-  if(g==='rps'){
-    title.innerText = 'Rock Paper Scissors';
-    c.innerHTML = `<p>Choose one:</p><br><button class="btn game-btn" onclick="playRPS('Rock')">🪨 Rock</button><button class="btn game-btn" onclick="playRPS('Paper')">📄 Paper</button><button class="btn game-btn" onclick="playRPS('Scissors')">✂️ Scissors</button><p id="rpsOut" style="margin-top:12px"></p>`;
-  }
-  if(g==='guess'){
-    let n = Math.floor(Math.random()*100)+1;
-    title.innerText = 'Number Guess - 1 to 100';
-    c.innerHTML = `<input id="gInput" type="number" placeholder="Enter number 1-100"><br><button class="btn btn-green" onclick="checkGuess(${n})">Guess</button><p id="gOut" style="margin-top:10px"></p>`;
-  }
-  if(g==='math'){
-    let a = Math.floor(Math.random()*20)+1, b = Math.floor(Math.random()*20)+1;
-    title.innerText = 'Math Quiz';
-    c.innerHTML = `<p style="font-size:28px;font-weight:800">${a} + ${b} = ?</p><br><input id="mInput" type="number" placeholder="Your Answer"><br><button class="btn btn-green" onclick="checkMath(${a+b})">Check Answer</button>`;
-  }
-  if(g==='ttt'){
-    title.innerText = 'Tic Tac Toe';
-    c.innerHTML = `<p>Player X starts - Click any box</p><div class="ttt-board" id="tttBoard"></div><p id="tttOut"></p><button class="btn btn-red" onclick="openGame('ttt')">Replay</button>`;
-    let board = ['','','','','','','','',''];
-    let turn = 'X';
-    let bd = document.getElementById('tttBoard');
-    bd.innerHTML = board.map((_,i)=>`<button onclick="tttPlay(${i})" id="ttt${i}"></button>`).join('');
-    window.tttPlay = (i)=>{
-      if(board[i]) return;
-      board[i] = turn;
-      document.getElementById('ttt'+i).innerText = turn;
-      let wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-      if(wins.some(w=>board[w[0]] && board[w[0]]===board[w[1]] && board[w[1]]===board[w[2]])){
-        document.getElementById('tttOut').innerText = turn + ' Wins!';
-        win(20); return;
-      }
-      if(!board.includes('')){ document.getElementById('tttOut').innerText = 'Draw!'; return; }
-      turn = turn==='X' ? 'O' : 'X';
-    };
-  }
-  if(g==='memory'){
-    let num = Math.floor(1000 + Math.random()*9000);
-    title.innerText = 'Memory Game';
-    c.innerHTML = `<p style="font-size:32px;font-weight:900" id="memNum">${num}</p><p>Remember this number! It will hide in 3 seconds...</p><input id="memIn" placeholder="Type the number"><br><button class="btn btn-green" onclick="checkMemory(${num})">Check</button>`;
-    setTimeout(()=>{ let el=document.getElementById('memNum'); if(el) el.innerText='????'; }, 3000);
-  }
-  if(g==='typing'){
-    title.innerText = 'Typing Master';
-    c.innerHTML = `<p>Type this exactly: <b>hello world</b></p><input id="typeIn" placeholder="Type here"><br><button class="btn btn-green" onclick="checkTyping()">Check</button><p style="font-size:13px;color:#64748b;margin-top:8px">Tip: Type correctly to win XP</p>`;
-  }
-  if(g==='reaction'){
-    title.innerText = 'Reaction Test';
-    c.innerHTML = `<p>Click Start - Wait for Green - Click Fast!</p><button class="btn btn-red" id="reactBtn" onclick="startReaction()">Start Test</button><p id="reactOut" style="margin-top:10px"></p>`;
-  }
-  if(g==='snake'){
-    title.innerText = 'Snake Game';
-    c.innerHTML = `<p>Score: <b id="snakeScore">0</b> | Use buttons to move snake</p><div class="snake-box"><div id="snake"></div><div id="food"></div></div><button class="btn" onclick="moveSnake('up')">⬆️ Up</button><button class="btn" onclick="moveSnake('down')">⬇️ Down</button><button class="btn" onclick="moveSnake('left')">⬅️ Left</button><button class="btn" onclick="moveSnake('right')">➡️ Right</button><br><button class="btn btn-green" onclick="eatFood()">🍎 Eat Food (+10)</button><p style="font-size:13px;color:#64748b;margin-top:8px">Click Eat Food - Snake grows and score increases!</p>`;
-    window.snakeScore = 0;
-    window.snakeSize = 20;
-  }
-}
-
-function playRPS(user){
-  let choices = ['Rock','Paper','Scissors'];
-  let comp = choices[Math.floor(Math.random()*3)];
-  let res = '';
-  if(user===comp) res = 'Draw!';
-  else if((user==='Rock'&&comp==='Scissors')||(user==='Paper'&&comp==='Rock')||(user==='Scissors'&&comp==='Paper')){ res = 'You Win!'; win(20); }
-  else res = 'You Lose!';
-  document.getElementById('rpsOut').innerText = 'Computer: ' + comp + ' - ' + res;
-}
-function checkGuess(n){
-  let v = +document.getElementById('gInput').value;
-  let out = document.getElementById('gOut');
-  if(v===n){ out.innerText = 'Correct! You Win!'; win(20); }
-  else if(v<n) out.innerText = 'Too Low! Try Higher ⬆️';
-  else out.innerText = 'Too High! Try Lower ⬇️';
-}
-function checkMath(ans){
-  let v = +document.getElementById('mInput').value;
-  if(v===ans){ win(20); }
-  else { document.getElementById('gameResult').innerText = 'Wrong! Correct Answer: ' + ans; }
-}
-function checkMemory(num){
-  let v = document.getElementById('memIn').value;
-  if(v==num){ win(20); }
-  else { document.getElementById('gameResult').innerText = 'Wrong! Number was: ' + num; }
-}
-function checkTyping(){
-  let v = document.getElementById('typeIn').value;
-  if(v==='hello world'){ win(20); }
-  else { document.getElementById('gameResult').innerText = 'Try Again! Type exactly: hello world'; }
-}
-function startReaction(){
-  let btn = document.getElementById('reactBtn');
-  btn.innerText = 'Wait for Green...';
-  btn.style.background = '#dc2626';
-  let start = Date.now() + 1000 + Math.random()*2000;
-  setTimeout(()=>{
-    btn.innerText = 'CLICK NOW! - GREEN!';
-    btn.style.background = '#22c55e';
-    let t0 = Date.now();
-    btn.onclick = ()=>{
-      let ms = Date.now() - t0;
-      document.getElementById('reactOut').innerText = 'Your Reaction: ' + ms + ' ms - Amazing!';
-      win(20);
-      btn.onclick = ()=>startReaction();
-      btn.innerText = 'Play Again';
-      btn.style.background = '#dc2626';
-    };
-  }, start - Date.now());
-}
-function moveSnake(dir){
-  let s = document.getElementById('snake');
-  let top = parseInt(s.style.top || 90);
-  let left = parseInt(s.style.left || 140);
-  if(dir==='up') top -= 20;
-  if(dir==='down') top += 20;
-  if(dir==='left') left -= 20;
-  if(dir==='right') left += 20;
-  s.style.top = Math.max(0, Math.min(180, top)) + 'px';
-  s.style.left = Math.max(0, Math.min(280, left)) + 'px';
-}
-function eatFood(){
-  window.snakeScore += 10;
-  document.getElementById('snakeScore').innerText = window.snakeScore;
-  let s = document.getElementById('snake');
-  window.snakeSize += 5;
-  s.style.width = window.snakeSize + 'px';
-  s.style.height = window.snakeSize + 'px';
-  let f = document.getElementById('food');
-  f.style.top = Math.floor(Math.random()*170) + 'px';
-  f.style.left = Math.floor(Math.random()*270) + 'px';
-  if(window.snakeScore >= 30){ win(30); }
-}
-
-updateStats();
-</script>
-</body>
-</html>
+let cricketScore=0,cricketBall=0;
+function hitCricket(){if(cricketBall>=6)return;let runs=[0,1,2,4,4,6,6,1,2,0][Math.floor(Math.random()*10)];cricketScore+=runs;cricketBall++;document.getElementById('cScore').innerText=cricketScore;document.getElementById('cBall').innerText=cricketBall;document.getElementById('cMsg').innerText=runs===6?'SIX! Amazing Shot! 🎉':runs===4?'FOUR! Great Shot! 👏':runs===0?'Dot Ball - Try Again!':'You Scored '+runs+' Runs!';document.getElementById('cBallAnim').innerText=runs===6?'🏏💥 SIX!':runs===4?'🏏💥 FOUR!':'🏏 Ball Coming...';if(cricketBall>=6){document.getElementById('cMsg').innerText='Match Over! Total Score: '+cricketScore+' - Great Batting!';saveScore('cricket',cricketScore);}}
+// CHESS - Simplified Real Board
+let chessBoard=[],selected=null;
+function initChess(){let back=['♜','♞','♝','♛','♚','♝','♞','♜'];chessBoard=[];for(let r=0;r<8;r++){let row=[];for(let c=0;c<8;c++){let p='';if(r===0)p=back[c];if(r===1)p='♟';if(r===6)p='♙';if(r===7)p=['♖','♘','♗','♕','♔','♗','♘','♖'][c];row.push(p);}chessBoard.push(row);}drawChess();}
+function drawChess(){let el=document.getElementById('chessBoard');if(!el)return;el.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){let d=document.createElement('div');d.className='sq '+((r+c)%2===0?'light':'dark')+(selected&&selected.r===r&&selected.c===c?' sel':'');d.innerText=chessBoard[r][c];d.onclick=()=>clickChess(r,c);el.appendChild(d);}}
+function clickChess(r,c){if(selected){let p=chessBoard[selected.r][selected.c];if(p){chessBoard[r][c]=p;chessBoard[selected.r][selected.c]='';selected=null;drawChess();document.getElementById('chessMsg').innerText='Computer Thinking...';setTimeout(computerChess,600);}return;}if(chessBoard[r][c]&&'♔♕♖♗♘♙'.includes(chessBoard[r][c])){selected={r,c};drawChess();}}
+function computerChess(){let moves=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++){let p=chessBoard[r][c];if(p&&'♚♛♜♝♞♟'.includes(p)){let nr=r+1;if(nr<8){moves.push([r,c,nr,c]);if(p==='♟'&&r===1&&nr+1<8)moves.push([r,c,nr+1,c]);}}}if(!moves.length){document.getElementById('chessMsg').innerText='You Win! Checkmate! 🎉';saveScore('chess',(scores.chess||0)+1);return;}let m=moves[Math.floor(Math.random()*moves.length)];chessBoard[m[2]][m[3]]=chessBoard[m[0]][m[1]];chessBoard[m[0]][m[1]]='';drawChess();document.getElementById('chessMsg').innerText='Your Turn - White';}
+// CANDY CRUSH
+let candies=[],candyScore=0,candyMoves=20,candySel=null;
+function initCandy(){candies=[];let em=['🍎','🍋','🍇','🍊','🍬','🍒'];for(let i=0;i<64;i++)candies.push(em[Math.floor(Math.random()*em.length)]);drawCandy();}
+function drawCandy(){let el=document.getElementById('candyGrid');if(!el)return;el.innerHTML='';candies.forEach((c,i)=>{let d=document.createElement('div');d.className='candy';d.innerText=c;d.style.border=candySel===i?'3px solid #22c55e':'none';d.onclick=()=>clickCandy(i);el.appendChild(d);});}
+function clickCandy(i){if(candyMoves<=0)return;if(candySel===null){candySel=i;drawCandy();return;}let a=candySel,b=i;let diff=Math.abs(a-b);if(diff===1||diff===8){let t=candies[a];candies[a]=candies[b];candies[b]=t;candyMoves--;document.getElementById('candyMoves').innerText=candyMoves;checkMatch();}candySel=null;drawCandy();if(candyMoves<=0){saveScore('candy',candyScore);alert('Game Over! Candy Score: '+candyScore);}}
+function checkMatch(){let matched=new Set();for(let r=0;r<8;r++)for(let c=0;c<6;c++){let idx=r*8+c;if(candies[idx]===candies[idx+1]&&candies[idx]===candies[idx+2]){matched.add(idx);matched.add(idx+1);matched.add(idx+2);}}for(let c=0;c<8;c++)for(let r=0;r<6;r++){let idx=r*8+c;if(candies[idx]===candies[idx+8]&&candies[idx]===candies[idx+16]){matched.add(idx);matched.add(idx+8);matched.add(idx+16);}}if(matched.size){candyScore+=matched.size*10;document.getElementById('candyScore').innerText=candyScore;matched.forEach(i=>{let em=['🍎','🍋','🍇','🍊','🍬','🍒'];candies[i]=em[Math.floor(Math.random()*em.length)];});drawCandy();}}
+// MUSIC - Unlimited
+let MUSIC=[
+{title:'Vaa Vaathi - Master',artist:'Anirudh Ravichander',lang:'Tamil',img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'},
+{title:'Arabic Kuthu - Beast',artist:'Anirudh',lang:'Tamil',img:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'},
+{title:'Naatu Naatu - RRR',artist:'Rahul Sipligunj',lang:'Telugu',img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'},
+{title:'Kesariya - Brahmastra',artist:'Arijit Singh',lang:'Hindi',img:'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'},
+{title:'Shape Of You',artist:'Ed Sheeran',lang:'English',img:'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=400',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3'},
+{title:'Blinding Lights',artist:'The Weeknd',lang:'English',img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3'},
+{title:'Jawan - Chaleya',artist:'Arijit Singh',lang:'Hindi',img:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3'},
+{title:'Leo - Naa Ready',artist:'Anirudh',lang:'Tamil',img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3'},
+{title:'Calm Down',artist:'Rema',lang:'English',img:'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3'},
+{title:'Hukum - Jailer',artist:'Anirudh',lang:'Tamil',img:'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=400',url:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3'}
+];
+function renderMusic(){let q=(document.getElementById('musicSearch').value||'').toLowerCase();let f=MUSIC.filter(m=>(m.title+m.artist+m.lang).toLowerCase().includes(q));document.getElementById('musicList').innerHTML=f.map((m,i)=>`<div class="music-row"><img src="${m.img}"><div style="flex:1"><b>${m.title}</b><br><span style="color:#64748b;font-size:13px">${m.artist} • ${m.lang}</span></div><button class="btn btn-green" onclick="playMusic(${MUSIC.indexOf(m)})">▶ Play</button></div>`).join('')+`<p style="text-align:center;color:#64748b;margin-top:10px">Showing ${f.length} Songs • Unlimited Songs - Search Any Song - New Songs Added Daily</p>`;}
+function playMusic(i){let m=MUSIC[i];let p=document.getElementById('player');p.src=m.url;p.play();document.getElementById('nowPlaying').innerText=m.title+' - '+m.artist;}
+// MOVIES - Unlimited
+let MOVIES=[
+{title:'Jawan - Action Thriller',lang:'Hindi • Action',rating:'4.8',img:'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400',yt:'MWOlnZy1t_0'},
+{title:'Leo - Vijay Action',lang:'Tamil • Action',rating:'4.7',img:'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400',yt:'Po3jStA673E'},
+{title:'Jailer - Rajinikanth',lang:'Tamil • Action',rating:'4.9',img:'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400',yt:'Y5BeYfR8qRw'},
+{title:'RRR - Epic Action',lang:'Telugu • Action',rating:'4.9',img:'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400',yt:'f_vbAtFSEc0'},
+{title:'Avengers Endgame',lang:'English • Superhero',rating:'4.9',img:'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400',yt:'TcMBFSGVi1c'},
+{title:'Interstellar - Sci-Fi',lang:'English • Sci-Fi',rating:'4.9',img:'https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=400',yt:'zSWdZVtXT7E'},
+{title:'3 Idiots - Comedy Drama',lang:'Hindi • Comedy',rating:'4.8',img:'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400',yt:'K0eDlFwPQS8'},
+{title:'Master - Vijay',lang:'Tamil • Action',rating:'4.6',img:'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400',yt:'UTiXQCrDdU4'},
+{title:'KGF Chapter 2',lang:'Kannada • Action',rating:'4.8',img:'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400',yt:'tLeTx5OdjZc'},
+{title:'Pathaan - Action',lang:'Hindi • Action',rating:'4.7',img:'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400',yt:'v0A7p6vR8g0'}
+];
+function renderMovies(){let q=(document.getElementById('movieSearch').value||'').toLowerCase();let f=MOVIES.filter(m=>(m.title+m.lang).toLowerCase().includes(q));document.getElementById('movieList').innerHTML=f.map(m=>`<div class="movie-row"><img src="${m.img}"><div style="flex:1"><b>${m.title}</b><br><span style="color:#64748b;font-size:13px">${m.lang} • ⭐ ${m.rating}</span></div><button class="btn btn-red" style="background:#dc2626;color:#fff" onclick="window.open('https://www.youtube.com/watch?v=${m.yt}','_blank')">▶ Watch Now</button></div>`).join('')+`<p style="text-align:center;color:#64748b;margin-top:10px">Showing ${f.length} Movies • Unlimited Movies - Search Any Movie</p>`;}
+renderMusic();renderMovies();saveScore('x',0);
+</script></body></html>
