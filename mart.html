@@ -2,117 +2,270 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mathesh Mart™ - 1000 Products | Cuddalore</title>
+<title>Mathesh Mart™ - Professional E-Commerce</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#eef2f7;color:#0f172a}
-.infobar{background:#fff;border-bottom:1px solid #e2e8f0;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#475569}
+body{background:#f1f3f6;color:#212121}
+/* LIVE DATE / TIME / DAY / YEAR - ADDED - ONLY THIS */
+.infobar{background:#fff;border-bottom:1px solid #e0e0e0;padding:8px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#64748b}
 .infobar b{color:#0f172a}.live-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;animation:blink 1s infinite}@keyframes blink{50%{opacity:.3}}
-header{background:#2874f0;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.logo{font-size:32px;font-weight:900;font-style:italic;line-height:1}.logo sup{font-size:14px;font-style:normal}.logo span{font-size:13px;color:#ffe500;font-style:normal;font-weight:800;display:block}
-.search{margin:12px 0;background:#fff;border-radius:8px;display:flex;align-items:center;padding:0 12px}.search input{border:0;outline:0;flex:1;padding:14px 6px;font-size:16px}.search span{font-size:20px}
-.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;font-weight:700;align-items:center}.nav a{color:#fff;text-decoration:none;cursor:pointer}
-.cats{background:#fff;display:flex;gap:20px;overflow-x:auto;padding:12px 16px;font-weight:700;white-space:nowrap}.cats span{cursor:pointer;padding-bottom:4px}.cats span.active{color:#2874f0;border-bottom:3px solid #2874f0}
-.wrap{max-width:1300px;margin:auto;padding:14px}
-.hero{background:linear-gradient(135deg,#0f172a,#1e40af);color:#fff;border-radius:16px;padding:24px}.hero h1{font-size:32px;line-height:1.2}.hero p{color:#cbd5e1;margin-top:8px}
-.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px}.stats b{font-size:22px;display:block}.stats span{font-size:11px;color:#cbd5e1;letter-spacing:1px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar select{flex:1;min-width:140px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.08);cursor:pointer}.card:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.12)}.card img{width:100%;height:175px;object-fit:cover}.card div{padding:12px}.card b{font-size:15px;display:block;min-height:38px}.card span{font-size:12px;color:#64748b}
-.price{font-size:18px;font-weight:900}.old{font-size:13px;color:#94a3b8;text-decoration:line-through}.off{font-size:12px;color:#388e3c;font-weight:800}
-.btn{padding:10px 14px;border:0;border-radius:6px;font-weight:800;cursor:pointer}.btn-blue{background:#2874f0;color:#fff}.btn-green{background:#16a34a;color:#fff}.btn-orange{background:#ff9f00;color:#fff}.btn-dark{background:#0f172a;color:#fff}
-.panel{background:#fff;border-radius:14px;padding:18px;margin-top:14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:6px 0}
-.hide{display:none!important}.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.row img{width:60px;height:60px;object-fit:cover;border-radius:8px}
-.badge{display:inline-block;background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
-.star{font-size:30px;cursor:pointer;color:#e2e8f0}.star.on{color:#facc15}
-.opt{display:inline-block;padding:8px 14px;border:2px solid #e2e8f0;border-radius:20px;margin:4px 4px 4px 0;cursor:pointer;font-weight:700;font-size:13px}.opt.sel{border-color:#2874f0;background:#eef4ff;color:#2874f0}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}.modal-box{background:#fff;border-radius:16px;max-width:600px;width:100%;max-height:90vh;overflow:auto;padding:20px}
-.track{display:flex;justify-content:space-between;margin:14px 0}.track div{text-align:center;flex:1;font-size:12px}.track .dot{width:32px;height:32px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;margin:auto;font-size:16px}.track .dot.on{background:#22c55e;color:#fff}
-.preview{width:100%;height:200px;object-fit:cover;border-radius:10px;border:2px dashed #2874f0;display:none;margin:8px 0}
-.section-title{font-weight:900;font-size:15px;margin:14px 0 6px}
-@media(max-width:640px){.logo{font-size:26px}.hero h1{font-size:26px}}
+header{background:#2874f0;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:900;font-style:italic}.logo span{color:#ffe500;font-size:14px;display:block;font-style:normal;font-weight:600}
+.search-bar{flex:1;min-width:220px;max-width:520px;display:flex;background:#fff;border-radius:6px;overflow:hidden}
+.search-bar input{border:0;padding:11px;flex:1;outline:none}.search-bar button{background:#fff;border:0;padding:0 14px;cursor:pointer;font-size:16px}
+.top-links{display:flex;gap:14px;font-weight:600;font-size:14px;align-items:center;flex-wrap:wrap}.top-links button{background:#fff;color:#2874f0;border:0;padding:8px 16px;border-radius:4px;font-weight:800;cursor:pointer}.top-links span{cursor:pointer}
+.cat-bar{background:#fff;display:flex;gap:18px;overflow-x:auto;padding:12px 20px;font-weight:600;font-size:13px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cat-bar span{cursor:pointer}.cat-bar span.active{color:#2874f0;border-bottom:2px solid #2874f0}
+.wrap{max-width:1250px;margin:auto;padding:16px}
+.banner{background:#ffffff;color:#212121;border:1px solid #e0e0e0;border-radius:12px;padding:28px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.banner h1{font-size:30px;font-weight:800;color:#0f172a;letter-spacing:-0.5px;line-height:1.2}
+.banner p{color:#64748b;margin-top:8px;font-size:15px}
+.banner-badge{display:inline-block;background:#eef2ff;color:#2874f0;font-size:12px;font-weight:800;padding:6px 12px;border-radius:20px;margin-bottom:10px;letter-spacing:0.5px}
+.banner-stat{display:flex;gap:24px;margin-top:18px;flex-wrap:wrap}
+.banner-stat div b{font-size:20px;color:#0f172a;display:block}
+.banner-stat div span{font-size:12px;color:#64748b;font-weight:600}
+.banner-right{background:#f8fafc;border:1px solid #eef2ff;border-radius:12px;padding:18px 22px;text-align:center;min-width:180px}
+.banner-right b{font-size:28px;color:#2874f0;display:block}
+.banner-right span{font-size:12px;color:#64748b;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);position:relative}.card:hover{box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.card img{width:100%;height:190px;object-fit:cover}
+.heart-btn{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:#fff;border:0;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
+.heart-btn.active{color:#ff0000}
+.body{padding:14px}.body b{font-size:15px;line-height:1.3;display:block;min-height:38px}
+.muted{font-size:12px;color:#878787}.green{color:#388e3c;font-weight:700;font-size:13px}
+.price{font-size:19px;font-weight:800;margin-top:6px}.old{color:#878787;text-decoration:line-through;font-size:13px;margin-left:6px}.off{color:#388e3c;font-size:13px;font-weight:700;margin-left:6px}
+.btn{width:100%;padding:10px;border:0;border-radius:6px;font-weight:700;cursor:pointer;margin-top:8px}.btn-blue{background:#ff9f00;color:#fff}.btn-orange{background:#fb641b;color:#fff}.btn-outline{background:#fff;border:1px solid #ddd;color:#212121}.btn-green{background:#25D366;color:#fff}
+.btn-wish{background:#fff;border:1px solid #ddd;color:#212121}
+.btn-wish.active{background:#fff0f0;border:1px solid #ff0000;color:#ff0000}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;margin:6px 0;font-size:14px}
+.panel{background:#fff;border-radius:10px;padding:20px;margin-top:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee;align-items:center;flex-wrap:wrap}.cart-item img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.tab{padding:9px 18px;background:#fff;border:1px solid #ddd;border-radius:20px;font-weight:700;cursor:pointer}.tab.active{background:#2874f0;color:#fff;border-color:#2874f0}
+.hide{display:none}.success{background:#e6f4ea;color:#137333;padding:14px;border-radius:8px;font-weight:700}
+.order-card{border:1px solid #e0e0e0;border-radius:10px;padding:16px;margin-bottom:12px}
+.track{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.track span{background:#e8f0fe;color:#2874f0;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}.track span.done{background:#e6f4ea;color:#137333}
+.badge{background:#388e3c;color:#fff;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:700}
+.progress{height:10px;background:#e0e0e0;border-radius:20px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:#388e3c}
+.color-dot{width:28px;height:28px;border-radius:50%;display:inline-block;border:2px solid #ddd;cursor:pointer;margin:3px}.color-dot.sel{border:3px solid #2874f0;transform:scale(1.15)}
+.style-thumb{width:70px;height:70px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid #ddd;margin:3px}.style-thumb.sel{border:3px solid #2874f0}
+#previewImg{width:100%;max-height:220px;object-fit:cover;border-radius:10px;display:none;margin-top:8px}
+@media(max-width:640px){.banner h1{font-size:22px}}
 </style></head><body>
+<!-- LIVE DATE / TIME BAR - ADDED -->
 <div class="infobar"><div><span class="live-dot"></span> <b id="liveDay">Sunday</b> • <span id="liveDate">20 December</span> • Year: <b id="liveYear">2026</b></div><div>🕒 Live Time: <b id="liveTime">11:00:00 AM</b> • IST • Cuddalore, Tamil Nadu</div><div>Welcome to <b>Mathesh Mart™</b> 👋</div></div>
-<header><div class="logo">Mathesh Mart<sup>™</sup><span>Explore Plus + • 1000 Products • Unlimited</span></div><div class="search"><input id="searchBox" placeholder="Search 1000 products - iPhone, Rice, Shirt, Biryani..." oninput="renderProducts()"><span>🔍</span></div><div class="nav"><a onclick="showTab('home')">🏠 Home</a><a onclick="showTab('wishlist')">❤️ Wishlist (<span id="wishCount">0</span>)</a><a onclick="showTab('cart')">🛒 Cart (<span id="cartCount">0</span>)</a><a onclick="showTab('orders')">📦 Orders & Tracking</a><a onclick="showTab('history')">🧾 History (<span id="histCount">0</span>)</a><a onclick="showTab('add')">➕ Add Product</a></div></header>
-<div class="cats" id="cats"></div>
+<header><div class="logo">Mathesh Mart™<span>Explore Plus +</span></div><div class="search-bar"><input id="search" placeholder="Search for products, brands and more" oninput="render()"><button onclick="render()">🔍</button></div><div class="top-links"><span onclick="showTab('shop')">Home</span><span onclick="showTab('wishlistTab')">❤️ Wishlist (<b id="wishCount">0</b>)</span><span onclick="showTab('orders')">📦 Orders</span><span onclick="showTab('historyTab')">📜 History (<b id="historyCount">0</b>)</span><span onclick="showTab('admin')">➕ Add Product</span><button onclick="showTab('cart')">🛒 CART (<b id="cartCount">0</b>)</button></div></header>
+<div class="cat-bar"><span class="active" onclick="setCat('All',this)">All</span><span onclick="setCat('Mobiles',this)">Mobiles</span><span onclick="setCat('Electronics',this)">Electronics</span><span onclick="setCat('Fashion',this)">Fashion</span><span onclick="setCat('Grocery',this)">Grocery</span><span onclick="setCat('Sweets',this)">Sweets</span><span onclick="setCat('Home',this)">Home</span></div>
 <div class="wrap">
-<div id="home">
-<div class="hero"><span class="badge">★ TRUSTED • 1000 PRODUCTS • PROFESSIONAL</span><h1>1000 Quality Products.<br>Best Prices. Fast Delivery.</h1><p>Phones, Electronics, Foods, Grocery, Fashion & Home - All Verified. Customer Rating + Review. Live Order Tracking. Cash on Delivery.</p><div class="stats"><div><b id="totalProducts">1000</b><span>PRODUCTS LIVE</span></div><div><b>4.7 ★</b><span>AVG RATING</span></div><div><b>Free</b><span>DELIVERY</span></div><div><b>Live</b><span>TRACKING</span></div><div><b id="heroDate">Sunday, 20 December</b><span>TODAY • <span id="heroTime">11:00 AM</span></span></div></div></div>
-<div class="toolbar"><select id="sortBox" onchange="renderProducts()"><option value="pop">Sort: Popular</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="rating">Top Rated</option></select><select id="priceBox" onchange="renderProducts()"><option value="all">All Prices</option><option value="0-500">Under ₹500</option><option value="500-2000">₹500 - ₹2,000</option><option value="2000-10000">₹2,000 - ₹10,000</option><option value="10000-999999">Above ₹10,000</option></select></div>
-<p style="color:#64748b;font-size:13px">Showing <b id="showCount">0</b> Products • Click Any Product Photo to Open Rating + Reviews • Total <b>1000</b> Products</p>
-<div class="grid" id="productGrid" style="margin-top:12px"></div>
-<button class="btn btn-blue" style="width:100%;margin-top:14px;padding:14px" onclick="loadMore()">⬇️ Load More Products - Show Next 100</button>
-<div class="panel"><h3>Why Mathesh Mart™?</h3><p style="color:#64748b;margin-top:8px">✔ 1000 Products &nbsp; ✔ Customer Rating & Reviews &nbsp; ✔ Gallery Photo Upload &nbsp; ✔ Colour + Size Options &nbsp; ✔ Live Order Tracking &nbsp; ✔ Cash on Delivery</p></div>
+<div id="shop"><div class="banner"><div><span class="banner-badge">TRUSTED ONLINE STORE • CUDDALORE</span><h1>Quality Products.<br>Best Prices. Fast Delivery.</h1><p>Verified Products Across Mobiles, Electronics, Fashion, Grocery, Sweets & Home. Every Product Name Matches Its Photo.</p><div class="banner-stat"><div><b id="liveCount">600+</b><span>PRODUCTS IN STOCK</span></div><div><b>4.7 ★</b><span>AVG. RATING</span></div><div><b>Free</b><span>DELIVERY</span></div><div><b>7 Days</b><span>EASY RETURN</span></div></div><p style="margin-top:12px;font-size:13px;color:#64748b">📅 Today: <b id="heroDate">Sunday, 20 December</b> • 🕒 <b id="heroTime">11:00 AM</b> • 📍 Cuddalore, Tamil Nadu • © <span id="heroYear">2026</span> Mathesh Mart™</p></div><div class="banner-right"><span>SHOP SUPPORT</span><b>+91 8089088571</b><span>WhatsApp & Call<br>9 AM - 9 PM • All Days</span><br><br><span style="background:#e6f4ea;color:#137333;padding:6px 12px;border-radius:20px;font-weight:700;font-size:12px">● Live Store - Open Now</span></div></div>
+<div class="tabs"><button class="tab active" onclick="setSort('popular',this)">Popular</button><button class="tab" onclick="setSort('low',this)">Price: Low to High</button><button class="tab" onclick="setSort('high',this)">Price: High to Low</button><button class="tab" onclick="setSort('rating',this)">Top Rated</button></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><select id="priceFilter" onchange="render()" style="max-width:220px"><option value="">All Prices</option><option value="500">Under Rs. 500</option><option value="5000">Under Rs. 5000</option><option value="20000">Under Rs. 20000</option></select><select id="ratingFilter" onchange="render()" style="max-width:220px"><option value="">All Ratings</option><option value="4.5">4.5 Star & Above</option><option value="4">4 Star & Above</option></select></div>
+<div class="grid" id="grid"></div><div style="text-align:center;margin-top:18px"><button class="btn btn-blue" style="max-width:300px" id="loadMoreBtn" onclick="loadMore()">Load More Products - Unlimited</button><p id="loadInfo" style="color:#666;font-size:13px;margin-top:8px"></p></div></div>
+
+<div id="cart" class="hide"><div class="panel"><h2>Shopping Cart - Current Order Only</h2><p style="color:#666;font-size:14px">This cart shows only the products you are buying now. Previous ordered products will never appear here again.</p><div id="cartItems"></div><button class="btn btn-outline" style="max-width:200px" onclick="clearCart()">Clear Cart</button><div style="margin-top:16px"><h3>Delivery Details - Customer Information</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="cName" placeholder="Full Name *"><input id="cPhone" placeholder="Customer WhatsApp Number * - 10 Digits"><input id="cEmail" placeholder="Email Address *"><input id="cPincode" placeholder="Pincode *"></div><textarea id="cAddr" placeholder="Full Delivery Address *" rows="3"></textarea><select id="payMode"><option>Cash on Delivery (COD)</option><option>UPI - GPay / PhonePe / Paytm</option><option>Card - Credit / Debit</option><option>Net Banking</option></select><p>Total Payable: <b id="payTotal" style="font-size:20px;color:#388e3c">Rs. 0</b> | Delivery: <b style="color:#388e3c">FREE</b></p><button class="btn btn-orange" onclick="checkout()">PLACE ORDER</button><button class="btn btn-green" onclick="sendWhatsAppToCustomer()">Send Order to Customer WhatsApp</button><button class="btn btn-blue" onclick="sendWhatsAppToShop()">Send Order to Shop WhatsApp (8089088571)</button><div id="orderMsg"></div></div></div></div>
+<div id="orders" class="hide"><div class="panel"><h2>My Orders - Live Order Tracking</h2><p style="color:#666;font-size:14px">Orders are permanently saved here. Cart is separate - Cart will always be empty after order is placed.</p><div id="orderList" style="margin-top:14px"></div></div></div>
+<div id="historyTab" class="hide"><div class="panel"><h2>Sales History - Database - Never Deleted</h2><p style="color:#666;font-size:14px">All shipped / sold products are saved here permanently for records and accounts.</p><div id="historyList" style="margin-top:14px"></div></div></div>
+<div id="wishlistTab" class="hide"><div class="panel"><h2>My Wishlist</h2><div id="wishList"></div></div></div>
+
+<div id="admin" class="hide"><div class="panel"><h2>Add New Product - Seller Panel</h2><p style="color:#666;font-size:14px">Enter the correct product name and upload its real photo from your gallery. The name and photo will always match. You can add unlimited products.</p>
+<input id="nName" placeholder="Product Name - Example: Nike Air Zoom Shoes - Black">
+<select id="nCat" onchange="updateStylePicker()"><option>Fashion</option><option>Mobiles</option><option>Electronics</option><option>Grocery</option><option>Sweets</option><option>Home</option></select>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="nPrice" type="number" placeholder="Selling Price - Rs."><input id="nOld" type="number" placeholder="Original Price - Rs."></div>
+<label style="font-weight:700;font-size:14px">1. Upload Real Photo from Gallery (Recommended):</label>
+<input type="file" id="nFile" accept="image/*" onchange="previewFile(this)">
+<img id="previewImg"><p id="fileNote" style="font-size:13px;color:#388e3c;font-weight:700"></p>
+<label style="font-weight:700;font-size:14px">2. Or Select Colour:</label><div id="colorPicker"></div>
+<label style="font-weight:700;font-size:14px">3. Or Select Style Photo:</label><div id="stylePicker"></div>
+<label style="font-weight:700;font-size:14px">4. Or Paste Image URL (Optional):</label><input id="nImg" placeholder="https://...">
+<input id="nRating" type="number" step="0.1" placeholder="Rating - Example: 4.5">
+<button class="btn btn-blue" onclick="addProduct()">Add Product To Store</button><p id="adminMsg" style="color:green;font-weight:700;margin-top:10px"></p><button class="btn btn-outline" onclick="resetProducts()">Reset To Default Products</button></div></div>
 </div>
-<div id="cart" class="hide"><div class="panel"><h2>🛒 Your Cart</h2><div id="cartList"></div><h3 style="margin-top:12px">Total: ₹<span id="cartTotal">0</span> • Delivery: FREE</h3></div><div class="panel"><h2>👤 Customer Details - Required for Delivery</h2><p style="color:#64748b">Fill All Details - Without This Order Will Not Place!</p><input id="custName" placeholder="Full Name * - Example: Mathesh"><input id="custPhone" placeholder="Phone Number * - Example: 9876543210" type="tel"><input id="custEmail" placeholder="Email Address * - Example: mathesh@gmail.com" type="email"><textarea id="custAddr" placeholder="Full Delivery Address * - House No, Street, Area, Cuddalore, Tamil Nadu - Pincode" rows="3"></textarea><select id="payMethod"><option>Cash on Delivery</option><option>UPI Payment</option><option>Card Payment</option></select><button class="btn btn-green" style="width:100%;margin-top:10px" onclick="checkout()">✅ Place Order - Confirm Delivery</button></div></div>
-<div id="wishlist" class="hide"><div class="panel"><h2>❤️ Your Wishlist</h2><div id="wishList"></div></div></div>
-<div id="orders" class="hide"><div class="panel"><h2>📦 Your Orders & Live Tracking</h2><p style="color:#64748b">Live Tracking Updates Automatically. Delivery Partner is on the Way!</p><div id="orderList"></div></div></div>
-<div id="history" class="hide"><div class="panel"><h2>🧾 Order History</h2><div id="historyList"></div></div></div>
-<div id="add" class="hide">
-<div class="panel"><h2>➕ Add Your Own Product - Unlimited!</h2><p style="color:#64748b">Step 1: Product Info • Step 2: Gallery Photo • Step 3: Colour + Size Options • Step 4: Add to Store</p>
-<div class="section-title">1. Product Information</div>
-<input id="newName" placeholder="Product Name * - Example: iPhone 16, Cotton Shirt...">
-<input id="newPrice" type="number" placeholder="Selling Price ₹ *"><input id="newOld" type="number" placeholder="Old Price ₹ (Optional)">
-<select id="newCat" onchange="updateAddOptions()"><option>Phones</option><option>Electronics</option><option>Foods</option><option>Grocery</option><option>Fashion</option><option>Home</option></select>
-<div class="section-title">2. Product Photo - From Your Gallery (Direct Upload) - IMPORTANT</div>
-<p style="font-size:13px;color:#64748b">Click Choose File → Select Photo From Your Gallery → Preview Will Show Below. Each Product Will Show Its Own Photo - Not Same Photo!</p>
-<input type="file" id="newImgFile" accept="image/*" onchange="previewNewImg(event)">
-<img id="newImgPreview" class="preview" alt="Your Product Photo Preview">
-<input id="newImg" placeholder="OR Paste Image URL (Optional - Only if you don't upload photo)">
-<div class="section-title">3. Available Colours - Click to Select Multiple</div>
-<div id="colorOptions"></div>
-<div class="section-title">4. Available Sizes / Variants - Click to Select Multiple</div>
-<p style="font-size:13px;color:#64748b">Shirt: S / M / L / XL / XXL • Phone: 128GB / 256GB / 512GB • Grocery: 500g / 1kg / 5kg • All Products Have Options!</p>
-<div id="sizeOptions"></div>
-<div class="section-title">5. Product Description</div>
-<textarea id="newDesc" placeholder="Product Details - Material, Features, Warranty, Colour, Size..." rows="2"></textarea>
-<button class="btn btn-blue" style="width:100%;margin-top:10px" onclick="addProduct()">➕ Add Product To Store - Now Live!</button>
-</div>
-<div class="panel"><h3>Your Added Products (<span id="myCount">0</span>) - With Your Own Photos</h3><div id="myList"></div></div>
-</div>
-<footer style="text-align:center;color:#94a3b8;font-size:13px;padding:20px">© <span id="footerYear">2026</span> Mathesh Mart™ • 1000+ Products • All Rights Reserved • Cuddalore, Tamil Nadu • <span id="footerDate"></span></footer>
-</div>
-<div id="modal" class="modal hide"><div class="modal-box" id="modalBox"></div></div>
+<footer style="text-align:center;color:#94a3b8;font-size:13px;padding:20px">© <span id="footerYear">2026</span> Mathesh Mart™ • All Rights Reserved • Cuddalore, Tamil Nadu • <span id="footerDate"></span></footer>
+
 <script>
-function updateDateTime(){let now=new Date();let days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];let months=['January','February','March','April','May','June','July','August','September','October','November','December'];let dayName=days[now.getDay()];let dateStr=now.getDate()+' '+months[now.getMonth()];let timeStr=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});document.getElementById('liveDay').innerText=dayName;document.getElementById('liveDate').innerText=dateStr;document.getElementById('liveYear').innerText=now.getFullYear();document.getElementById('liveTime').innerText=timeStr;document.getElementById('heroDate').innerText=dayName+', '+dateStr;document.getElementById('heroTime').innerText=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true});document.getElementById('footerYear').innerText=now.getFullYear();document.getElementById('footerDate').innerText=dayName+', '+dateStr+' • '+timeStr;}
+// LIVE DATE / TIME / DAY / YEAR - ADDED - ONLY THIS FUNCTION
+function updateDateTime(){let now=new Date();let days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];let months=['January','February','March','April','May','June','July','August','September','October','November','December'];let dayName=days[now.getDay()];let dateStr=now.getDate()+' '+months[now.getMonth()];let timeStr=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});document.getElementById('liveDay').innerText=dayName;document.getElementById('liveDate').innerText=dateStr;document.getElementById('liveYear').innerText=now.getFullYear();document.getElementById('liveTime').innerText=timeStr;document.getElementById('heroDate').innerText=dayName+', '+dateStr;document.getElementById('heroTime').innerText=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true});document.getElementById('heroYear').innerText=now.getFullYear();document.getElementById('footerYear').innerText=now.getFullYear();document.getElementById('footerDate').innerText=dayName+', '+dateStr+' • '+timeStr;}
 setInterval(updateDateTime,1000);updateDateTime();
-let CATS=['All','Phones','Electronics','Foods','Grocery','Fashion','Home'];let curCat='All';let showLimit=100;
-let IMG={phone:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500',phone2:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500',phone3:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500',head:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',watch:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500',laptop:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500',shirt:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500',saree:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500',shoes:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500',rice:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500',veg:'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500',milk:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500',food:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500',sweet:'https://images.unsplash.com/photo-1589119908995-c6837fa14848?w=500',home:'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500',lamp:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500'};
-let BASE=[['iPhone 15','Phones',69999,'phone2'],['Samsung Galaxy S24','Phones',59999,'phone3'],['OnePlus 12','Phones',54999,'phone'],['Redmi Note 13 Pro','Phones',22999,'phone3'],['Vivo V30','Phones',29999,'phone'],['Oppo Reno 11','Phones',27999,'phone'],['Pixel 8','Phones',54999,'phone2'],['Realme 12 Pro','Phones',23999,'phone'],['Sony Wireless Headphones','Electronics',2999,'head'],['Boat Smart Watch','Electronics',1999,'watch'],['HP Laptop 15','Electronics',45990,'laptop'],['JBL Bluetooth Speaker','Electronics',3499,'head'],['Canon DSLR Camera','Electronics',42990,'laptop'],['Samsung 55 inch Smart TV','Electronics',39999,'laptop'],['Philips Mixer Grinder','Electronics',3499,'lamp'],['Logitech Wireless Mouse','Electronics',799,'head'],['Chicken Biryani','Foods',249,'food'],['Mutton Biryani','Foods',349,'food'],['Chicken Fried Rice','Foods',189,'food'],['Margherita Pizza','Foods',299,'food'],['Chicken Burger','Foods',149,'food'],['Gulab Jamun','Foods',199,'sweet'],['Laddu Tirupati Style','Foods',249,'sweet'],['Masala Dosa','Foods',89,'food'],['Basmati Rice','Grocery',449,'rice'],['Fresh Vegetables Combo','Grocery',299,'veg'],['Milk Fresh','Grocery',58,'milk'],['Toor Dal','Grocery',179,'rice'],['Sunflower Oil','Grocery',149,'milk'],['Tea Powder','Grocery',149,'rice'],['Eggs 12 Pcs','Grocery',89,'food'],['Sugar','Grocery',45,'rice'],['Men Casual Shirt','Fashion',799,'shirt'],['Women Saree Silk','Fashion',1499,'saree'],['Running Shoes','Fashion',1299,'shoes'],['Women Kurti','Fashion',699,'saree'],['Men Jeans','Fashion',999,'shirt'],['Sneakers White','Fashion',1499,'shoes'],['Handbag Women','Fashion',899,'saree'],['Watch Men Analog','Fashion',1299,'watch'],['Bed Sheet Cotton','Home',899,'home'],['LED Table Lamp','Home',699,'lamp'],['Dinner Set 24 Pcs','Home',1999,'home'],['Pressure Cooker 5 Litre','Home',1299,'lamp'],['Water Bottle Steel','Home',399,'home'],['Curtains Pack of 2','Home',799,'home'],['Wall Clock Modern','Home',599,'lamp'],['Storage Box Large','Home',499,'home']];
-let VARIANTS={Phones:['128GB Blue','128GB Black','256GB Blue','256GB Black','512GB Titanium','128GB White','256GB White','256GB Green'],Electronics:['Black','White','Pro Model','Plus Model','2024 Model','2025 Model','With Warranty','Combo Pack'],Foods:['Small Pack','Full Plate','Family Pack','Double Pack','With Raita','Spicy','Less Spicy','Party Pack'],Grocery:['1kg Pack','2kg Pack','5kg Pack','10kg Pack','500g Pack','250g Pack','Family Pack','Combo Pack'],Fashion:['Size S','Size M','Size L','Size XL','Size XXL','Black Colour','Blue Colour','Red Colour'],Home:['Small','Medium','Large','King Size','Pack of 2','Pack of 4','Premium','Classic']};
-function build1000(){let out=[];let id=1;for(let v=0;v<20;v++){for(let b=0;b<BASE.length;b++){let base=BASE[b];let cat=base[1];let vars=VARIANTS[cat];let varName=vars[v%vars.length];let price=base[2]+(v*37)%500;let old=Math.round(price*1.35);let rating=(4.3+((v+b)%7)*0.08).toFixed(1);out.push({id:id++,name:base[0]+' - '+varName,cat:cat,price:price,old:old,rating:rating,img:IMG[base[3]],colors:['Black','Blue','White'],sizes:['S','M','L','XL'],desc:'Premium Quality '+base[0]+' - Verified by Mathesh Mart™. Best Price in Cuddalore. 7 Days Easy Return.'});}}return out.slice(0,1000);}
-let MY_PRODUCTS=JSON.parse(localStorage.getItem('mart_my')||'[]');
-let PRODUCTS=[...MY_PRODUCTS,...build1000()];
-let REVIEWS=JSON.parse(localStorage.getItem('mart_reviews')||'{}');
-let cart=JSON.parse(localStorage.getItem('mart_cart')||'[]');let wish=JSON.parse(localStorage.getItem('mart_wish')||'[]');let orders=JSON.parse(localStorage.getItem('mart_orders')||'[]');
-let selColor='Black', selSize='M', newImgData='', tempRating=5;
-function save(){localStorage.setItem('mart_cart',JSON.stringify(cart));localStorage.setItem('mart_wish',JSON.stringify(wish));localStorage.setItem('mart_orders',JSON.stringify(orders));localStorage.setItem('mart_my',JSON.stringify(MY_PRODUCTS));localStorage.setItem('mart_reviews',JSON.stringify(REVIEWS));updateCounts();}
-function updateCounts(){document.getElementById('cartCount').innerText=cart.length;document.getElementById('wishCount').innerText=wish.length;document.getElementById('histCount').innerText=orders.length;document.getElementById('totalProducts').innerText=PRODUCTS.length;}
-function showTab(id){['home','cart','wishlist','orders','history','add'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');renderAll();window.scrollTo({top:0,behavior:'smooth'});}
-function renderCats(){document.getElementById('cats').innerHTML=CATS.map(c=>`<span class="${c===curCat?'active':''}" onclick="setCat('${c}')">${c} (${c==='All'?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===c).length})</span>`).join('');}
-function setCat(c){curCat=c;showLimit=100;renderCats();renderProducts();}
-function loadMore(){showLimit+=100;renderProducts();}
-function avgRating(p){let r=REVIEWS[p.id];if(!r||!r.length)return parseFloat(p.rating);let avg=r.reduce((s,x)=>s+x.star,0)/r.length;return avg.toFixed(1);}
-function starsHTML(r){let s='';for(let i=1;i<=5;i++)s+=i<=Math.round(r)?'⭐':'☆';return s;}
-function renderProducts(){let q=(document.getElementById('searchBox').value||'').toLowerCase();let sort=document.getElementById('sortBox').value;let pr=document.getElementById('priceBox').value;let f=PRODUCTS.filter(p=>(curCat==='All'||p.cat===curCat)&&(p.name+p.cat).toLowerCase().includes(q));if(pr!=='all'){let [a,b]=pr.split('-').map(Number);f=f.filter(p=>p.price>=a&&p.price<=b);}if(sort==='low')f=[...f].sort((a,b)=>a.price-b.price);if(sort==='high')f=[...f].sort((a,b)=>b.price-a.price);if(sort==='rating')f=[...f].sort((a,b)=>parseFloat(avgRating(b))-parseFloat(avgRating(a)));document.getElementById('showCount').innerText=Math.min(showLimit,f.length)+' / '+f.length;let show=f.slice(0,showLimit);document.getElementById('productGrid').innerHTML=show.map(p=>{let off=Math.round((1-p.price/p.old)*100);let rc=(REVIEWS[p.id]||[]).length;return `<div class="card"><div onclick="openProduct(${p.id})"><img src="${p.img}" loading="lazy" onerror="this.onerror=null;this.src='${IMG.watch}'"><div><b>${p.name}</b><span>${p.cat} • ${starsHTML(avgRating(p))} ${avgRating(p)} (${rc} Reviews) • Click for Reviews</span><div style="margin:6px 0"><span class="price">₹${p.price.toLocaleString('en-IN')}</span> <span class="old">₹${p.old.toLocaleString('en-IN')}</span> <span class="off">${off}% off</span></div></div></div><div style="display:flex;gap:6px;padding-top:0"><button class="btn btn-orange" style="flex:1" onclick="addToCart(${p.id})">🛒 ADD</button><button class="btn btn-green" onclick="buyNow(${p.id})">⚡ BUY</button><button class="btn btn-dark" onclick="toggleWish(${p.id})">${wish.includes(p.id)?'❤️':'🤍'}</button></div></div>`}).join('')||'<p style="color:#64748b">No Products Found.</p>';}
-function openProduct(id){let p=PRODUCTS.find(x=>x.id===id);if(!p)return;let revs=REVIEWS[id]||[];let off=Math.round((1-p.price/p.old)*100);
-document.getElementById('modal').classList.remove('hide');
-document.getElementById('modalBox').innerHTML=`<button class="btn btn-dark" style="float:right" onclick="closeModal()">✕ Close</button><img src="${p.img}" style="width:100%;height:260px;object-fit:cover;border-radius:12px"><h2 style="margin-top:12px">${p.name}</h2><p style="color:#64748b">${p.cat} • ${starsHTML(avgRating(p))} ${avgRating(p)} • ${revs.length} Customer Reviews</p><p style="margin:8px 0">${p.desc||''}</p><div><span class="price" style="font-size:26px">₹${p.price.toLocaleString('en-IN')}</span> <span class="old">₹${p.old.toLocaleString('en-IN')}</span> <span class="off">${off}% OFF • Free Delivery</span></div><p style="font-weight:800;margin-top:12px">🎨 Select Colour:</p><div>${(p.colors||['Black','Blue','White','Red']).map(c=>`<span class="opt ${selColor===c?'sel':''}" onclick="selColor='${c}';openProduct(${id})">${c}</span>`).join('')}</div><p style="font-weight:800;margin-top:10px">📏 Select Size / Variant:</p><div>${(p.sizes||['S','M','L','XL']).map(s=>`<span class="opt ${selSize===s?'sel':''}" onclick="selSize='${s}';openProduct(${id})">${s}</span>`).join('')}</div><p style="font-size:13px;color:#64748b">Selected: Colour - ${selColor} • Size - ${selSize}</p><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-orange" style="flex:1" onclick="addToCart(${id});closeModal()">🛒 ADD TO CART</button><button class="btn btn-green" style="flex:1" onclick="buyNow(${id});closeModal()">⚡ BUY NOW</button></div><hr style="margin:16px 0"><h3>⭐ Customer Rating & Reviews (${revs.length}) - You Can Rate Here!</h3><p style="font-size:13px;color:#64748b">Click Stars Below to Give Rating, Then Write Review & Submit!</p><div style="margin:10px 0">${[1,2,3,4,5].map(i=>`<span class="star ${i<=tempRating?'on':''}" onclick="tempRating=${i};openProduct(${id})">★</span>`).join('')} <b>${tempRating} / 5 Stars Selected</b></div><input id="revName" placeholder="Your Name * - Example: Mathesh"><textarea id="revText" placeholder="Write Your Review - Quality, Delivery, Price..." rows="2"></textarea><button class="btn btn-blue" style="width:100%" onclick="submitReview(${id})">⭐ Submit Rating & Review</button><div style="margin-top:14px">${revs.length?revs.map(r=>`<div style="padding:10px;border-bottom:1px solid #eee"><b>${r.name}</b> - ${starsHTML(r.star)} ${r.star}/5<br><span style="color:#475569;font-size:14px">${r.text}</span><br><span style="font-size:12px;color:#94a3b8">${r.date}</span></div>`).join(''):'<p style="color:#64748b">No Reviews Yet. Be the First to Review This Product!</p>'}</div>`;
+const SHOP_WHATSAPP = "918089088571";
+const BASE = [
+{id:'M001',name:'Apple iPhone 15 (128GB, Blue)',price:69999,old:79999,cat:'Mobiles',rating:4.8,reviews:12450,img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600',color:'Blue'},
+{id:'M002',name:'Samsung Galaxy S24 5G (Black)',price:62999,old:72999,cat:'Mobiles',rating:4.6,reviews:8900,img:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600',color:'Black'},
+{id:'M003',name:'OnePlus 12 (Silky Black)',price:59999,old:64999,cat:'Mobiles',rating:4.5,reviews:5600,img:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600',color:'Black'},
+{id:'M004',name:'Google Pixel 8 Pro',price:74999,old:84999,cat:'Mobiles',rating:4.7,reviews:4300,img:'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600',color:'White'},
+{id:'M005',name:'Redmi Note 13 Pro 5G',price:24999,old:29999,cat:'Mobiles',rating:4.4,reviews:11200,img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600',color:'Blue'},
+{id:'M006',name:'Vivo V30 Pro - Camera Phone',price:33999,old:39999,cat:'Mobiles',rating:4.5,reviews:3200,img:'https://images.unsplash.com/photo-1592286927505-1def25115558?w=600',color:'Black'},
+{id:'M007',name:'Realme 12 Pro Plus',price:27999,old:32999,cat:'Mobiles',rating:4.3,reviews:6700,img:'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=600',color:'Blue'},
+{id:'M008',name:'Oppo Reno 11 5G',price:29999,old:34999,cat:'Mobiles',rating:4.4,reviews:2100,img:'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600',color:'Grey'},
+{id:'M009',name:'Motorola Edge 40',price:22999,old:27999,cat:'Mobiles',rating:4.3,reviews:1800,img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600',color:'Black'},
+{id:'M010',name:'Nokia G42 5G',price:12999,old:15999,cat:'Mobiles',rating:4.2,reviews:1500,img:'https://images.unsplash.com/photo-1567581935884-3349723552ca?w=600',color:'Purple'},
+{id:'E001',name:'Sony WH-1000XM5 Wireless Headphones - Black',price:24990,old:34990,cat:'Electronics',rating:4.8,reviews:12400,img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600',color:'Black'},
+{id:'E002',name:'Apple MacBook Air M2 - 13 inch Laptop',price:94990,old:99900,cat:'Electronics',rating:4.9,reviews:3400,img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600',color:'Silver'},
+{id:'E003',name:'Apple Watch Series 9 - GPS - Black',price:39900,old:44900,cat:'Electronics',rating:4.7,reviews:9800,img:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600',color:'Black'},
+{id:'E004',name:'JBL Flip 6 Bluetooth Speaker - Black',price:8999,old:12999,cat:'Electronics',rating:4.6,reviews:7600,img:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600',color:'Black'},
+{id:'E005',name:'Canon EOS 1500D DSLR Camera',price:42999,old:49999,cat:'Electronics',rating:4.8,reviews:2100,img:'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600',color:'Black'},
+{id:'E006',name:'Apple AirPods Pro (2nd Gen) - White',price:18999,old:24900,cat:'Electronics',rating:4.8,reviews:21000,img:'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600',color:'White'},
+{id:'E007',name:'Samsung 43 inch 4K Smart TV',price:27999,old:39999,cat:'Electronics',rating:4.5,reviews:8900,img:'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600',color:'Black'},
+{id:'E008',name:'Apple iPad 10th Gen - 10.9 inch Tablet',price:35900,old:39900,cat:'Electronics',rating:4.7,reviews:4500,img:'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600',color:'Blue'},
+{id:'E009',name:'Mi 20000mAh Power Bank - Fast Charging',price:1999,old:2999,cat:'Electronics',rating:4.6,reviews:21000,img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600',color:'White'},
+{id:'E010',name:'Sony WF-1000XM5 Wireless Earbuds',price:19990,old:29990,cat:'Electronics',rating:4.7,reviews:6700,img:'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600',color:'Black'},
+{id:'F001',name:'Nike Dri-FIT Men T-Shirt - White',price:1295,old:1995,cat:'Fashion',rating:4.5,reviews:21000,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600',color:'White'},
+{id:'F002',name:'Peter England Formal Shirt - White',price:1499,old:2499,cat:'Fashion',rating:4.4,reviews:7600,img:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600',color:'White'},
+{id:'F003',name:'Levis 511 Slim Fit Jeans - Blue',price:2199,old:3299,cat:'Fashion',rating:4.6,reviews:15400,img:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=600',color:'Blue'},
+{id:'F004',name:'FabIndia Cotton Saree - Red',price:2499,old:3999,cat:'Fashion',rating:4.6,reviews:8900,img:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600',color:'Red'},
+{id:'F005',name:'Biba Women Kurti Set - Pink',price:1799,old:2999,cat:'Fashion',rating:4.5,reviews:9800,img:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600',color:'Pink'},
+{id:'F006',name:'Nike Air Zoom Running Shoes - Black',price:3995,old:5995,cat:'Fashion',rating:4.7,reviews:18700,img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600',color:'Red'},
+{id:'F007',name:'Levis Denim Jacket - Blue',price:2999,old:4999,cat:'Fashion',rating:4.4,reviews:4200,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600',color:'Blue'},
+{id:'F008',name:'H&M Hoodie - Black',price:1499,old:2499,cat:'Fashion',rating:4.5,reviews:6700,img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600',color:'Black'},
+{id:'F009',name:'Hidesign Leather Handbag - Brown',price:3495,old:5995,cat:'Fashion',rating:4.6,reviews:5400,img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600',color:'Brown'},
+{id:'F010',name:'Raymond Blazer - Navy Blue',price:4999,old:7999,cat:'Fashion',rating:4.6,reviews:2100,img:'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600',color:'Blue'},
+{id:'G001',name:'India Gate Basmati Rice - 5kg',price:549,old:699,cat:'Grocery',rating:4.8,reviews:9800,img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600',color:'White'},
+{id:'G002',name:'Amul Fresh Milk - 1 Litre',price:56,old:65,cat:'Grocery',rating:4.9,reviews:12000,img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600',color:'White'},
+{id:'G003',name:'Fortune Sunflower Oil - 1 Litre',price:145,old:180,cat:'Grocery',rating:4.7,reviews:8900,img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600',color:'Yellow'},
+{id:'G004',name:'Bru Instant Coffee Powder - 500g',price:299,old:349,cat:'Grocery',rating:4.8,reviews:7600,img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600',color:'Brown'},
+{id:'G005',name:'Fresh Vegetables Combo - 5kg',price:299,old:450,cat:'Grocery',rating:4.6,reviews:9800,img:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600',color:'Green'},
+{id:'G006',name:'Tata Tea Gold - 250g',price:285,old:340,cat:'Grocery',rating:4.8,reviews:8900,img:'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600',color:'Brown'},
+{id:'G007',name:'Aashirvaad Sugar - 2kg',price:98,old:120,cat:'Grocery',rating:4.7,reviews:6700,img:'https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=600',color:'White'},
+{id:'G008',name:'Aashirvaad Atta Wheat Flour - 5kg',price:289,old:349,cat:'Grocery',rating:4.5,reviews:4300,img:'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=600',color:'Brown'},
+{id:'G009',name:'Happilo Dry Fruits Mix - 500g',price:499,old:799,cat:'Grocery',rating:4.8,reviews:5600,img:'https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?w=600',color:'Brown'},
+{id:'G010',name:'Tata Toor Dal - 1kg',price:189,old:230,cat:'Grocery',rating:4.6,reviews:5400,img:'https://images.unsplash.com/photo-1585998791720-8c1d9e5e0c0a?w=600',color:'Yellow'},
+{id:'S001',name:'Haldirams Gulab Jamun - 1kg Box',price:280,old:350,cat:'Sweets',rating:4.9,reviews:7600,img:'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600',color:'Brown'},
+{id:'S002',name:'Sri Krishna Mysore Pak - 500g',price:220,old:280,cat:'Sweets',rating:4.8,reviews:5400,img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600',color:'Yellow'},
+{id:'S003',name:'Tirupati Laddu - 1kg - Special',price:320,old:400,cat:'Sweets',rating:4.9,reviews:8900,img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600',color:'Orange'},
+{id:'S004',name:'Bengali Rasgulla - 1kg',price:240,old:300,cat:'Sweets',rating:4.7,reviews:4300,img:'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=600',color:'White'},
+{id:'S005',name:'Cadbury Celebration Chocolate Box - 24 Pcs',price:599,old:899,cat:'Sweets',rating:4.8,reviews:8900,img:'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=600',color:'Brown'},
+{id:'S006',name:'Crispy Jalebi - 500g',price:180,old:240,cat:'Sweets',rating:4.6,reviews:3200,img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600',color:'Orange'},
+{id:'S007',name:'Kaju Katli - Premium - 500g',price:450,old:550,cat:'Sweets',rating:4.9,reviews:6700,img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600',color:'White'},
+{id:'S008',name:'Wheat Halwa - 500g',price:160,old:200,cat:'Sweets',rating:4.5,reviews:2100,img:'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=600',color:'Brown'},
+{id:'S009',name:'Rasmalai - 500g - 8 Pcs',price:280,old:350,cat:'Sweets',rating:4.8,reviews:4500,img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600',color:'White'},
+{id:'S010',name:'Badam Halwa - 500g',price:320,old:400,cat:'Sweets',rating:4.7,reviews:3400,img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600',color:'Brown'},
+{id:'H001',name:'Portico Cotton Bed Sheet - King Size - White',price:999,old:1999,cat:'Home',rating:4.5,reviews:6700,img:'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600',color:'White'},
+{id:'H002',name:'Urban Ladder 3 Seater Sofa - Grey',price:24999,old:39999,cat:'Home',rating:4.6,reviews:1200,img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600',color:'Grey'},
+{id:'H003',name:'Wooden Study Table - Brown',price:3999,old:5999,cat:'Home',rating:4.4,reviews:2300,img:'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=600',color:'Brown'},
+{id:'H004',name:'Philips LED Wall Light - Warm White',price:699,old:1299,cat:'Home',rating:4.5,reviews:3400,img:'https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=600',color:'White'},
+{id:'H005',name:'Curtains Set - 2 Pcs - Beige',price:899,old:1599,cat:'Home',rating:4.4,reviews:4500,img:'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600',color:'Beige'},
+{id:'H006',name:'La Opala Dinner Set - 24 Pcs - White',price:2999,old:4999,cat:'Home',rating:4.7,reviews:5600,img:'https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=600',color:'White'},
+{id:'H007',name:'Ajanta Wall Clock - Modern - Black',price:499,old:899,cat:'Home',rating:4.5,reviews:3200,img:'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=600',color:'Black'},
+{id:'H008',name:'Ceramic Plant Pot Set - 3 Pcs',price:449,old:899,cat:'Home',rating:4.6,reviews:2100,img:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600',color:'White'},
+{id:'H009',name:'Wakefit Cushion Covers - Set of 5',price:699,old:1299,cat:'Home',rating:4.5,reviews:3400,img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600',color:'Blue'},
+{id:'H010',name:'Nilkamal Plastic Chair - Brown',price:1299,old:1999,cat:'Home',rating:4.4,reviews:2800,img:'https://images.unsplash.com/photo-1503602642458-232111445657?w=600',color:'Brown'}
+];
+function buildUnlimited(){
+  let out=[]; let packs=['',' - Pack of 2',' - Pack of 3',' - Combo Offer',' - Family Pack',' - Value Pack',' - Premium Pack',' - Special Edition',' - Best Seller Pack',' - New Stock'];
+  for(let v=0;v<10;v++){
+    BASE.forEach(b=>{
+      let suffix = packs[v]||'';
+      out.push({id:b.id+'-V'+(v+1), name:b.name+suffix, price: b.price + (v*10), old: b.old + (v*10), cat:b.cat, rating:b.rating, reviews:b.reviews + (v*100), img:b.img, color:b.color});
+    });
+  }
+  return out;
 }
-function closeModal(){document.getElementById('modal').classList.add('hide');}
-function submitReview(id){let n=document.getElementById('revName').value.trim();let t=document.getElementById('revText').value.trim();if(!n||!t){alert('Enter Your Name & Review!');return;}if(!REVIEWS[id])REVIEWS[id]=[];REVIEWS[id].unshift({name:n,text:t,star:tempRating,date:new Date().toLocaleDateString('en-IN')});save();renderAll();openProduct(id);alert('Thank You! Your Rating & Review Posted! ⭐');}
-function previewNewImg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=(ev)=>{newImgData=ev.target.result;let pv=document.getElementById('newImgPreview');pv.src=newImgData;pv.style.display='block';};r.readAsDataURL(f);}
-function updateAddOptions(){let cat=document.getElementById('newCat').value;let colors=cat==='Fashion'?['Black','White','Blue','Red','Green','Pink']:cat==='Phones'?['Black','Blue','White','Titanium','Green']:['Black','White','Blue','Red','Green','Brown'];let sizes=cat==='Fashion'?['S','M','L','XL','XXL']:cat==='Phones'?['128GB','256GB','512GB']:cat==='Grocery'?['500g','1kg','2kg','5kg','10kg']:cat==='Foods'?['Small','Full','Family Pack']:['Small','Medium','Large','Pack of 2'];document.getElementById('colorOptions').innerHTML=colors.map(c=>`<span class="opt" onclick="this.classList.toggle('sel')">${c}</span>`).join('');document.getElementById('sizeOptions').innerHTML=sizes.map(s=>`<span class="opt" onclick="this.classList.toggle('sel')">${s}</span>`).join('');}
-function addToCart(id){cart.push(id);save();alert('Added to Cart! 🛒 Colour: '+selColor+' • Size: '+selSize);renderAll();}
-function buyNow(id){cart=[id];save();showTab('cart');alert('Buy Now - Enter Your Name, Phone, Email & Address & Checkout! ⚡');}
-function toggleWish(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();renderAll();}
-function addProduct(){let n=document.getElementById('newName').value.trim();let pr=+document.getElementById('newPrice').value;if(!n||!pr){alert('Enter Product Name & Price!');return;}let cat=document.getElementById('newCat').value;let auto=cat==='Phones'?IMG.phone:cat==='Electronics'?IMG.head:cat==='Foods'?IMG.food:cat==='Grocery'?IMG.veg:cat==='Fashion'?IMG.shirt:IMG.home;let colors=[...document.querySelectorAll('#colorOptions .opt.sel')].map(e=>e.innerText);let sizes=[...document.querySelectorAll('#sizeOptions .opt.sel')].map(e=>e.innerText);let img=newImgData||document.getElementById('newImg').value.trim()||auto;let np={id:Date.now(),name:n,cat:cat,price:pr,old:+document.getElementById('newOld').value||Math.round(pr*1.4),rating:'4.5',img:img,colors:colors.length?colors:['Black','Blue','White'],sizes:sizes.length?sizes:['M','L','XL'],desc:document.getElementById('newDesc').value.trim()||'Premium Quality '+n+' - Verified by Mathesh Mart™.'};MY_PRODUCTS.unshift(np);PRODUCTS.unshift(np);document.getElementById('newName').value='';document.getElementById('newPrice').value='';document.getElementById('newOld').value='';document.getElementById('newImg').value='';document.getElementById('newDesc').value='';document.getElementById('newImgPreview').style.display='none';newImgData='';save();renderAll();showTab('home');alert('Product Added! ✅ Your Gallery Photo + Colour + Size Saved! Now Total: '+PRODUCTS.length+' Products');}
-function checkout(){let name=document.getElementById('custName').value.trim();let phone=document.getElementById('custPhone').value.trim();let email=document.getElementById('custEmail').value.trim();let addr=document.getElementById('custAddr').value.trim();if(!cart.length){alert('Cart is Empty!');return;}if(!name||!phone||!email||!addr){alert('Please Fill ALL Customer Details - Name, Phone, Email & Address!');showTab('cart');return;}if(phone.length<10){alert('Enter Correct 10-Digit Phone Number!');return;}let total=cart.reduce((s,id)=>s+(PRODUCTS.find(p=>p.id===id)?.price||0),0);let now=new Date();orders.unshift({items:[...cart],total:total,customer:{name:name,phone:phone,email:email,addr:addr,pay:document.getElementById('payMethod').value},date:now.toLocaleDateString('en-IN')+' '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),status:0,placedAt:Date.now()});cart=[];save();renderAll();alert('Order Placed! 🎉 Thank You '+name+'! Total: ₹'+total+' - Delivery to '+addr+'. Live Tracking in Orders!');showTab('orders');}
-function trackHTML(o){
-let steps=['Order Placed','Packed','Shipped','Out for Delivery','Delivered'];let mins=Math.floor((Date.now()-o.placedAt)/60000);let liveStatus=Math.min(4,Math.floor(mins/2)+o.status);let pct=(liveStatus/4*100);
-let items=o.items.map(id=>PRODUCTS.find(p=>p.id===id)?.name||'Product').join(', ');
-return `<div style="padding:14px;border:1px solid #eee;border-radius:12px;margin-bottom:12px"><b>Order #${orders.length-orders.indexOf(o)} - ₹${o.total.toLocaleString('en-IN')}</b> • ${o.date}<br><span style="color:#64748b;font-size:13px">Customer: ${o.customer?o.customer.name+' • '+o.customer.phone+' • '+o.customer.email:''}<br>Address: ${o.customer?o.customer.addr:''}<br>Items: ${items}</span><div class="track">${steps.map((s,i)=>`<div><div class="dot ${i<=liveStatus?'on':''}">${i<=liveStatus?'✓':'•'}</div>${s}</div>`).join('')}</div><div style="height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden"><div style="height:100%;width:${pct}%;background:#22c55e"></div></div><p style="font-size:13px;color:#16a34a;font-weight:800;margin-top:8px">🚚 Live: ${steps[liveStatus]} - ${liveStatus===4?'Delivered Successfully! 🎉':'Estimated Delivery: Today / Tomorrow • Cuddalore Courier is Moving...'}</p><p style="font-size:12px;color:#64748b">Live Updated: ${new Date().toLocaleTimeString('en-IN')} • Tracking ID: MM${o.placedAt.toString().slice(-6)}</p></div>`;
+let defaultProducts = buildUnlimited();
+let userProducts = JSON.parse(localStorage.getItem('martV4_user')||'[]');
+let removedIds = JSON.parse(localStorage.getItem('martV4_removed')||'[]');
+let products = [...userProducts, ...defaultProducts].filter(p=>!removedIds.includes(p.id));
+let cartIds = JSON.parse(localStorage.getItem('martV4_cart')||'[]');
+let wishIds = JSON.parse(localStorage.getItem('martV4_wish')||'[]');
+let orders = JSON.parse(localStorage.getItem('martV4_orders')||'[]');
+let soldHistory = JSON.parse(localStorage.getItem('martV4_history')||'[]');
+let currentCat='All', currentSort='popular', selectedColor='', selectedStyleImg='', uploadedImg='', showCount=60;
+function findById(id){return [...userProducts, ...defaultProducts].find(p=>p.id===id) || products.find(p=>p.id===id);}
+function save(){localStorage.setItem('martV4_user',JSON.stringify(userProducts));localStorage.setItem('martV4_removed',JSON.stringify(removedIds));localStorage.setItem('martV4_cart',JSON.stringify(cartIds));localStorage.setItem('martV4_wish',JSON.stringify(wishIds));localStorage.setItem('martV4_orders',JSON.stringify(orders));localStorage.setItem('martV4_history',JSON.stringify(soldHistory));render();renderOrders();renderWish();renderHistory();}
+function showTab(id){['shop','cart','orders','historyTab','wishlistTab','admin'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');processShippedRemoval();renderOrders();renderWish();renderHistory();window.scrollTo({top:0,behavior:'smooth'});}
+function setCat(c,el){currentCat=c;showCount=60;document.querySelectorAll('.cat-bar span').forEach(s=>s.classList.remove('active'));el.classList.add('active');showTab('shop');render();}
+function setSort(s,el){currentSort=s;document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');render();}
+function loadMore(){showCount+=60;render();}
+function render(){
+let q=(document.getElementById('search').value||'').toLowerCase();let pf=document.getElementById('priceFilter').value;let rf=+document.getElementById('ratingFilter').value||0;
+let f=products.filter(p=>(currentCat==='All'||p.cat===currentCat)&&p.name.toLowerCase().includes(q)&&(pf===''||p.price<=+pf)&&p.rating>=rf);
+if(currentSort==='low')f.sort((a,b)=>a.price-b.price);if(currentSort==='high')f.sort((a,b)=>b.price-a.price);if(currentSort==='rating')f.sort((a,b)=>b.rating-a.rating);
+let shown=f.slice(0,showCount);
+document.getElementById('grid').innerHTML=shown.map(p=>{let off=Math.round((1-p.price/p.old)*100);let inWish=wishIds.includes(p.id);return `<div class="card"><button class="heart-btn ${inWish?'active':''}" onclick="toggleWish('${p.id}')" >${inWish?'❤️':'🤍'}</button><img src="${p.img}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600'"><div class="body"><span class="badge">Top Rated</span><b>${p.name}</b><div class="muted">${p.cat} | Colour: ${p.color||''} | Rating: ${p.rating} | ${p.reviews.toLocaleString('en-IN')} Reviews | ID: ${p.id}</div><div class="price">Rs. ${p.price.toLocaleString('en-IN')}<span class="old">Rs. ${p.old.toLocaleString('en-IN')}</span><span class="off">${off}% off</span></div><div class="green">Free Delivery | 7 Days Return | In Stock</div><button class="btn btn-blue" onclick="addCart('${p.id}')">ADD TO CART</button><button class="btn btn-orange" onclick="buyNow('${p.id}')">BUY NOW</button><button class="btn btn-wish ${inWish?'active':''}" onclick="toggleWish('${p.id}')">${inWish?'❤️ Remove from Wishlist':'🤍 Add to Wishlist'}</button></div></div>`}).join('')||'<p style="grid-column:1/-1;text-align:center;padding:30px">No products found.</p>';
+document.getElementById('loadInfo').innerText='Showing '+shown.length+' of '+f.length+' products - Click Load More for more products - Unlimited';
+let cartProducts = cartIds.map(id=>findById(id)).filter(Boolean);
+let total=cartProducts.reduce((a,p)=>a+p.price,0);document.getElementById('cartCount').innerText=cartIds.length;document.getElementById('wishCount').innerText=wishIds.length;document.getElementById('historyCount').innerText=soldHistory.length;let liveEl=document.getElementById('liveCount');if(liveEl)liveEl.innerText=products.length+'+';document.getElementById('payTotal').innerText='Rs. '+total.toLocaleString('en-IN');
+document.getElementById('cartItems').innerHTML=cartProducts.map(p=>`<div class="cart-item"><img src="${p.img}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600'"><div style="flex:1"><b>${p.name}</b><br><span class="muted">${p.cat} | Rating: ${p.rating} | ID: ${p.id}</span><br><b>Rs. ${p.price.toLocaleString('en-IN')}</b></div><button class="btn btn-outline" style="width:auto" onclick="removeCart('${p.id}')">Remove</button></div>`).join('')||'<p style="color:#878787">Your cart is empty - Add a new product to buy.</p>';
 }
-function renderAll(){renderCats();renderProducts();updateCounts();let cartItems=cart.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);document.getElementById('cartList').innerHTML=cartItems.length?cartItems.map(p=>`<div class="row"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br>₹${p.price.toLocaleString('en-IN')} • Colour: ${selColor} • Size: ${selSize}</div><button class="btn btn-dark" onclick="cart.splice(${cart.indexOf(p.id)},1);save();renderAll();">Remove</button></div>`).join(''):'<p style="color:#64748b">Cart is Empty.</p>';document.getElementById('cartTotal').innerText=cartItems.reduce((s,p)=>s+p.price,0).toLocaleString('en-IN');let wishItems=wish.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);document.getElementById('wishList').innerHTML=wishItems.length?wishItems.map(p=>`<div class="row"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br>₹${p.price.toLocaleString('en-IN')} • ⭐ ${avgRating(p)}</div><button class="btn btn-orange" onclick="addToCart(${p.id})">Add to Cart</button></div>`).join(''):'<p style="color:#64748b">Wishlist Empty.</p>';document.getElementById('orderList').innerHTML=orders.length?orders.map(o=>trackHTML(o)).join(''):'<p style="color:#64748b">No Orders Yet.</p>';document.getElementById('historyList').innerHTML=document.getElementById('orderList').innerHTML;document.getElementById('myCount').innerText=MY_PRODUCTS.length;document.getElementById('myList').innerHTML=MY_PRODUCTS.length?MY_PRODUCTS.map(p=>`<div class="row"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br>${p.cat} • ₹${p.price.toLocaleString('en-IN')} • Colours: ${(p.colors||[]).join(', ')} • Sizes: ${(p.sizes||[]).join(', ')}</div></div>`).join(''):'<p style="color:#64748b">No Extra Products Added Yet.</p>';}
-updateAddOptions();renderAll();setInterval(()=>{if(orders.length)renderAll();},30000);
+function addCart(id){if(cartIds.includes(id))return alert('This product is already in your cart.');cartIds.push(id);save();let p=findById(id);alert(p.name+' added to cart successfully!');}
+function buyNow(id){cartIds=[id];save();showTab('cart');}
+function removeCart(id){cartIds=cartIds.filter(x=>x!==id);save();}
+function clearCart(){cartIds=[];save();}
+function toggleWish(id){if(wishIds.includes(id))wishIds=wishIds.filter(x=>x!==id);else wishIds.push(id);save();}
+function previewFile(inp){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{uploadedImg=e.target.result;let im=document.getElementById('previewImg');im.src=uploadedImg;im.style.display='block';document.getElementById('fileNote').innerText='Photo uploaded successfully. This photo will be used for the product.';};r.readAsDataURL(f);}
+function updateStylePicker(){
+let cat=document.getElementById('nCat').value;
+document.getElementById('colorPicker').innerHTML=['White','Black','Blue','Red','Green','Yellow','Pink','Grey','Brown','Purple','Orange','Maroon'].map(c=>`<span class="color-dot" style="background:${c.toLowerCase()}" title="${c}" onclick="pickColor('${c}',this)"></span>`).join('');
+let pool={Fashion:['photo-1521572163474-6864f9cf17ab','photo-1596755094514-f87e34085b2c','photo-1542272604-787c3835535d'],Mobiles:['photo-1592750475338-74b7b21085ab','photo-1610945415295-d9bbf067e59c'],Electronics:['photo-1505740420928-5e560c06d30e','photo-1546868871-7041f2a55e12'],Grocery:['photo-1586201375761-83865001e31c','photo-1550583724-b2692b85b150'],Sweets:['photo-1551024506-0bccd828d307','photo-1488477181946-6428a0291777'],Home:['photo-1522771739844-6a9f6d5f14af','photo-1555041469-a586c61ea9bc']}[cat]||[];
+document.getElementById('stylePicker').innerHTML=pool.map(id=>`<img class="style-thumb" src="https://images.unsplash.com/${id}?w=200" onclick="pickStyle('https://images.unsplash.com/${id}?w=600',this)">`).join('');
+selectedColor='';selectedStyleImg='';uploadedImg='';
+}
+function pickColor(c,el){selectedColor=c;document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');}
+function pickStyle(url,el){selectedStyleImg=url;document.querySelectorAll('.style-thumb').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');}
+function addProduct(){
+let n=document.getElementById('nName').value;let pr=+document.getElementById('nPrice').value;let cat=document.getElementById('nCat').value;
+if(!n||!pr)return alert('Please enter product name and price.');
+let finalName = selectedColor ? n+' - '+selectedColor : n;
+let finalImg = uploadedImg || document.getElementById('nImg').value.trim() || selectedStyleImg || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600';
+let np={id:'U'+Date.now().toString().slice(-6),name:finalName,price:pr,old:+document.getElementById('nOld').value||Math.round(pr*1.8),cat:cat,rating:+document.getElementById('nRating').value||4.5,reviews:0,img:finalImg,color:selectedColor||''};
+userProducts.unshift(np);products.unshift(np);save();
+document.getElementById('adminMsg').innerText='Product added successfully with its own unique photo and ID: '+np.id;
+document.getElementById('nName').value='';document.getElementById('nPrice').value='';document.getElementById('nImg').value='';document.getElementById('nOld').value='';uploadedImg='';document.getElementById('previewImg').style.display='none';
+alert('Product added successfully.');
+}
+function resetProducts(){if(confirm('Reset to default products? Your added products, cart, orders and history will be cleared.')){localStorage.removeItem('martV4_user');localStorage.removeItem('martV4_removed');localStorage.removeItem('martV4_history');localStorage.removeItem('martV4_cart');localStorage.removeItem('martV4_orders');localStorage.removeItem('martV4_wish');userProducts=[];removedIds=[];soldHistory=[];orders=[];cartIds=[];wishIds=[];products=[...defaultProducts];save();}}
+function getNow(){let d=new Date();return {full:d.toLocaleString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}),date:d.toLocaleDateString('en-IN'),time:d.toLocaleTimeString('en-IN')};}
+function checkout(){
+if(!cartIds.length)return alert('Your cart is empty. Please add products first.');
+let name=document.getElementById('cName').value,phone=document.getElementById('cPhone').value,email=document.getElementById('cEmail').value,addr=document.getElementById('cAddr').value,pin=document.getElementById('cPincode').value;
+if(!name||!phone||!email||!addr||!pin)return alert('Please fill all customer details - Name, Phone, Email, Address and Pincode.');
+if(phone.length!==10)return alert('Please enter a valid 10-digit WhatsApp number.');
+let cartProducts = cartIds.map(id=>findById(id)).filter(Boolean);
+let total=cartProducts.reduce((a,p)=>a+p.price,0);let now=getNow();let oid='MM'+Date.now().toString().slice(-6);
+let snapshot = cartProducts.map(p=>({id:p.id,name:p.name,price:p.price,cat:p.cat,img:p.img}));
+orders.unshift({id:oid,name,phone,email,addr,pin,items:cartProducts.map(p=>p.name).join(', '),itemList:snapshot,count:cartProducts.length,total,pay:document.getElementById('payMode').value,orderTime:now.full,createdAt:Date.now(),delivery:'Expected Delivery: '+new Date(Date.now()+2*86400000).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),status:'Order Placed',inventoryRemoved:false});
+cartIds=[];
+document.getElementById('cName').value='';document.getElementById('cPhone').value='';document.getElementById('cEmail').value='';document.getElementById('cAddr').value='';document.getElementById('cPincode').value='';
+save();document.getElementById('orderMsg').innerHTML=`<div class="success">Order placed successfully. Order ID: ${oid}<br>Customer: ${name} | WhatsApp: +91 ${phone}<br>Total: Rs. ${total.toLocaleString('en-IN')} | ${now.full}<br>Cart is now empty. Order saved in Orders and History.</div>`;alert('Order placed successfully. Order ID: '+oid+' - Cart is now empty.');showTab('orders');
+}
+function buildMsg(o){
+let now=getNow();let name=o?.name||'Customer';let phone=o?.phone||'';let email=o?.email||'';let addr=o?.addr||'';let items=o?.items||'';let total=o?.total||0;
+return `*MATHESH MART™ - NEW ORDER*%0A%0AOrder ID: ${o?.id||'MM-NEW'}%0ADate: ${now.full}%0A%0A*Customer Details:*%0AName: ${name}%0APhone: ${phone}%0AEmail: ${email}%0AAddress: ${addr}%0A%0A*Products:*%0A${items}%0A%0ATotal: Rs. ${total}%0APayment: ${o?.pay||''}%0A%0AThank You!`;
+}
+function sendWhatsAppToCustomer(){
+if(!orders.length)return alert('No order found. Please place an order first.');
+let o=orders[0];if(!o.phone||o.phone.length!==10)return alert('Customer phone number is invalid.');
+window.open(`https://wa.me/91${o.phone}?text=${buildMsg(o)}`,'_blank');
+}
+function sendWhatsAppToShop(){
+if(!orders.length)return alert('No order found. Please place an order first.');
+let o=orders[0];window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${buildMsg(o)}`,'_blank');
+}
+function liveStatus(o){let mins=Math.floor((Date.now()-o.createdAt)/60000);if(mins<2)return{step:0,label:'Order Placed - The shop is confirming your order.',pct:20};if(mins<5)return{step:1,label:'Packed - Your order has been packed in the shop.',pct:45};if(mins<10)return{step:2,label:'Shipped - Dispatched from Cuddalore Warehouse.',pct:65};if(mins<20)return{step:3,label:'Out for Delivery - Delivery partner is on the way.',pct:85};return{step:4,label:'Delivered - Thank you for shopping with us.',pct:100};}
+function processShippedRemoval(){
+let changed=false;
+orders.forEach(o=>{
+let s=liveStatus(o);
+if(s.step>=2 && !o.inventoryRemoved){
+o.inventoryRemoved=true;
+let list=o.itemList||[];
+list.forEach(it=>{
+if(!removedIds.includes(it.id))removedIds.push(it.id);
+let idx=products.findIndex(p=>p.id===it.id);
+if(idx!==-1)products.splice(idx,1);
+let uIdx=userProducts.findIndex(p=>p.id===it.id);
+if(uIdx!==-1)userProducts.splice(uIdx,1);
+cartIds=cartIds.filter(x=>x!==it.id);
+wishIds=wishIds.filter(x=>x!==it.id);
+soldHistory.unshift({orderId:o.id,productId:it.id,productName:it.name,price:it.price,cat:it.cat,img:it.img,customer:o.name,phone:o.phone,email:o.email,address:o.addr,orderTime:o.orderTime,shippedTime:getNow().full,total:o.total});
+});
+changed=true;
+}
+});
+if(changed)save();
+}
+function renderOrders(){processShippedRemoval();document.getElementById('orderList').innerHTML=orders.map(o=>{let s=liveStatus(o);let stages=['Order Placed','Packed','Shipped','Out for Delivery','Delivered'];return `<div class="order-card"><b>Order ID: ${o.id}</b> | ${o.orderTime}<br><b>Customer:</b> ${o.name} | Phone: ${o.phone} | Email: ${o.email}<br><b>Address:</b> ${o.addr}, ${o.pin}<br><b>Products (${o.count}):</b> ${o.items}<br><b>Total: Rs. ${o.total.toLocaleString('en-IN')}</b> | Payment: ${o.pay}<br><b>${o.delivery}</b><div class="progress"><div style="width:${s.pct}%"></div></div><p style="font-weight:700;color:#388e3c">Live Status: ${s.label}</p>${o.inventoryRemoved?'<p style="color:#dc2626;font-weight:700">This exact product (by ID) auto-removed from shop and cart after shipping. Saved in History.</p>':'<p style="color:#64748b;font-size:13px">Product is still in shop until Shipped status.</p>'}<div class="track">${stages.map((st,i)=>`<span class="${i<=s.step?'done':''}">${i<=s.step?'✓ ':''}${st}</span>`).join('')}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-green" style="max-width:240px" onclick="sendWhatsAppToCustomer()">WhatsApp Customer</button><button class="btn btn-blue" style="max-width:240px" onclick="sendWhatsAppToShop()">WhatsApp Shop</button></div></div>`}).join('')||'<p style="color:#878787">No orders yet.</p>';}
+function renderHistory(){
+document.getElementById('historyList').innerHTML=soldHistory.map(h=>`<div class="order-card" style="display:flex;gap:14px;align-items:center"><img src="${h.img||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200'}" style="width:80px;height:80px;object-fit:cover;border-radius:10px"><div style="flex:1"><b>${h.productName}</b> - Rs. ${h.price.toLocaleString('en-IN')} - ${h.cat} - ID: ${h.productId}<br>Order ID: ${h.orderId} | Customer: ${h.customer} | Phone: ${h.phone} | Email: ${h.email}<br>Address: ${h.address}<br>Order Time: ${h.orderTime}<br>Shipped Time: ${h.shippedTime}<br><span style="color:#388e3c;font-weight:700">Status: SHIPPED - Removed from Shop and Cart - Saved in Database</span></div></div>`).join('')||'<p style="color:#878787">No shipped history yet.</p>';
+}
+function renderWish(){let list=wishIds.map(id=>findById(id)).filter(Boolean);document.getElementById('wishList').innerHTML=list.map(p=>`<div class="cart-item"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br>Rating: ${p.rating} | Rs. ${p.price.toLocaleString('en-IN')} | ID: ${p.id}</div><button class="btn btn-blue" style="width:auto" onclick="addCart('${p.id}')">Add To Cart</button><button class="btn btn-outline" style="width:auto" onclick="toggleWish('${p.id}')">❤️ Remove</button></div>`).join('')||'<p style="color:#878787">Your wishlist is empty.</p>';}
+updateStylePicker();render();renderOrders();renderWish();renderHistory();
 </script></body></html>
