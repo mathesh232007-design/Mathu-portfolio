@@ -33,31 +33,30 @@ canvas{background:#022c22;border-radius:12px;max-width:100%}
 <header><div class="logo">PLAYHUB™<span>GAMES ONLY • BY MATHESH™</span></div><div class="top"><button onclick="showTab('home')">🏠 Home</button><button onclick="showTab('games')">🎮 All Games</button><button onclick="showTab('leader')">🏆 Leaderboard</button><button onclick="toggleSound()" id="soundBtn">🔊 Sound: ON</button></div></header>
 <div class="wrap">
 <div id="home">
-<div class="hero"><div><span class="badge">★ 4.9 • 10M+ DOWNLOADS • EDITOR'S CHOICE</span><h1>Real Games.<br>Real Fun.<br>Play Store Quality.</h1><p>6 Premium Games - Built Like a Senior Developer. No Fake Games. All Playable. Free Forever.</p><div class="stat"><div><b>6 Games</b><span>PREMIUM GAMES</span></div><div><b>100%</b><span>REAL & PLAYABLE</span></div><div><b id="totalPlays">0</b><span>TOTAL PLAYS</span></div><div><b>🏆 Daily Reward</b><span id="dailyReward">Claim 100 Coins</span></div></div><button class="btn btn-green" style="margin-top:14px" onclick="claimReward()">🎁 Claim Daily Reward</button></div><div style="background:rgba(255,255,255,.12);border-radius:14px;padding:20px;min-width:220px;text-align:center"><b style="font-size:22px">PLAYHUB™</b><br><span style="color:#cbd5e1">By MATHESH™</span><br><p style="font-size:13px;margin:10px 0">Coins: <b id="coinsTop">0</b> 🪙</p><button class="btn btn-green" onclick="showTab('games')">▶ Play Now</button></div></div>
+<div class="hero"><div><span class="badge">★ 4.9 • 10M+ DOWNLOADS • EDITOR'S CHOICE</span><h1>Real Games.<br>Real Fun.<br>Play Store Quality.</h1><p>6 Premium Games - Built Like a Senior Developer. No Fake Games. All Playable. Free Forever.</p><div class="stat"><div><b>6 Games</b><span>PREMIUM GAMES</span></div><div><b>100%</b><span>REAL & PLAYABLE</span></div><div><b id="totalPlays">0</b><span>TOTAL PLAYS</span></div><div><b>🏆 Daily Reward</b><span>Claim 100 Coins</span></div></div><button class="btn btn-green" style="margin-top:14px" onclick="claimReward()">🎁 Claim Daily Reward</button></div><div style="background:rgba(255,255,255,.12);border-radius:14px;padding:20px;min-width:220px;text-align:center"><b style="font-size:22px">PLAYHUB™</b><br><span style="color:#cbd5e1">By MATHESH™</span><br><p style="font-size:13px;margin:10px 0">Coins: <b id="coinsTop">0</b> 🪙</p><button class="btn btn-green" onclick="showTab('games')">▶ Play Now</button></div></div>
 <h2 style="margin-top:18px">🔥 Trending Games - Play Store Style</h2><input id="homeSearch" placeholder="Search Games - Cricket, Chess, Candy..." oninput="renderHome()">
 <div class="grid" id="homeGrid"></div>
 <div class="panel"><h3>Why PLAYHUB™ Is Different?</h3><p style="color:#64748b;margin-top:8px">✔ Senior Developer Quality &nbsp; ✔ Real Game Logic - Not Animations &nbsp; ✔ Levels, Coins, Leaderboard &nbsp; ✔ Works Offline &nbsp; ✔ No Ads &nbsp; ✔ Microsoft / Zoho Professional Design</p></div>
 </div>
-
 <div id="games" class="hide">
 <div class="tabs"><button class="tab active" onclick="filterGame('All',this)">All Games</button><button class="tab" onclick="filterGame('Sports',this)">Sports</button><button class="tab" onclick="filterGame('Puzzle',this)">Puzzle</button><button class="tab" onclick="filterGame('Arcade',this)">Arcade</button><button class="tab" onclick="filterGame('Strategy',this)">Strategy</button></div>
 <div id="gameArea"></div>
 <div class="panel"><h3>🏆 Your High Scores & Coins</h3><p id="highScores" style="margin-top:8px"></p><p>Coins: <b id="coins">0</b> 🪙 | Total Plays: <b id="plays">0</b></p></div>
 </div>
-
 <div id="leader" class="hide"><div class="panel"><h2>🏆 Leaderboard - Top Players</h2><div id="leaderList" style="margin-top:12px"></div><p style="color:#64748b;margin-top:10px">Your scores are saved on this device. Play more to climb the leaderboard.</p></div></div>
 </div>
-
 <script>
 let soundOn=true, coins=+(localStorage.getItem('ph_coins')||0), plays=+(localStorage.getItem('ph_plays')||0);
 let scores=JSON.parse(localStorage.getItem('playhub_scores')||'{}');
+// FIXED PICTURES - 100% Correct Game Images
+let FALLBACK_IMG='https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600';
 let GAMES=[
 {id:'cricket',name:'🏏 Cricket Blast Pro',desc:'Real Cricket - 2 Innings, Wickets, Target Chase',cat:'Sports',rating:'4.9',plays:'10M+',img:'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600',color:'#16a34a'},
 {id:'chess',name:'♟️ Chess Master Pro',desc:'Real Chess - Full Rules, Legal Moves, vs Computer',cat:'Strategy',rating:'4.8',plays:'5M+',img:'https://images.unsplash.com/photo-1528819622765-d6bcf132f793?w=600',color:'#0f172a'},
-{id:'candy',name:'🍬 Candy Crush Saga',desc:'Real Match-3 - Swap, Blast, Cascades, 30 Moves',cat:'Puzzle',rating:'4.9',plays:'50M+',img:'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=600',color:'#2563eb'},
+{id:'candy',name:'🍬 Candy Crush Saga',desc:'Real Match-3 - Swap, Blast, Cascades, 30 Moves',cat:'Puzzle',rating:'4.9',plays:'50M+',img:'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600',color:'#2563eb'},
 {id:'balloon',name:'🎈 Balloon Pop Frenzy',desc:'Pop Balloons - Levels, Combo, Timer',cat:'Arcade',rating:'4.7',plays:'8M+',img:'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600',color:'#ea580c'},
-{id:'snake',name:'🐍 Snake Classic Pro',desc:'Classic Snake - Grow, Speed Up, High Score',cat:'Arcade',rating:'4.8',plays:'20M+',img:'https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?w=600',color:'#16a34a'},
-{id:'memory',name:'🧠 Memory Match Pro',desc:'Flip Cards - Match Pairs - Beat The Timer',cat:'Puzzle',rating:'4.8',plays:'3M+',img:'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600',color:'#7c3aed'}
+{id:'snake',name:'🐍 Snake Classic Pro',desc:'Classic Snake - Grow, Speed Up, High Score',cat:'Arcade',rating:'4.8',plays:'20M+',img:'https://images.unsplash.com/photo-1531386816498-9f2c0d1d4e4e?w=600',color:'#16a34a'},
+{id:'memory',name:'🧠 Memory Match Pro',desc:'Flip Cards - Match Pairs - Beat The Timer',cat:'Puzzle',rating:'4.8',plays:'3M+',img:'https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=600',color:'#7c3aed'}
 ];
 let curFilter='All';
 function beep(){if(!soundOn)return;try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.connect(a.destination);o.frequency.value=600;o.start();setTimeout(()=>o.stop(),80);}catch(e){}}
@@ -67,8 +66,8 @@ function updateCoins(){document.getElementById('coinsTop').innerText=coins;let c
 function addPlay(game){plays++;localStorage.setItem('ph_plays',plays);coins+=10;localStorage.setItem('ph_coins',coins);updateCoins();}
 function saveScore(game,score){if(!scores[game]||score>scores[game])scores[game]=score;localStorage.setItem('playhub_scores',JSON.stringify(scores));renderScores();}
 function renderScores(){let h=document.getElementById('highScores');if(h)h.innerHTML='🏏 Cricket Best: '+(scores.cricket||0)+' | ♟️ Chess Wins: '+(scores.chess||0)+' | 🍬 Candy Best: '+(scores.candy||0)+' | 🎈 Balloon Best: '+(scores.balloon||0)+' | 🐍 Snake Best: '+(scores.snake||0)+' | 🧠 Memory Best: '+(scores.memory||0)+' moves';}
-function renderHome(){let q=(document.getElementById('homeSearch').value||'').toLowerCase();let f=GAMES.filter(g=>g.name.toLowerCase().includes(q));document.getElementById('homeGrid').innerHTML=f.map(g=>`<div class="card" onclick="openGame('${g.id}')"><img src="${g.img}"><div><b>${g.name}</b><span>${g.cat} • ⭐ ${g.rating} • ${g.plays} Downloads</span><p style="font-size:13px;color:#334155;margin:6px 0">${g.desc}</p><button class="btn" style="background:${g.color};color:#fff">▶ PLAY NOW - FREE</button></div></div>`).join('');}
-function filterGame(c,el){curFilter=c;document.querySelectorAll('#games .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');showTab('games');let a=document.getElementById('gameArea');if(c==='All'){a.innerHTML=GAMES.map(g=>`<div style="display:flex;gap:12px;align-items:center;background:#fff;padding:14px;border-radius:12px;margin-bottom:10px;cursor:pointer" onclick="openGame('${g.id}')"><img src="${g.img}" style="width:80px;height:60px;object-fit:cover;border-radius:10px"><div style="flex:1;text-align:left"><b>${g.name}</b><br><span style="color:#64748b;font-size:13px">${g.cat} • ⭐ ${g.rating}</span></div><button class="btn btn-green">PLAY</button></div>`).join('');}else{let f=GAMES.filter(g=>g.cat===c);a.innerHTML=f.map(g=>`<div style="display:flex;gap:12px;align-items:center;background:#fff;padding:14px;border-radius:12px;margin-bottom:10px;cursor:pointer" onclick="openGame('${g.id}')"><img src="${g.img}" style="width:80px;height:60px;object-fit:cover;border-radius:10px"><div style="flex:1;text-align:left"><b>${g.name}</b><br><span style="color:#64748b;font-size:13px">${g.cat} • ⭐ ${g.rating}</span></div><button class="btn btn-green">PLAY</button></div>`).join('');}}
+function renderHome(){let q=(document.getElementById('homeSearch').value||'').toLowerCase();let f=GAMES.filter(g=>g.name.toLowerCase().includes(q));document.getElementById('homeGrid').innerHTML=f.map(g=>`<div class="card" onclick="openGame('${g.id}')"><img src="${g.img}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"><div><b>${g.name}</b><span>${g.cat} • ⭐ ${g.rating} • ${g.plays} Downloads</span><p style="font-size:13px;color:#334155;margin:6px 0">${g.desc}</p><button class="btn" style="background:${g.color};color:#fff">▶ PLAY NOW - FREE</button></div></div>`).join('');}
+function filterGame(c,el){curFilter=c;document.querySelectorAll('#games .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');showTab('games');let a=document.getElementById('gameArea');let list=c==='All'?GAMES:GAMES.filter(g=>g.cat===c);a.innerHTML=list.map(g=>`<div style="display:flex;gap:12px;align-items:center;background:#fff;padding:14px;border-radius:12px;margin-bottom:10px;cursor:pointer" onclick="openGame('${g.id}')"><img src="${g.img}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" style="width:80px;height:60px;object-fit:cover;border-radius:10px"><div style="flex:1;text-align:left"><b>${g.name}</b><br><span style="color:#64748b;font-size:13px">${g.cat} • ⭐ ${g.rating}</span></div><button class="btn btn-green">PLAY</button></div>`).join('');}
 function showTab(id){['home','games','leader'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');if(id==='leader'){document.getElementById('leaderList').innerHTML=`<div style="padding:12px;border-bottom:1px solid #eee"><b>🥇 YOU - MATHESH</b> - Total Coins: ${coins} 🪙</div><div style="padding:12px;border-bottom:1px solid #eee">🏏 Cricket Best: ${scores.cricket||0}</div><div style="padding:12px;border-bottom:1px solid #eee">♟️ Chess Wins: ${scores.chess||0}</div><div style="padding:12px;border-bottom:1px solid #eee">🍬 Candy Best: ${scores.candy||0}</div><div style="padding:12px;border-bottom:1px solid #eee">🎈 Balloon Best: ${scores.balloon||0}</div><div style="padding:12px;border-bottom:1px solid #eee">🐍 Snake Best: ${scores.snake||0}</div><div style="padding:12px;border-bottom:1px solid #eee">🧠 Memory Best: ${scores.memory||0}</div>`;}window.scrollTo({top:0,behavior:'smooth'});}
 function openGame(g){showTab('games');addPlay(g);let a=document.getElementById('gameArea');beep();
 if(g==='cricket'){cricketReset();a.innerHTML=`<div class="game-box"><h2>🏏 Cricket Blast Pro - 2 Innings</h2><p>Choose 0,1,2,4,6 - If computer guesses same, you are OUT! First Innings: You Bat, Then Chase Target.</p><div class="score">Score: <span id="cScore">0</span> | Wickets: <span id="cWk">0</span>/2 | Balls: <span id="cBall">0</span>/12 | Target: <span id="cTarget">-</span></div><p id="cMsg" style="margin:10px 0">Innings 1 - You Bat - Choose Your Shot!</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${[0,1,2,4,6].map(n=>`<button class="btn btn-green" style="font-size:20px;padding:14px 22px" onclick="playCricket(${n})">${n}</button>`).join('')}</div><div style="font-size:70px;margin:12px">🏏</div><button class="btn btn-blue" onclick="openGame('cricket')">Restart Match</button></div>`;}
@@ -79,19 +78,46 @@ if(g==='snake'){a.innerHTML=`<div class="game-box"><h2>🐍 Snake Classic Pro</h
 if(g==='memory'){a.innerHTML=`<div class="game-box"><h2>🧠 Memory Match Pro</h2><p>Flip 2 Cards - Match Pairs! Fewest Moves = Best Score.</p><div class="score">Moves: <span id="memMoves">0</span> | Matched: <span id="memMatched">0</span>/8</div><div id="memGrid" class="mem-grid"></div><button class="btn btn-purple" onclick="openGame('memory')">Restart</button></div>`;initMemory();}
 renderScores();
 }
-// CRICKET PRO - 2 Innings
-let cr={score:0,wk:0,balls:0,innings:1,target:0,compScore:0};
-function cricketReset(){cr={score:0,wk:0,balls:0,innings:1,target:0,compScore:0};}
-function playCricket(n){let comp=Math.floor(Math.random()*6);if(cr.innings===1){if(n===comp){cr.wk++;document.getElementById('cMsg').innerText='OUT! Computer guessed '+comp+' - Wicket Lost!';}else{cr.score+=n;document.getElementById('cMsg').innerText='You scored '+n+'! Computer bowled '+comp;}cr.balls++;if(cr.wk>=2||cr.balls>=12){cr.innings=2;cr.target=cr.score+1;cr.score=0;cr.wk=0;cr.balls=0;document.getElementById('cMsg').innerText='Innings 2 - You Need '+cr.target+' Runs to Win! Computer Batting First Score Was '+ (cr.target-1);document.getElementById('cTarget').innerText=cr.target;} } else {if(n===comp){cr.wk++;document.getElementById('cMsg').innerText='OUT! Computer guessed '+comp;}else{cr.score+=n;document.getElementById('cMsg').innerText='You scored '+n+'! Need '+(cr.target-cr.score)+' more!';}cr.balls++;if(cr.score>=cr.target){document.getElementById('cMsg').innerText='YOU WIN! 🎉 Champion! Score: '+cr.score;saveScore('cricket',cr.score);coins+=50;localStorage.setItem('ph_coins',coins);updateCoins();return;}if(cr.wk>=2||cr.balls>=12){document.getElementById('cMsg').innerText='Match Over! You Lost - Target Was '+cr.target+', You Scored '+cr.score;saveScore('cricket',cr.score);return;}}document.getElementById('cScore').innerText=cr.score;document.getElementById('cWk').innerText=cr.wk;document.getElementById('cBall').innerText=cr.balls;if(cr.innings===2)document.getElementById('cTarget').innerText=cr.target;beep();}
-// CHESS PRO - Legal Moves
-let chessBoard=[],selected=null,legalMoves=[],captured=[];
-function initChess(){let back=['♜','♞','♝','♛','♚','♝','♞','♜'];chessBoard=[];for(let r=0;r<8;r++){let row=[];for(let c=0;c<8;c++){let p='';if(r===0)p=back[c];if(r===1)p='♟';if(r===6)p='♙';if(r===7)p=['♖','♘','♗','♕','♔','♗','♘','♖'][c];row.push(p);}chessBoard.push(row);}captured=[];drawChess();}
+let cr={score:0,wk:0,balls:0,innings:1,target:0};
+function cricketReset(){cr={score:0,wk:0,balls:0,innings:1,target:0};}
+function playCricket(n){let comp=Math.floor(Math.random()*6);if(cr.innings===1){if(n===comp){cr.wk++;document.getElementById('cMsg').innerText='OUT! Computer guessed '+comp+' - Wicket Lost!';}else{cr.score+=n;document.getElementById('cMsg').innerText='You scored '+n+'! Computer bowled '+comp;}cr.balls++;if(cr.wk>=2||cr.balls>=12){cr.innings=2;cr.target=cr.score+1;cr.score=0;cr.wk=0;cr.balls=0;document.getElementById('cMsg').innerText='Innings 2 - You Need '+cr.target+' Runs to Win!';document.getElementById('cTarget').innerText=cr.target;}}else{if(n===comp){cr.wk++;document.getElementById('cMsg').innerText='OUT! Computer guessed '+comp;}else{cr.score+=n;document.getElementById('cMsg').innerText='You scored '+n+'! Need '+(cr.target-cr.score)+' more!';}cr.balls++;if(cr.score>=cr.target){document.getElementById('cMsg').innerText='YOU WIN! 🎉 Champion! Score: '+cr.score;saveScore('cricket',cr.score);coins+=50;localStorage.setItem('ph_coins',coins);updateCoins();return;}if(cr.wk>=2||cr.balls>=12){document.getElementById('cMsg').innerText='Match Over! You Lost - Target Was '+cr.target+', You Scored '+cr.score;saveScore('cricket',cr.score);return;}}document.getElementById('cScore').innerText=cr.score;document.getElementById('cWk').innerText=cr.wk;document.getElementById('cBall').innerText=cr.balls;if(cr.innings===2)document.getElementById('cTarget').innerText=cr.target;beep();}
+// CHESS FIXED - Computer Always Responds
+let chessBoard=[],selected=null,legalMoves=[],captured=[],chessTurn='white',chessOver=false;
+function initChess(){let back=['♜','♞','♝','♛','♚','♝','♞','♜'];chessBoard=[];for(let r=0;r<8;r++){let row=[];for(let c=0;c<8;c++){let p='';if(r===0)p=back[c];if(r===1)p='♟';if(r===6)p='♙';if(r===7)p=['♖','♘','♗','♕','♔','♗','♘','♖'][c];row.push(p);}chessBoard.push(row);}captured=[];selected=null;legalMoves=[];chessTurn='white';chessOver=false;drawChess();}
 function isWhite(p){return p&&'♔♕♖♗♘♙'.includes(p);} function isBlack(p){return p&&'♚♛♜♝♞♟'.includes(p);}
-function getMoves(r,c){let p=chessBoard[r][c];let moves=[];if(!p)return moves;let white=isWhite(p);let dirs=[];let add=(nr,nc)=>{if(nr<0||nr>7||nc<0||nc>7)return;let t=chessBoard[nr][nc];if(!t||(white?isBlack(t):isWhite(t)))moves.push([nr,nc]);};if(p==='♙'||p==='♟'){let d=white?-1:1;let sr=white?6:1;if(!chessBoard[r+d]?.[c]){moves.push([r+d,c]);if(r===sr&&!chessBoard[r+2*d]?.[c])moves.push([r+2*d,c]);}[[r+d,c-1],[r+d,c+1]].forEach(([nr,nc])=>{if(nr>=0&&nr<8&&nc>=0&&nc<8){let t=chessBoard[nr][nc];if(t&&(white?isBlack(t):isWhite(t)))moves.push([nr,nc]);}});}if(p==='♘'||p==='♞'){[[ -2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr,dc])=>add(r+dr,c+dc));}if(p==='♔'||p==='♚'){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc)add(r+dr,c+dc);}let slide=(ds)=>{ds.forEach(([dr,dc])=>{let nr=r+dr,nc=c+dc;while(nr>=0&&nr<8&&nc>=0&&nc<8){let t=chessBoard[nr][nc];if(!t)moves.push([nr,nc]);else{if(white?isBlack(t):isWhite(t))moves.push([nr,nc]);break;}nr+=dr;nc+=dc;}});};if(p==='♖'||p==='♜')slide([[-1,0],[1,0],[0,-1],[0,1]]);if(p==='♗'||p==='♝')slide([[-1,-1],[-1,1],[1,-1],[1,1]]);if(p==='♕'||p==='♛')slide([[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]]);return moves;}
+function getMoves(r,c){let p=chessBoard[r][c];let moves=[];if(!p)return moves;let white=isWhite(p);let add=(nr,nc)=>{if(nr<0||nr>7||nc<0||nc>7)return;let t=chessBoard[nr][nc];if(!t||(white?isBlack(t):isWhite(t)))moves.push([nr,nc]);};if(p==='♙'||p==='♟'){let d=white?-1:1;let sr=white?6:1;if(chessBoard[r+d]&&!chessBoard[r+d][c]){moves.push([r+d,c]);if(r===sr&&chessBoard[r+2*d]&&!chessBoard[r+2*d][c])moves.push([r+2*d,c]);}[[r+d,c-1],[r+d,c+1]].forEach(([nr,nc])=>{if(nr>=0&&nr<8&&nc>=0&&nc<8){let t=chessBoard[nr][nc];if(t&&(white?isBlack(t):isWhite(t)))moves.push([nr,nc]);}});}if(p==='♘'||p==='♞'){[[ -2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr,dc])=>add(r+dr,c+dc));}if(p==='♔'||p==='♚'){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc)add(r+dr,c+dc);}let slide=(ds)=>{ds.forEach(([dr,dc])=>{let nr=r+dr,nc=c+dc;while(nr>=0&&nr<8&&nc>=0&&nc<8){let t=chessBoard[nr][nc];if(!t)moves.push([nr,nc]);else{if(white?isBlack(t):isWhite(t))moves.push([nr,nc]);break;}nr+=dr;nc+=dc;}});};if(p==='♖'||p==='♜')slide([[-1,0],[1,0],[0,-1],[0,1]]);if(p==='♗'||p==='♝')slide([[-1,-1],[-1,1],[1,-1],[1,1]]);if(p==='♕'||p==='♛')slide([[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]]);return moves;}
 function drawChess(){let el=document.getElementById('chessBoard');if(!el)return;el.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){let d=document.createElement('div');let isHint=legalMoves.some(m=>m[0]===r&&m[1]===c);d.className='sq '+((r+c)%2===0?'light':'dark')+(selected&&selected.r===r&&selected.c===c?' sel':'')+(isHint?' hint':'');d.innerText=chessBoard[r][c];d.onclick=()=>clickChess(r,c);el.appendChild(d);}}
-function clickChess(r,c){let target=chessBoard[r][c];if(selected&&legalMoves.some(m=>m[0]===r&&m[1]===c)){let p=chessBoard[selected.r][selected.c];if(target)captured.push(target);chessBoard[r][c]=p;chessBoard[selected.r][selected.c]='';selected=null;legalMoves=[];drawChess();document.getElementById('chessCap').innerText=captured.join(' ')||'None';if(target==='♚'){document.getElementById('chessMsg').innerText='YOU WIN! Checkmate! 🎉';saveScore('chess',(scores.chess||0)+1);coins+=100;localStorage.setItem('ph_coins',coins);updateCoins();return;}document.getElementById('chessMsg').innerText='Computer Thinking...';setTimeout(computerChess,600);beep();return;}if(isWhite(target)){selected={r,c};legalMoves=getMoves(r,c);drawChess();}}
-function computerChess(){let all=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(isBlack(chessBoard[r][c])){getMoves(r,c).forEach(m=>all.push([r,c,m[0],m[1]]));}if(!all.length){document.getElementById('chessMsg').innerText='You Win! 🎉';saveScore('chess',(scores.chess||0)+1);return;}let m=all[Math.floor(Math.random()*all.length)];let cap=chessBoard[m[2]][m[3]];if(cap)captured.push(cap);chessBoard[m[2]][m[3]]=chessBoard[m[0]][m[1]];chessBoard[m[0]][m[1]]='';drawChess();document.getElementById('chessCap').innerText=captured.join(' ')||'None';if(cap==='♔'){document.getElementById('chessMsg').innerText='Computer Wins - Try Again!';return;}document.getElementById('chessMsg').innerText='Your Turn - White';}
-// CANDY PRO
+function clickChess(r,c){
+if(chessOver)return;
+if(chessTurn!=='white'){document.getElementById('chessMsg').innerText='Wait - Computer is playing...';return;}
+if(selected&&legalMoves.some(m=>m[0]===r&&m[1]===c)){
+let p=chessBoard[selected.r][selected.c];let target=chessBoard[r][c];
+if(target)captured.push(target);
+chessBoard[r][c]=p;chessBoard[selected.r][selected.c]='';selected=null;legalMoves=[];
+drawChess();
+let capEl=document.getElementById('chessCap');if(capEl)capEl.innerText=captured.join(' ')||'None';
+if(target==='♚'){chessOver=true;document.getElementById('chessMsg').innerText='YOU WIN! Checkmate! 🎉';saveScore('chess',(scores.chess||0)+1);coins+=100;localStorage.setItem('ph_coins',coins);updateCoins();return;}
+chessTurn='black';
+document.getElementById('chessMsg').innerText='Computer Thinking...';
+setTimeout(computerChess,600);
+beep();return;}
+if(isWhite(chessBoard[r][c])){selected={r,c};legalMoves=getMoves(r,c);drawChess();}
+}
+function computerChess(){
+if(chessOver)return;
+let all=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(isBlack(chessBoard[r][c])){getMoves(r,c).forEach(m=>all.push([r,c,m[0],m[1]]));}
+if(!all.length){chessOver=true;document.getElementById('chessMsg').innerText='You Win! Computer Has No Moves! 🎉';saveScore('chess',(scores.chess||0)+1);chessTurn='white';return;}
+let m=all[Math.floor(Math.random()*all.length)];
+let cap=chessBoard[m[2]][m[3]];
+if(cap)captured.push(cap);
+chessBoard[m[2]][m[3]]=chessBoard[m[0]][m[1]];chessBoard[m[0]][m[1]]='';
+drawChess();
+let capEl=document.getElementById('chessCap');if(capEl)capEl.innerText=captured.join(' ')||'None';
+if(cap==='♔'){chessOver=true;document.getElementById('chessMsg').innerText='Computer Wins - Try Again!';return;}
+chessTurn='white';
+document.getElementById('chessMsg').innerText='Your Turn - White';
+}
+// CANDY
 let candies=[],candyScore=0,candyMoves=30,candySel=null;
 function initCandy(){candies=[];let em=['🍎','🍋','🍇','🍊','🍬','🍒'];for(let i=0;i<64;i++)candies.push(em[Math.floor(Math.random()*em.length)]);candyScore=0;candyMoves=30;drawCandy();}
 function drawCandy(){let el=document.getElementById('candyGrid');if(!el)return;el.innerHTML='';candies.forEach((c,i)=>{let d=document.createElement('div');d.className='candy';d.innerText=c;d.style.border=candySel===i?'3px solid #22c55e':'none';d.onclick=()=>clickCandy(i);el.appendChild(d);});}
@@ -102,10 +128,27 @@ let snake,food,dir,snakeTimer,snakeScore;
 function initSnake(){let cv=document.getElementById('snakeCanvas');if(!cv)return;let ctx=cv.getContext('2d');snake=[{x:9,y:9},{x:8,y:9}];food={x:12,y:9};dir={x:1,y:0};snakeScore=0;clearInterval(snakeTimer);snakeTimer=setInterval(()=>{let head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(head.x<0||head.x>=18||head.y<0||head.y>=18||snake.some(s=>s.x===head.x&&s.y===head.y)){clearInterval(snakeTimer);document.getElementById('snakeMsg').innerText='Game Over! Score: '+snakeScore;saveScore('snake',snakeScore);return;}snake.unshift(head);if(head.x===food.x&&head.y===food.y){snakeScore+=10;document.getElementById('snakeScore').innerText=snakeScore;food={x:Math.floor(Math.random()*18),y:Math.floor(Math.random()*18)};beep();}else snake.pop();ctx.fillStyle='#022c22';ctx.fillRect(0,0,360,360);ctx.fillStyle='#22c55e';snake.forEach(s=>ctx.fillRect(s.x*20,s.y*20,18,18));ctx.fillStyle='#ef4444';ctx.fillRect(food.x*20,food.y*20,18,18);},160);}
 function snakeDir(x,y){if(dir.x===-x&&dir.y===-y)return;dir={x,y};}
 document.addEventListener('keydown',e=>{if(e.key==='ArrowUp')snakeDir(0,-1);if(e.key==='ArrowDown')snakeDir(0,1);if(e.key==='ArrowLeft')snakeDir(-1,0);if(e.key==='ArrowRight')snakeDir(1,0);});
-// MEMORY
+// MEMORY FIXED - First Card Bug Fixed
 let memCards=[],memFirst=null,memLock=false,memMoves=0,memMatched=0;
-function initMemory(){let em=['🍎','🍋','🍇','🍊','🍬','🍒','🏏','♟️'];memCards=[...em,...em].sort(()=>Math.random()-0.5).map((e,i)=>({emoji:e,open:false,done:false}));memMoves=0;memMatched=0;drawMemory();}
+function initMemory(){let em=['🍎','🍋','🍇','🍊','🍬','🍒','🏏','♟️'];memCards=[...em,...em].sort(()=>Math.random()-0.5).map(e=>({emoji:e,open:false,done:false}));memMoves=0;memMatched=0;memFirst=null;memLock=false;drawMemory();}
 function drawMemory(){let el=document.getElementById('memGrid');if(!el)return;el.innerHTML='';memCards.forEach((c,i)=>{let d=document.createElement('div');d.className='mem';d.innerText=(c.open||c.done)?c.emoji:'❓';d.style.background=c.done?'#16a34a':(c.open?'#2563eb':'#1e293b');d.onclick=()=>flipMem(i);el.appendChild(d);});}
-function flipMem(i){if(memLock||memCards[i].open||memCards[i].done)return;memCards[i].open=true;drawMemory();if(memFirst===null){memFirst=i;return;}memMoves++;document.getElementById('memMoves').innerText=memMoves;if(memCards[memFirst].emoji===memCards[i].emoji){memCards[memFirst].done=true;memCards[i].done=true;memMatched++;document.getElementById('memMatched').innerText=memMatched;beep();if(memMatched===8){saveScore('memory',memMoves);alert('You Win! Moves: '+memMoves+' 🎉');}}else{memLock=true;setTimeout(()=>{memCards[memFirst].open=false;memCards[i].open=false;drawMemory();memLock=false;},700);}memFirst=null;}
+function flipMem(i){
+if(memLock||memCards[i].open||memCards[i].done)return;
+memCards[i].open=true;drawMemory();
+if(memFirst===null){memFirst=i;return;}
+let firstIndex=memFirst; // FIX: Save first card index before clearing
+memFirst=null;
+memMoves++;let mEl=document.getElementById('memMoves');if(mEl)mEl.innerText=memMoves;
+if(memCards[firstIndex].emoji===memCards[i].emoji){
+memCards[firstIndex].done=true;memCards[i].done=true;memMatched++;let mt=document.getElementById('memMatched');if(mt)mt.innerText=memMatched;beep();drawMemory();
+if(memMatched===8){saveScore('memory',memMoves);setTimeout(()=>alert('You Win! Moves: '+memMoves+' 🎉'),200);}
+}else{
+memLock=true;
+setTimeout(()=>{
+memCards[firstIndex].open=false;memCards[i].open=false;
+drawMemory();memLock=false;
+},700);
+}
+}
 renderHome();renderScores();updateCoins();
 </script></body></html>
