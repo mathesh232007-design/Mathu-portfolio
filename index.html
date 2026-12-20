@@ -5,85 +5,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mathesh E. | Web Developer & QA Tester</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Inter,Arial,sans-serif}
-body{background:#fff;color:#111827;line-height:1.6}
-header{border-bottom:1px solid #E5E7EB;position:sticky;top:0;background:#fff;z-index:10}
-.head{max-width:1150px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
-.head b{font-size:22px}.head b span{color:#0F6CBD}
-nav a{margin-left:24px;font-size:14px;color:#424242;text-decoration:none;font-weight:600}
-.wrap{max-width:1150px;margin:auto;padding:0 20px}
-.hero{padding:64px 0 48px;border-bottom:1px solid #E5E7EB}
-.role{font-size:12px;letter-spacing:2px;color:#0F6CBD;font-weight:700}
-.hero h1{font-size:48px;line-height:1.1;letter-spacing:-1px;margin:14px 0}
-.hero p{color:#424242;max-width:760px;font-size:17px}
-.btn{background:#0F6CBD;color:#fff;padding:12px 22px;border-radius:6px;font-weight:600;border:none;cursor:pointer;font-size:14px}
-.btn-light{background:#fff;color:#111827;padding:12px 22px;border-radius:6px;font-weight:600;border:1px solid #D1D5DB;cursor:pointer;font-size:14px}
-.metrics{display:flex;gap:36px;margin-top:32px;flex-wrap:wrap;border-top:1px solid #E5E7EB;padding-top:22px}
-.metrics b{font-size:26px;display:block}.metrics span{font-size:13px;color:#616161}
-section{padding:52px 0;border-bottom:1px solid #E5E7EB}
-h2{font-size:28px;margin-bottom:8px}.sub{color:#616161;margin-bottom:24px}
-.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
-.card{border:1px solid #E5E7EB;border-radius:12px;padding:24px}
-.skill{margin:14px 0}.bar{background:#E5E7EB;height:6px;border-radius:20px;margin-top:6px}.fill{height:6px;background:#0F6CBD;border-radius:20px}
-.project{border:1px solid #E5E7EB;border-radius:12px;margin-bottom:24px;overflow:hidden}
-.p-top{padding:22px;border-bottom:1px solid #F3F4F6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.p-top span{background:#EFF6FF;color:#0F6CBD;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
-.p-body{padding:22px}.p-body p{color:#424242;font-size:14.5px}
-.kpi{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}.kpi div{background:#F9FAFB;border:1px solid #F3F4F6;padding:10px 14px;border-radius:8px}.kpi b{font-size:14px;display:block}.kpi span{font-size:12px;color:#616161}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tags span{background:#F3F4F6;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:600}
-.list{margin-left:18px;color:#424242;font-size:14.5px}.list li{margin:5px 0}
-.test-box{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:22px;margin-top:20px}
-.test-box span{display:inline-block;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;margin:4px 4px 4px 0}
-footer{text-align:center;padding:22px;color:#616161;font-size:13px}
-@media(max-width:760px){.grid2{grid-template-columns:1fr}.hero h1{font-size:34px}nav{display:none}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#F1F3F5;color:#111827}
+.topbar{background:#fff;padding:12px 18px;text-align:center;border-bottom:1px solid #E5E7EB}
+.topbar b{font-size:15px}
+.topbar p{font-size:14px;color:#424242;margin-top:2px}
+.header{background:#0A1628;color:#fff;padding:22px 18px 24px}
+.header h1{font-size:38px;letter-spacing:-.5px;line-height:1}
+.header h1 span{font-size:20px;vertical-align:top}
+.header .tag{color:#2ED573;letter-spacing:3px;font-weight:700;font-size:13px;margin:6px 0 14px}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav a{background:#1A2E4A;color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px}
+.nav a.on{background:#fff;color:#111}
+.pill-user{display:flex;align-items:center;gap:10px;background:#1A2E4A;border-radius:30px;padding:8px 14px 8px 8px;margin-top:16px;width:fit-content}
+.avatar{width:40px;height:40px;background:#22C55E;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.wrap{padding:16px}
+.card{background:#fff;border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.badge{display:inline-block;background:#DFF7E3;color:#15803D;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:.5px}
+.card h2{font-size:32px;line-height:1.15;margin:10px 0}
+.card h3{font-size:26px;margin:10px 0}
+.card p{color:#5B6B82;font-size:16px;line-height:1.5}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px}
+.stats b{font-size:26px;display:block}.stats span{font-size:12px;color:#6B7A8F;font-weight:700;letter-spacing:.5px}
+.btn{display:inline-block;background:#0F6CBD;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:700;font-size:14px;margin:4px 6px 4px 0}
+.btn-w{background:#fff;color:#111;border:1px solid #D1D5DB}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.mini{background:#F8FAFC;border:1px solid #EEF2F7;border-radius:12px;padding:14px}.mini b{display:block;font-size:15px}.mini span{font-size:12px;color:#6B7A8F}
+.bar{background:#E5E7EB;height:6px;border-radius:20px;margin-top:6px}.fill{height:6px;background:#0F6CBD;border-radius:20px}
+.proj{border:1px solid #EEF2F7;border-radius:14px;padding:16px;margin-top:14px}
+.proj span.tag2{background:#EFF6FF;color:#0F6CBD;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.tags{margin-top:10px}.tags i{background:#F3F4F6;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:600;font-style:normal;display:inline-block;margin:3px}
+ul{margin-left:18px;color:#424242;font-size:14.5px}li{margin:5px 0}
+.test{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:14px;padding:18px;margin-top:14px}
+.test span{background:#fff;border:1px solid #A7F3D0;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700;display:inline-block;margin:3px}
+footer{text-align:center;padding:18px;color:#6B7A8F;font-size:13px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}.card h2{font-size:28px}.header h1{font-size:32px}}
 </style>
 </head>
 <body>
 
-<header><div class="head"><b>Mathesh <span>E.</span></b><nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#testing">Testing</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></div></header>
+<div class="topbar"><b>● <span id="d1">Sunday</span> • <span id="d2">20 December</span> • Year: <span id="d3">2026</span></b><p>🕒 Live Time: <b id="clock">07:12:57 pm</b> • IST • Cuddalore, Tamil Nadu</p><p>Welcome Back, <b>MATHESH</b> 👋</p></div>
 
-<div class="wrap">
-<div class="hero">
-<div class="role">WEB DEVELOPER & QA TESTER — CUDDALORE, TAMIL NADU</div>
-<h1>Building reliable web applications<br>with clean code and verified quality.</h1>
-<p>I build production-ready web applications focused on usability, performance, and maintainable code. Every project is tested with manual, automation, and API testing before delivery. Zero known bugs. 100% functional demos.</p>
-<div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a href="#projects"><button class="btn">View Projects</button></a><a href="#contact"><button class="btn-light">Get in Touch</button></a></div>
-<div class="metrics"><div><b>04</b><span>Production Projects</span></div><div><b>60+</b><span>Test Cases Executed</span></div><div><b>100%</b><span>Pass Rate</span></div><div><b>0</b><span>Known Bugs</span></div><div><b>Clean Code</b><span>Senior Standard</span></div></div>
+<div class="header">
+<h1>MATHESH™</h1>
+<div class="tag">WEB DEVELOPER • QA TESTER • TRUST</div>
+<div class="nav"><a href="#about" class="on">🏠 Home</a><a href="#skills">💼 Skills</a><a href="#testing">🧪 Testing</a><a href="#projects">📁 Projects</a></div>
+<div class="pill-user"><div class="avatar">M</div><div><div style="font-size:11px;color:#94A3B8;letter-spacing:1px">PROFESSIONAL USER</div><b>MATHESH</b></div></div>
 </div>
 
-<section id="about"><h2>Professional Summary</h2><p class="sub">Background, focus and career objective.</p>
-<div class="grid2">
-<div class="card"><h3>About</h3><p>I am Mathesh E, based in Cuddalore, Tamil Nadu. I focus on building complete web applications — not just UI designs. My work covers product listing, cart logic, billing calculations, game logic, state management, and data persistence.</p><p style="margin-top:10px"><b>Career Objective:</b> Complete Diploma, pursue B.Tech in Computer Science, and grow as a Web Developer / QA Tester in a product-focused IT organization like Microsoft or Zoho.</p><p style="margin-top:10px"><b>Working Style:</b> Requirement → Clean UI → Working Logic → Testing → Bug Fix → Deployment.</p></div>
-<div class="card" id="skills"><h3>Technical Skills</h3>
-<div class="skill"><b>HTML / CSS — 90%</b><div class="bar"><div class="fill" style="width:90%"></div></div></div>
-<div class="skill"><b>JavaScript (ES6+) — 85%</b><div class="bar"><div class="fill" style="width:85%"></div></div></div>
-<div class="skill"><b>Manual & Automation Testing — 88%</b><div class="bar"><div class="fill" style="width:88%"></div></div></div>
-<div class="skill"><b>API Testing (GET, POST, PUT, DELETE) — 85%</b><div class="bar"><div class="fill" style="width:85%"></div></div></div>
-<div class="skill"><b>Git / GitHub — 75%</b><div class="bar"><div class="fill" style="width:75%"></div></div></div>
-<p style="font-size:13px;color:#616161;margin-top:12px">Education: Diploma in ECE — 2nd Year<br>Tools: VS Code, GitHub, Chrome DevTools, Netlify, JSONPlaceholder</p></div>
-</div></section>
+<div class="wrap">
 
-<section id="testing"><h2>Testing & Quality Assurance</h2><p class="sub">Every project is tested before delivery. No untested code is shipped.</p>
-<div class="test-box">
-<h3>🧪 60+ Test Cases Executed | 100% Pass Rate | 4 Apps Certified Bug-Free</h3>
-<div style="margin:12px 0"><span style="background:#fff;color:#047857;border:1px solid #A7F3D0">✅ Manual Testing</span><span style="background:#fff;color:#0F6CBD;border:1px solid #BFDBFE">🤖 Automation Testing</span><span style="background:#fff;color:#92400E;border:1px solid #FDE68A">🌐 API Testing</span><span style="background:#fff;color:#9D174D;border:1px solid #FBCFE8">🐛 Bug Reporting</span><span style="background:#fff;color:#111827;border:1px solid #D1D5DB">🔁 Regression Testing</span></div>
-<p style="font-size:14.5px;color:#374151"><b>Key Achievement:</b> Found & Fixed Critical Bug in Mathesh Mart™ — Cart cleared on page refresh. Root Cause: Cart stored only in memory. Fix: Persisted cart in LocalStorage. Verified with regression testing — 10/10 PASS.</p>
-<p style="font-size:14.5px;color:#374151;margin-top:10px"><b>API Testing:</b> Tested GET (List & Single User), POST (Create User — 201 Created), PUT (Update), DELETE (Delete) using JSONPlaceholder API. Verified status codes, response data, and error handling (400 / 404).</p>
-<p style="font-size:14.5px;color:#374151;margin-top:10px"><b>Bug Reports Written:</b> Cart Refresh Bug, Chess Computer No-Response Bug, Memory Card Mismatch Bug — All Fixed & Re-tested.</p>
-</div></section>
+<div class="card">
+<span class="badge">★ PROFESSIONAL • MICROSOFT / ZOHO STYLE • TESTED • 100% BUG FREE</span>
+<h2>Building Reliable Web Applications.<br>With Clean Code & Verified Quality.</h2>
+<p>I build production-ready web applications focused on usability, performance, and maintainable code. Every project is tested with manual, automation, and API testing before delivery.</p>
+<div class="stats"><div><b>04</b><span>PRODUCTION PROJECTS</span></div><div><b>60+</b><span>TEST CASES</span></div><div><b>100%</b><span>PASS RATE</span></div><div><b>0</b><span>KNOWN BUGS</span></div></div>
+<div style="margin-top:18px"><a class="btn" href="#projects">View Projects →</a><a class="btn btn-w" href="#contact">Get in Touch</a></div>
+</div>
 
-<section id="projects"><h2>Selected Projects</h2><p class="sub">Built with senior-level features, validation, real business logic, and full testing.</p>
+<div class="card" id="about">
+<span class="badge">ABOUT • MATHESH™</span>
+<h3>Professional Summary</h3>
+<p>I am Mathesh E, based in Cuddalore, Tamil Nadu. I focus on building complete web applications — not just UI designs. My work covers product listing, cart logic, billing calculations, game logic, state management, and data persistence.</p>
+<p style="margin-top:10px;color:#111"><b>Career Objective:</b> Complete Diploma, pursue B.Tech in Computer Science, and grow as a Web Developer / QA Tester in a product-focused IT organization like Microsoft or Zoho.</p>
+<p style="margin-top:8px;color:#111"><b>Working Style:</b> Requirement → Clean UI → Working Logic → Testing → Bug Fix → Deployment.</p>
+<div class="grid2" id="skills"><div class="mini"><b>HTML / CSS — 90%</b><div class="bar"><div class="fill" style="width:90%"></div></div></div><div class="mini"><b>JavaScript (ES6+) — 85%</b><div class="bar"><div class="fill" style="width:85%"></div></div></div><div class="mini"><b>Manual & Automation Testing — 88%</b><div class="bar"><div class="fill" style="width:88%"></div></div></div><div class="mini"><b>API Testing — 85%</b><div class="bar"><div class="fill" style="width:85%"></div></div></div></div>
+<p style="font-size:13px;margin-top:12px">Education: Diploma in ECE — 2nd Year<br>Tools: VS Code, GitHub, Chrome DevTools, Netlify, JSONPlaceholder</p>
+</div>
 
-<div class="project"><div class="p-top"><h3>01 — Mathesh Mart · E-Commerce Platform</h3><span>FLAGSHIP • TESTED 10/10 PASS</span></div><div class="p-body"><p><b>Overview:</b> Full shopping experience with product images, quantity control, discount, delivery, and checkout. Tested end-to-end.</p><div class="kpi"><div><b>20 Products</b><span>With Images</span></div><div><b>Qty Control</b><span>+ / - in Cart</span></div><div><b>Discount + Delivery</b><span>Real Calculation</span></div><div><b>✅ 10/10 Tests</b><span>100% Pass</span></div></div><ul class="list"><li>Search, Category Filter, Price Sort (Low / High)</li><li>Cart with Quantity + / -, Remove, Subtotal, Discount, Delivery</li><li>Checkout Form + Order Success Confirmation</li><li><b>Bug Fixed:</b> Cart cleared on refresh → Fixed with LocalStorage</li></ul><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span><span>Manual + Automation Testing</span></div></div></div>
+<div class="card" id="testing">
+<span class="badge">🧪 TESTING & QUALITY ASSURANCE</span>
+<h3>Every Project is Tested Before Delivery.</h3>
+<p>No untested code is shipped. 60+ Test Cases Executed | 100% Pass Rate | 4 Apps Certified Bug-Free.</p>
+<div class="test"><b>Key Achievement:</b> Found & Fixed Critical Bug in Mathesh Mart™ — Cart cleared on page refresh. Root Cause: Cart stored only in memory. Fix: Persisted cart in LocalStorage. Verified with regression testing — 10/10 PASS.<br><br><b>API Testing:</b> GET, POST (201 Created), PUT, DELETE using JSONPlaceholder API. Verified status codes, response data, and error handling (400 / 404).<br><br><b>Bug Reports:</b> Cart Refresh Bug, Chess Computer No-Response Bug, Memory Card Mismatch Bug — All Fixed & Re-tested.<br><div style="margin-top:10px"><span>✅ Manual Testing</span><span>🤖 Automation Testing</span><span>🌐 API Testing</span><span>🐛 Bug Reporting</span><span>🔁 Regression Testing</span></div></div>
+</div>
 
-<div class="project"><div class="p-top"><h3>02 — Kadai App · Billing & Inventory System</h3><span>BUSINESS APP • TESTED 10/10 PASS</span></div><div class="p-body"><p><b>Overview:</b> Complete billing system for small shops — Bill No, Customer, GST, Discount, Stock, History. Verified billing calculations.</p><div class="kpi"><div><b>Bill No Auto</b><span>BM-1001+</span></div><div><b>GST 5% + Discount</b><span>Auto</span></div><div><b>Bill History</b><span>Saved</span></div><div><b>✅ 10/10 Tests</b><span>100% Pass</span></div></div><ul class="list"><li>Customer Name, Bill No, Date — Professional Bill Format</li><li>Stock Check — Low Stock Alert if Qty &gt; 10</li><li>Discount + GST Calculation, Print Bill, Bill History</li><li><b>Tested:</b> Subtotal, Discount, GST 5% / 12% / 0%, Grand Total — All Correct</li></ul><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Billing Logic Testing</span></div></div></div>
+<div class="card" id="projects">
+<span class="badge">★ SELECTED PROJECTS • LIVE DEMO READY</span>
+<h3>Selected Projects</h3>
+<p>Built with senior-level features, validation, real business logic, and full testing.</p>
 
-<div class="project"><div class="p-top"><h3>03 — PLAYHUB™ · Premium Games Platform</h3><span>LOGIC • TESTED 19/19 PASS</span></div><div class="p-body"><p><b>Overview:</b> 6 premium games with score tracking, coins, leaderboard, and real game logic — fully tested.</p><div class="kpi"><div><b>6 Games</b><span>One Platform</span></div><div><b>Coins + Leaderboard</b><span>Saved</span></div><div><b>Real Logic</b><span>Not Animations</span></div><div><b>✅ 19/19 Tests</b><span>100% Pass</span></div></div><ul class="list"><li>Cricket — 2 Innings, Wickets, Target Chase | Chess — Full Legal Moves, vs Computer</li><li>Candy Crush — Match-3, Cascades | Balloon Pop — Levels, Combo, Timer</li><li>Snake Classic — Grow, Speed Up | Memory Match — Flip & Match</li><li><b>Bugs Fixed:</b> Chess Computer No-Response, Memory Card Mismatch — Both Fixed & Re-tested</li></ul><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Game Logic Testing</span></div></div></div>
+<div class="proj"><span class="tag2">FLAGSHIP • TESTED 10/10 PASS</span><h3>01 — Mathesh Mart™ · E-Commerce Platform</h3><p>Full shopping experience with product images, quantity control, discount, delivery, and checkout. Tested end-to-end.</p><div class="stats"><div><b>20 Products</b><span>WITH IMAGES</span></div><div><b>Qty Control</b><span>+ / - IN CART</span></div><div><b>✅ 10/10</b><span>TESTS PASS</span></div></div><ul><li>Search, Category Filter, Price Sort (Low / High)</li><li>Cart with Quantity + / -, Remove, Subtotal, Discount, Delivery</li><li>Checkout Form + Order Success Confirmation</li><li><b>Bug Fixed:</b> Cart cleared on refresh → Fixed with LocalStorage</li></ul><div class="tags"><i>HTML</i><i>CSS</i><i>JavaScript</i><i>LocalStorage</i><i>Manual + Automation Testing</i></div><br><a class="btn" href="#">Live Demo →</a><a class="btn btn-w" href="#">View Code</a></div>
 
-<div class="project"><div class="p-top"><h3>04 — Task Manager · Productivity System</h3><span>PRODUCTIVITY • TESTED 10/10 PASS</span></div><div class="p-body"><p><b>Overview:</b> Professional task system with priority, due date, category, progress, and search. Fully tested CRUD operations.</p><div class="kpi"><div><b>Progress Bar</b><span>Completion %</span></div><div><b>Priority + Due Date</b><span>Management</span></div><div><b>Edit / Search</b><span>Full CRUD</span></div><div><b>✅ 10/10 Tests</b><span>100% Pass</span></div></div><ul class="list"><li>Priority: High / Medium / Low with color coding</li><li>Category: Work / Study / Personal, Due Date, Search</li><li>Edit Task, Progress Bar, Auto Save in LocalStorage</li><li><b>Tested:</b> Empty Task Blocked, Progress 100%, Refresh Persistence — All PASS</li></ul><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span><span>CRUD Testing</span></div></div></div>
-</section>
+<div class="proj"><span class="tag2">BUSINESS APP • TESTED 10/10 PASS</span><h3>02 — Mathesh™ Retail Billing System</h3><p>Complete billing system for small shops — Bill No, Customer, GST, Discount, Stock, History. Verified billing calculations.</p><div class="stats"><div><b>Bill No Auto</b><span>BM-1001+</span></div><div><b>GST 5% + Discount</b><span>AUTO</span></div><div><b>✅ 10/10</b><span>TESTS PASS</span></div></div><ul><li>Customer Name, Bill No, Date — Professional Bill Format</li><li>Stock Check — Low Stock Alert if Qty &gt; 10</li><li>Discount + GST Calculation, Print Bill, Bill History</li><li><b>Tested:</b> Subtotal, Discount, GST 5% / 12% / 0%, Grand Total — All Correct</li></ul><div class="tags"><i>HTML</i><i>CSS</i><i>JavaScript</i><i>Billing Logic Testing</i></div><br><a class="btn" href="#">Live Demo →</a><a class="btn btn-w" href="#">View Code</a></div>
 
-<section id="contact"><h2>Contact</h2><p class="sub">Open to internship and entry-level Web Developer / QA Tester opportunities.</p><div class="grid2"><div class="card"><h3>Get in Touch</h3><p><b>Email:</b> mathesh.dev@gmail.com<br><b>Location:</b> Cuddalore, Tamil Nadu, India<br><b>Availability:</b> Internship / Fresher Roles</p><br><a href="mailto:mathesh.dev@gmail.com"><button class="btn">Send Email</button></a></div><div class="card"><h3>Profiles</h3><p>Explore my code and project history on GitHub. Connect on LinkedIn for professional opportunities.</p><br><a href="https://github.com/mathesh" target="_blank"><button class="btn-light">GitHub Profile →</button></a></div></div></section>
-</div><footer>© 2026 Mathesh E. · Web Developer & QA Tester · Cuddalore, Tamil Nadu · All Projects Tested — 100% Bug Free</footer>
+<div class="proj"><span class="tag2">LOGIC • TESTED 19/19 PASS</span><h3>03 — PLAYHUB™ · Premium Games Platform</h3><p>6 premium games with score tracking, coins, leaderboard, and real game logic — fully tested.</p><div class="stats"><div><b>6 Games</b><span>ONE PLATFORM</span></div><div><b>Coins + Leaderboard</b><span>SAVED</span></div><div><b>✅ 19/19</b><span>TESTS PASS</span></div></div><ul><li>Cricket — 2 Innings, Wickets, Target Chase | Chess — Full Legal Moves, vs Computer</li><li>Candy Crush — Match-3, Cascades | Balloon Pop — Levels, Combo, Timer</li><li>Snake Classic — Grow, Speed Up | Memory Match — Flip & Match</li><li><b>Bugs Fixed:</b> Chess Computer No-Response, Memory Card Mismatch — Both Fixed</li></ul><div class="tags"><i>HTML</i><i>CSS</i><i>JavaScript</i><i>Game Logic Testing</i></div><br><a class="btn" href="#">Live Demo →</a><a class="btn btn-w" href="#">View Code</a></div>
+
+<div class="proj"><span class="tag2">PRODUCTIVITY • TESTED 10/10 PASS</span><h3>04 — Task Manager™ · Productivity System</h3><p>Professional task system with priority, due date, category, progress, and search. Fully tested CRUD operations.</p><div class="stats"><div><b>Progress Bar</b><span>COMPLETION %</span></div><div><b>Priority + Due Date</b><span>MANAGEMENT</span></div><div><b>✅ 10/10</b><span>TESTS PASS</span></div></div><ul><li>Priority: High / Medium / Low with color coding</li><li>Category: Work / Study / Personal, Due Date, Search</li><li>Edit Task, Progress Bar, Auto Save in LocalStorage</li><li><b>Tested:</b> Empty Task Blocked, Progress 100%, Refresh Persistence — All PASS</li></ul><div class="tags"><i>HTML</i><i>CSS</i><i>JavaScript</i><i>LocalStorage</i><i>CRUD Testing</i></div><br><a class="btn" href="#">Live Demo →</a><a class="btn btn-w" href="#">View Code</a></div>
+</div>
+
+<div class="card" id="contact">
+<span class="badge">CONTACT • OPEN TO OPPORTUNITIES</span>
+<h3>Get in Touch</h3>
+<p>Open to internship and entry-level Web Developer / QA Tester opportunities.<br><b style="color:#111">Email:</b> mathesh232007@gmail.com<br><b style="color:#111">Location:</b> Cuddalore, Tamil Nadu, India<br><b style="color:#111">Availability:</b> Internship / Fresher Roles</p>
+<br><a class="btn" href="mailto:mathesh232007@gmail.com">Send Email →</a><a class="btn btn-w" href="https://github.com/mathesh232007-design" target="_blank">GitHub Profile →</a>
+</div>
+
+</div>
+<footer>© 2026 Mathesh E. • Web Developer & QA Tester • Cuddalore, Tamil Nadu • All Projects Tested — 100% Bug Free</footer>
+
+<script>
+function tick(){let n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('en-IN');document.getElementById('d1').textContent=n.toLocaleDateString('en-IN',{weekday:'long'});document.getElementById('d2').textContent=n.toLocaleDateString('en-IN',{day:'numeric',month:'long'});document.getElementById('d3').textContent=n.getFullYear();}
+tick();setInterval(tick,1000);
+</script>
 </body>
 </html>
