@@ -1,53 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProTask Pro | E.Mathesh</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TASK MANAGER™ Professional | By MATHESH™</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f3f4f6}header{background:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:22px}.logo span{color:#0067c0}
-.wrap{max-width:1100px;margin:auto;padding:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.kpi{background:#fff;padding:16px;border-radius:14px;text-align:center}.kpi b{font-size:24px;display:block}
-.card{background:#fff;border-radius:14px;padding:18px;margin-top:14px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:5px 0}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{background:#0067c0;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;margin:4px}
-.btn-green{background:#15803d}.btn-red{background:#dc2626}.btn-outline{background:#fff;color:#111;border:1px solid #ddd}
-.kanban{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
-.col{background:#f8fafc;border-radius:14px;padding:14px;min-height:280px}.col h3{text-align:center;margin-bottom:10px}
-.task{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border-left:5px solid #0067c0}
-.task p{font-size:13px;color:#64748b;margin:6px 0}
-.progress{height:10px;background:#e5e7eb;border-radius:20px;overflow:hidden}.progress div{background:#22c55e;height:100%}
-@media(max-width:768px){.kanban{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header><div class="logo">PRO<span>TASK</span> PRO</div><div style="font-size:13px;font-weight:700;color:#137333">● MICROSOFT + ZOHO GRADE</div></header>
-<div class="wrap">
-<div class="grid"><div class="kpi"><small>Total</small><b id="kTotal">0</b></div><div class="kpi"><small>Done</small><b id="kDone">0</b></div><div class="kpi"><small>Doing</small><b id="kDoing">0</b></div><div class="kpi"><small>Productivity</small><b id="kProd">0%</b></div></div>
-<div class="card"><div class="progress"><div id="progFill" style="width:0%"></div></div><p id="progText" style="font-size:13px;color:#64748b;margin-top:6px"></p></div>
-<div class="card"><h3>➕ Add New Task</h3>
-<input id="tTitle" placeholder="Task Title - Ex: Complete Billing Page">
-<div class="row"><input id="tAssign" placeholder="Assign To - Ex: Mathesh"><input id="tDue" type="date"></div>
-<div class="row"><select id="tPri"><option>High</option><option>Medium</option><option>Low</option></select><select id="tStatus"><option>To Do</option><option>Doing</option><option>Done</option></select></div>
-<button class="btn" onclick="addTask()">+ Add Task</button>
-<input id="search" placeholder="🔍 Search Tasks..." oninput="render()" style="margin-top:10px"></div>
-<div class="kanban">
-<div class="col"><h3>📝 To Do</h3><div id="colTodo"></div></div>
-<div class="col"><h3>⚡ Doing</h3><div id="colDoing"></div></div>
-<div class="col"><h3>✅ Done</h3><div id="colDone"></div></div>
+body{background:#eef2f7;color:#0f172a}
+.infobar{background:#fff;border-bottom:1px solid #e2e8f0;padding:8px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:#475569}
+.infobar b{color:#0f172a}.live-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;animation:blink 1s infinite}@keyframes blink{50%{opacity:.3}}
+header{background:#0f172a;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.logo{font-size:26px;font-weight:900;letter-spacing:1px}.logo span{color:#22c55e;font-size:11px;display:block;letter-spacing:3px}
+.userbox{display:flex;align-items:center;gap:10px;background:#1e293b;padding:6px 12px 6px 6px;border-radius:30px}.avatar{width:36px;height:36px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff}.userbox small{display:block;color:#94a3b8;font-size:11px}.userbox b{font-size:14px}
+header button{background:#fff;color:#0f172a;border:0;padding:9px 14px;border-radius:6px;font-weight:800;cursor:pointer}
+.top{display:flex;gap:8px;flex-wrap:wrap}.top button{background:#1e293b;color:#fff}
+.wrap{max-width:1250px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#0f172a,#1e40af,#7c3aed);color:#fff;border-radius:18px;padding:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.hero h1{font-size:34px;line-height:1.15}.hero p{color:#cbd5e1;margin-top:8px}
+.stat{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap}.stat-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px 18px;min-width:130px}.stat-card b{font-size:24px;display:block}.stat-card span{font-size:11px;color:#cbd5e1;letter-spacing:1px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{padding:10px 18px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;font-weight:700;cursor:pointer}.tab.active{background:#0f172a;color:#fff}
+.panel{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-top:14px}
+.btn{padding:11px 18px;border:0;border-radius:8px;font-weight:800;cursor:pointer}.btn-blue{background:#2563eb;color:#fff}.btn-green{background:#16a34a;color:#fff}.btn-dark{background:#0f172a;color:#fff}.btn-red{background:#dc2626;color:#fff}.btn-orange{background:#ea580c;color:#fff}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:6px 0;font-size:14px}
+.hide{display:none}
+.task{border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;background:#fff}.task.done{opacity:.6;background:#f8fafc}.task.done .task-title{text-decoration:line-through}.task-title{font-weight:800;font-size:16px}.task-meta{font-size:12px;color:#64748b;margin-top:4px}.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800}.pill-high{background:#fee2e2;color:#991b1b}.pill-med{background:#fef3c7;color:#92400e}.pill-low{background:#dcfce7;color:#166534}.pill-work{background:#dbeafe;color:#1e40af}.pill-personal{background:#f3e8ff;color:#6b21a8}.pill-shop{background:#ffedd5;color:#9a3412}.pill-other{background:#e2e8f0;color:#334155}
+.check{width:24px;height:24px;border:2px solid #cbd5e1;border-radius:50%;cursor:pointer;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:14px}.check.done{background:#22c55e;border-color:#22c55e;color:#fff}
+.progress{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin-top:10px}.progress div{height:100%;background:#22c55e;transition:.3s}
+.badge{display:inline-block;background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.date-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;text-align:center;min-width:150px}.date-card b{font-size:28px;display:block}.date-card span{font-size:12px;color:#64748b;letter-spacing:1px}
+@media(max-width:640px){.hero h1{font-size:26px}.infobar{justify-content:center;text-align:center}}
+</style></head><body>
+<div class="infobar">
+<div><span class="live-dot"></span> <b id="liveDay">Sunday</b> • <span id="liveDate">20 December</span> • Year: <b id="liveYear">2026</b></div>
+<div>🕒 Live Time: <b id="liveTime">09:00:00 AM</b> • IST • Cuddalore, Tamil Nadu</div>
+<div>Welcome Back, <b>MATHESH</b> 👋</div>
 </div>
+<header><div class="logo">TASK MANAGER™<span>PROFESSIONAL • BY MATHESH™</span></div><div class="top"><button onclick="showTab('home')">🏠 Dashboard</button><button onclick="showTab('tasks')">✅ My Tasks</button><button onclick="showTab('done')">🎉 Completed</button></div><div class="userbox"><div class="avatar">M</div><div><small>PROFESSIONAL USER</small><b>MATHESH</b></div></div></header>
+<div class="wrap">
+<div id="home">
+<div class="hero"><div><span class="badge">★ PROFESSIONAL • MICROSOFT / ZOHO STYLE • FREE</span><h1 id="greetingTitle">Good Morning, MATHESH!</h1><p>Plan Your Day. Complete Your Tasks. Stay Productive - Like a Professional.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px"><div class="date-card" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff"><b id="heroDayNum" style="color:#fff">20</b><span style="color:#cbd5e1" id="heroMonth">DECEMBER</span></div><div class="date-card" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff"><b id="heroDayName" style="color:#fff">Sunday</b><span style="color:#cbd5e1">TODAY • PLAN YOUR DAY</span></div><div class="date-card" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff"><b id="heroTime" style="color:#fff">09:00 AM</b><span style="color:#cbd5e1">LIVE TIME • IST</span></div></div><div class="stat"><div class="stat-card"><b id="statTotal">0</b><span>TOTAL TASKS</span></div><div class="stat-card"><b id="statPending">0</b><span>PENDING</span></div><div class="stat-card"><b id="statDone">0</b><span>COMPLETED</span></div><div class="stat-card"><b id="statHigh">0</b><span>HIGH PRIORITY</span></div></div><div style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>Today's Progress</span><b id="progressText">0%</b></div><div class="progress" style="background:rgba(255,255,255,.2)"><div id="progressBar" style="width:0%"></div></div></div></div><div style="background:rgba(255,255,255,.12);border-radius:14px;padding:20px;min-width:220px;text-align:center"><div style="width:64px;height:64px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;margin:auto">M</div><b style="font-size:20px;display:block;margin-top:10px">MATHESH</b><span style="color:#cbd5e1;font-size:13px">Professional User • Cuddalore</span><p style="font-size:12px;color:#cbd5e1;margin-top:8px" id="profileDate">Sunday, 20 December</p><button class="btn btn-green" style="margin-top:10px" onclick="showTab('tasks')">➕ Add New Task</button></div></div>
+<div class="panel"><h3>📋 Today's Focus - Top 3 Tasks</h3><div id="todayFocus" style="margin-top:10px"></div></div>
+<div class="panel"><h3>Why TASK MANAGER™?</h3><p style="color:#64748b;margin-top:8px">✔ Professional Like Microsoft To Do & Zoho &nbsp; ✔ Save Automatically - Refresh pannalum Task Pogaadhu &nbsp; ✔ Priority, Category, Due Date & Time &nbsp; ✔ Search & Filter &nbsp; ✔ Progress Tracking</p></div>
+</div>
+<div id="tasks" class="hide">
+<div class="panel"><h2>➕ Add New Task</h2><input id="taskTitle" placeholder="Task Title - Example: Buy Milk, Complete Homework, Call Customer..."><textarea id="taskDesc" placeholder="Task Details (Optional)..." rows="2"></textarea><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px"><select id="taskCat"><option value="Work">💼 Work</option><option value="Personal">👤 Personal</option><option value="Shop">🛒 Shop / Mart</option><option value="Other">📌 Other</option></select><select id="taskPri"><option value="High">🔴 High Priority</option><option value="Medium" selected>🟡 Medium Priority</option><option value="Low">🟢 Low Priority</option></select><input type="date" id="taskDate"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input type="time" id="taskTime"><select id="taskRemind"><option value="">No Reminder</option><option value="On Time">Remind On Time</option><option value="30 Min Before">Remind 30 Min Before</option><option value="1 Hour Before">Remind 1 Hour Before</option></select></div><button class="btn btn-green" style="width:100%;margin-top:8px" onclick="addTask()">➕ Add Task</button></div>
+<div class="panel"><h2>✅ My Tasks</h2><input id="searchTask" placeholder="Search Tasks..." oninput="renderTasks()"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="tab active" onclick="setFilter('All',this)">All</button><button class="tab" onclick="setFilter('Pending',this)">Pending</button><button class="tab" onclick="setFilter('Completed',this)">Completed</button><button class="tab" onclick="setFilter('High',this)">High Priority</button><button class="tab" onclick="setFilter('Today',this)">Today</button></div><div id="taskList" style="margin-top:14px"></div><button class="btn btn-red" onclick="clearCompleted()" style="margin-top:10px">🗑️ Clear Completed Tasks</button></div>
+</div>
+<div id="done" class="hide"><div class="panel"><h2>🎉 Completed Tasks - Great Work, MATHESH!</h2><p style="color:#64748b">Date: <b id="doneDate"></b></p><div id="doneList" style="margin-top:14px"></div></div></div>
+<footer style="text-align:center;color:#94a3b8;font-size:13px;padding:20px">© <span id="footerYear">2026</span> TASK MANAGER™ Professional By MATHESH™ • All Rights Reserved • Made with ❤️ in Cuddalore, Tamil Nadu</footer>
 </div>
 <script>
-let tasks=JSON.parse(localStorage.getItem('pt_tasks')||'[{"title":"Design ShopNova Home Page","assignee":"Mathesh","due":"2026-12-20","priority":"High","status":"Done"},{"title":"Build Billing GST Print","assignee":"Mathesh","due":"2026-12-22","priority":"High","status":"Doing"},{"title":"Fix Snake Game","assignee":"Mathesh","due":"2026-12-23","priority":"Medium","status":"To Do"}]');
-function save(){localStorage.setItem('pt_tasks',JSON.stringify(tasks));render();}
-function addTask(){let t=document.getElementById('tTitle').value;if(!t){alert('Enter Task Title!');return;}tasks.push({title:t,assignee:document.getElementById('tAssign').value||'Mathesh',due:document.getElementById('tDue').value||'2026-12-25',priority:document.getElementById('tPri').value,status:document.getElementById('tStatus').value});document.getElementById('tTitle').value='';save();}
-function move(i,s){tasks[i].status=s;save();}
-function del(i){if(confirm('Delete?')){tasks.splice(i,1);save();}}
-function html(t,i){return `<div class="task"><b>${t.title}</b><p>👤 ${t.assignee} • 📅 ${t.due} • ${t.priority} Priority</p><div><button class="btn btn-outline" style="padding:6px 10px;font-size:12px" onclick="move(${i},'To Do')">To Do</button><button class="btn" style="padding:6px 10px;font-size:12px" onclick="move(${i},'Doing')">Doing</button><button class="btn btn-green" style="padding:6px 10px;font-size:12px" onclick="move(${i},'Done')">Done</button><button class="btn btn-red" style="padding:6px 10px;font-size:12px" onclick="del(${i})">Delete</button></div></div>`;}
-function render(){let q=(document.getElementById('search')?.value||'').toLowerCase();let f=tasks.map((t,i)=>({t,i})).filter(x=>x.t.title.toLowerCase().includes(q));let pct=tasks.length?Math.round(tasks.filter(t=>t.status==='Done').length/tasks.length*100):0;document.getElementById('kTotal').innerText=tasks.length;document.getElementById('kDone').innerText=tasks.filter(t=>t.status==='Done').length;document.getElementById('kDoing').innerText=tasks.filter(t=>t.status==='Doing').length;document.getElementById('kProd').innerText=pct+'%';document.getElementById('progFill').style.width=pct+'%';document.getElementById('progText').innerText=pct+'% Completed';document.getElementById('colTodo').innerHTML=f.filter(x=>x.t.status==='To Do').map(x=>html(x.t,x.i)).join('')||'No tasks';document.getElementById('colDoing').innerHTML=f.filter(x=>x.t.status==='Doing').map(x=>html(x.t,x.i)).join('')||'No tasks';document.getElementById('colDone').innerHTML=f.filter(x=>x.t.status==='Done').map(x=>html(x.t,x.i)).join('')||'No tasks';}
-render();
-</script>
-</body></html>
+function updateDateTime(){let now=new Date();let days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];let months=['January','February','March','April','May','June','July','August','September','October','November','December'];let dayName=days[now.getDay()];let dateStr=now.getDate()+' '+months[now.getMonth()];let timeStr=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});let hour=now.getHours();let greet=hour<12?'Good Morning':hour<17?'Good Afternoon':'Good Evening';document.getElementById('liveDay').innerText=dayName;document.getElementById('liveDate').innerText=dateStr;document.getElementById('liveYear').innerText=now.getFullYear();document.getElementById('liveTime').innerText=timeStr;document.getElementById('heroDayNum').innerText=now.getDate();document.getElementById('heroMonth').innerText=months[now.getMonth()].toUpperCase();document.getElementById('heroDayName').innerText=dayName;document.getElementById('heroTime').innerText=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true});document.getElementById('greetingTitle').innerText=greet+', MATHESH!';document.getElementById('profileDate').innerText=dayName+', '+dateStr;let dd=document.getElementById('doneDate');if(dd)dd.innerText=dayName+', '+dateStr;document.getElementById('footerYear').innerText=now.getFullYear();}
+setInterval(updateDateTime,1000);updateDateTime();
+let tasks=JSON.parse(localStorage.getItem('tm_tasks')||'[]');
+let filter='All';
+if(tasks.length===0){tasks=[
+{title:'Check PLAYHUB Games',desc:'Test all 6 games - Cricket, Chess, Candy, Balloon, Snake, Memory',cat:'Work',pri:'High',date:'',time:'',remind:'',done:false,created:Date.now()},
+{title:'Buy Groceries for Home',desc:'Milk, Rice, Vegetables',cat:'Personal',pri:'Medium',date:'',time:'',remind:'',done:false,created:Date.now()+1},
+{title:'Plan Tomorrow Tasks',desc:'Write tomorrow top 3 tasks before sleep',cat:'Personal',pri:'Low',date:'',time:'',remind:'',done:false,created:Date.now()+2}
+];saveTasks();}
+function saveTasks(){localStorage.setItem('tm_tasks',JSON.stringify(tasks));renderAll();}
+function showTab(id){['home','tasks','done'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'});renderAll();}
+function setFilter(f,el){filter=f;document.querySelectorAll('#tasks .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderTasks();}
+function addTask(){let title=document.getElementById('taskTitle').value.trim();if(!title){alert('Please Enter Task Title!');return;}tasks.unshift({title:title,desc:document.getElementById('taskDesc').value.trim(),cat:document.getElementById('taskCat').value,pri:document.getElementById('taskPri').value,date:document.getElementById('taskDate').value,time:document.getElementById('taskTime').value,remind:document.getElementById('taskRemind').value,done:false,created:Date.now()});document.getElementById('taskTitle').value='';document.getElementById('taskDesc').value='';document.getElementById('taskDate').value='';document.getElementById('taskTime').value='';saveTasks();alert('Task Added Successfully! ✅');}
+function toggleTask(i){tasks[i].done=!tasks[i].done;saveTasks();}
+function deleteTask(i){if(confirm('Delete this task?')){tasks.splice(i,1);saveTasks();}}
+function clearCompleted(){if(confirm('Clear all completed tasks?')){tasks=tasks.filter(t=>!t.done);saveTasks();}}
+function taskHTML(t,i){let priClass=t.pri==='High'?'pill-high':t.pri==='Medium'?'pill-med':'pill-low';let catClass=t.cat==='Work'?'pill-work':t.cat==='Personal'?'pill-personal':t.cat==='Shop'?'pill-shop':'pill-other';let dateTxt=t.date?new Date(t.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'No Date';let timeTxt=t.time?(' • '+t.time):'';return `<div class="task ${t.done?'done':''}"><div class="check ${t.done?'done':''}" onclick="toggleTask(${i})">${t.done?'✓':''}</div><div style="flex:1"><div class="task-title">${t.title}</div>${t.desc?`<div style="font-size:13px;color:#475569;margin-top:2px">${t.desc}</div>`:''}<div class="task-meta">📅 ${dateTxt}${timeTxt} &nbsp; <span class="pill ${catClass}">${t.cat}</span> <span class="pill ${priClass}">${t.pri} Priority</span> ${t.remind?`<span class="pill pill-other">🔔 ${t.remind}</span>`:''}</div></div><button class="btn btn-red" style="padding:8px 12px" onclick="deleteTask(${i})">🗑️</button></div>`;}
+function renderTasks(){let q=(document.getElementById('searchTask').value||'').toLowerCase();let list=tasks.map((t,i)=>({t,i})).filter(x=>{if(filter==='Pending'&&x.t.done)return false;if(filter==='Completed'&&!x.t.done)return false;if(filter==='High'&&x.t.pri!=='High')return false;if(filter==='Today'&&x.t.date!==new Date().toISOString().slice(0,10))return false;if(q&&!(x.t.title+x.t.desc).toLowerCase().includes(q))return false;return true;});document.getElementById('taskList').innerHTML=list.length?list.map(x=>taskHTML(x.t,x.i)).join(''):`<p style="text-align:center;color:#64748b;padding:20px">No Tasks Found. Add a New Task! 🎉</p>`;}
+function renderAll(){
+let total=tasks.length,done=tasks.filter(t=>t.done).length,pending=total-done,high=tasks.filter(t=>t.pri==='High'&&!t.done).length;let pct=total?Math.round(done/total*100):0;
+document.getElementById('statTotal').innerText=total;document.getElementById('statPending').innerText=pending;document.getElementById('statDone').innerText=done;document.getElementById('statHigh').innerText=high;document.getElementById('progressText').innerText=pct+'%';document.getElementById('progressBar').style.width=pct+'%';
+let focus=tasks.filter(t=>!t.done).slice(0,3);document.getElementById('todayFocus').innerHTML=focus.length?focus.map(t=>`<div style="padding:10px;border-bottom:1px solid #eee">✅ <b>${t.title}</b> - <span style="color:#64748b;font-size:13px">${t.cat} • ${t.pri} Priority</span></div>`).join(''):'<p style="color:#64748b">No Pending Tasks - You are Free! 🎉</p>';
+let doneList=tasks.filter(t=>t.done);document.getElementById('doneList').innerHTML=doneList.length?doneList.map(t=>`<div style="padding:12px;border-bottom:1px solid #eee">✅ <b style="text-decoration:line-through">${t.title}</b> - ${t.cat} • ${t.pri}</div>`).join(''):'<p style="color:#64748b">No Completed Tasks Yet. Start Completing! 💪</p>';
+renderTasks();
+}
+renderAll();
+</script></body></html>
