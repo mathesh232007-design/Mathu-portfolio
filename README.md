@@ -1,27 +1,17 @@
-# Mathesh E — Full Stack Web Developer 🚀
+[![Playwright Tests](https://github.com/mathesh232007-design/Mathu-portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/mathesh232007-design/Mathu-portfolio/actions/workflows/playwright.yml)
 
-**Live Demo 👉 https://mathesh232007-design.github.io/Mathu-portfolio/**
+# Mathu Portfolio
 
-> I don't build demo UI. I build complete working systems with real business logic.
+Hi, I'm Mathesh! This is my personal portfolio with my projects.
 
-## 🔥 What I Built — 4 Working Systems
+## Projects
+- **Mart** - Shopping App
+- **Billing** - Billing App
+- **Playhub** - Games Hub
+- **Task** - Task Manager
 
-### 01 — Mathesh Mart | E-Commerce Platform
-Flipkart-style shopping platform with Admin Panel, Unlimited Products, Cart, Discount & Checkout.
+## Testing - QA Automation
+I use **Playwright + GitHub Actions** for automatic testing.
+Every time I change code, GitHub automatically checks if all pages are loading correctly.
 
-### 02 — Retail Billing & Inventory System
-Real shop billing system with Stock In / Stock Out, GST, Discount, Bill History & Print-Ready Bills with Customer Name, Phone, Date, Time & Bill No.
-
-### 03 — PlayHub | Gaming Platform
-Play Store-style platform with 5 Full Games — Snake, Cricket, Chess, Balloon Pop & Number Guessing.
-
-### 04 — ProTask | Enterprise Task Manager
-Task system with Sub-tasks, Notes, Priority, Analytics, Search & Export.
-
-## 🛠️ Tech Stack
-HTML • CSS • JavaScript ES6+ • LocalStorage • React (Learning)
-
-## 📍 Contact
-📧 mathesh.dev@gmail.com
-📍 Cuddalore, Tamil Nadu, India
-💼 Open to Internship / Fresher Roles
+**Status: ✅ All Tests Passing**
