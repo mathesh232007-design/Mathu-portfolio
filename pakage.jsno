@@ -1,0 +1,5 @@
+{
+  "name": "mathesh-qa-automation",
+  "scripts": { "test": "npx playwright test" },
+  "devDependencies": { "@playwright/test": "latest" }
+}
