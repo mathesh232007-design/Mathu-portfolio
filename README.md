@@ -1,5 +1,4 @@
-[[Playwright Tests](https://github.com/mathesh232007-design/Mathu-portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/mathesh232007-design/Mathu-portfolio/actions/workflows/playwright.yml)
-
+[![Playwright Tests](https://github.com/mathesh232007-design/Mathu-portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/mathesh232007-design/Mathu-portfolio/actions/workflows/playwright.yml)
 | Project | Test Type | Tool | Status |
 | :--- | :--- | :--- | :--- |
 | Mart | Smoke / UI + Click | Playwright | ✅ Passing |
