@@ -13,9 +13,8 @@
 
 > Building reliable, user-focused web applications — and proving they work with automation.
 
-**📍 Palwadi Street, Vanpakkam, Cuddalore, Nellikuppam, Tamil Nadu - 607105, India**
+**📍 Cuddalore, Tamil Nadu, India**
 **📧 mathesh232007@gmail.com**
-**📱 +91 8089088571**
 **💼 LinkedIn:** https://www.linkedin.com/in/mathesh-e-263a04456
 **🌐 Live Portfolio:** https://mathesh232007-design.github.io/Mathu-portfolio/
 **💻 GitHub:** https://github.com/mathesh232007-design
@@ -29,6 +28,8 @@ I am a Web Developer and QA Automation Tester based in Cuddalore, Tamil Nadu, fo
 My approach is simple: **Build it right, then prove it works.**
 
 I don't just write code — I write automated tests for it. Every project in this portfolio is covered by Playwright automation running on GitHub Actions CI/CD, so any breakage is caught automatically before it reaches the user.
+
+Currently learning DevOps, Cloud, Networking & Cyber Security to grow as a complete Full-Stack + DevOps Engineer.
 
 **What I bring to a team:**
 - Strong foundation in Frontend Development
@@ -52,6 +53,13 @@ I don't just write code — I write automated tests for it. Every project in thi
 - **Testing Types:** Functional, Regression, Smoke, Cross-Browser, UI Testing, API Testing
 - **Test Management:** Test Cases, Bug Reports, Test Execution & Reporting
 - **CI/CD:** GitHub Actions, Automated Test Execution on Every Push
+
+### DevOps & Cloud - Currently Learning
+- **DevOps:** Linux, Git, GitHub, Docker, CI/CD
+- **Cloud:** AWS (EC2, S3, IAM) - Learning
+- **Networking:** IP, DNS, Ports, HTTP/HTTPS - Learning
+- **Cyber Security:** Security Best Practices - Learning
+- **Deployment:** Render, GitHub Pages, GitHub Actions
 
 ### Other
 - Manual Testing | Bug Tracking | Agile / Scrum Basics | Test Documentation
