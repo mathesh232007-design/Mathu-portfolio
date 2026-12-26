@@ -2,93 +2,144 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mathesh - WhatsApp Clone</title>
+<title>Mathesh Chat - Pro</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family: Arial; }
-body { display:flex; height:100vh; background:#111b21; }
-.sidebar { width:30%; background:#111b21; color:white; border-right:1px solid #222d34; overflow-y:auto; }
-.header { background:#202c33; padding:15px; display:flex; justify-content:space-between; align-items:center; }
-.header h2 { font-size:18px; }
-.search { padding:10px; }
-.search input { width:100%; padding:10px; border-radius:8px; border:none; background:#202c33; color:white; outline:none; }
-.contact { display:flex; gap:12px; padding:12px 15px; cursor:pointer; border-bottom:1px solid #222d34; }
-.contact:hover, .contact.active { background:#2a3942; }
-.contact img { width:45px; height:45px; border-radius:50%; object-fit:cover; }
-.contact b { font-size:15px; }
-.contact p { font-size:13px; color:#8696a0; }
-.chat-area { flex:1; display:flex; flex-direction:column; background:#0b141a; }
-.chat-header { background:#202c33; color:white; padding:12px 15px; display:flex; gap:12px; align-items:center; }
-.chat-header img { width:40px; height:40px; border-radius:50%; }
-.messages { flex:1; padding:20px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; background-image:url('https://i.imgur.com/8x2Z8xL.png'); }
-.msg { max-width:65%; padding:8px 12px; border-radius:8px; font-size:14px; }
-.me { background:#005c4b; color:white; align-self:flex-end; }
-.other { background:#202c33; color:white; align-self:flex-start; }
-.input-box { background:#202c33; padding:10px; display:flex; gap:10px; }
-.input-box input { flex:1; padding:12px; border-radius:20px; border:none; background:#2a3942; color:white; outline:none; }
-.input-box button { background:#00a884; color:white; border:none; padding:10px 18px; border-radius:50%; cursor:pointer; font-size:18px; }
-@media(max-width:700px){ .sidebar{ width:100%; } .chat-area{ display:none; } .chat-area.open{ display:flex; position:fixed; inset:0; } }
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{display:flex;height:100vh;background:#0b141a;overflow:hidden}
+.sidebar{width:32%;background:#111b21;color:#fff;display:flex;flex-direction:column;border-right:1px solid #222d34}
+.top{padding:14px 16px;background:#202c33;display:flex;justify-content:space-between;align-items:center}
+.top h2{font-size:20px;font-weight:600}
+.tabs{display:flex;background:#111b21;padding:0 10px;gap:5px}
+.tabs button{flex:1;background:none;border:none;color:#8696a0;padding:12px;cursor:pointer;font-size:14px;font-weight:600}
+.tabs button.active{color:#00a884;border-bottom:3px solid #00a884}
+.search{padding:10px}
+.search input{width:100%;padding:10px 14px;border-radius:8px;border:none;background:#202c33;color:#fff;outline:none}
+.list{flex:1;overflow-y:auto}
+.contact{display:flex;gap:12px;padding:12px 15px;cursor:pointer}
+.contact:hover,.contact.active{background:#2a3942}
+.contact img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.contact div{flex:1;min-width:0}
+.contact b{font-size:15px;display:flex;justify-content:space-between}
+.contact b span{font-size:11px;color:#00a884;font-weight:400}
+.contact p{font-size:13px;color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat{flex:1;display:flex;flex-direction:column;background:#0b141a;position:relative}
+.chat-head{background:#202c33;color:#fff;padding:10px 14px;display:flex;gap:12px;align-items:center}
+.chat-head img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.chat-head small{color:#8696a0}
+.msgs{flex:1;padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;background-color:#0b141a;background-image:radial-gradient(#1a2a33 1px, transparent 1px);background-size:22px 22px}
+.msg{max-width:68%;padding:8px 10px 6px;border-radius:8px;font-size:14.5px;line-height:1.4;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.3)}
+.me{background:#005c4b;color:#fff;align-self:flex-end;border-top-right-radius:0}
+.other{background:#202c33;color:#fff;align-self:flex-start;border-top-left-radius:0}
+.msg small{font-size:10px;color:#b0b0b0;float:right;margin:8px 0 0 8px}
+.msg .tick{color:#53bdeb}
+.del{font-size:10px;color:#ff6b6b;cursor:pointer;margin-left:6px}
+.input{display:flex;gap:8px;padding:8px 10px;background:#202c33;align-items:center}
+.input input{flex:1;padding:12px 16px;border-radius:24px;border:none;background:#2a3942;color:#fff;outline:none;font-size:15px}
+.icon-btn{background:#2a3942;color:#8696a0;border:none;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.send{background:#00a884;color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer}
+.status-view{padding:15px;display:flex;gap:14px;flex-wrap:wrap}
+.status-item{text-align:center;cursor:pointer}
+.status-item img{width:62px;height:62px;border-radius:50%;border:3px solid #00a884;padding:2px;object-fit:cover}
+.status-item p{font-size:12px;margin-top:5px;color:#e9edef}
+.ai-badge{background:#00a884;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px;margin-left:6px}
+@media(max-width:750px){.sidebar{width:100%}.chat{display:none}.chat.open{display:flex;position:fixed;inset:0;z-index:10}}
 </style>
 </head>
 <body>
 
-<div class="sidebar" id="sidebar">
-  <div class="header"><h2>WhatsApp</h2><span>📷 ✏️ ⋮</span></div>
-  <div class="search"><input placeholder="Search or start new chat"></div>
-  <div id="contacts"></div>
+<div class="sidebar" id="side">
+  <div class="top"><h2>Mathesh Chat</h2><span>📷 ✏️ ⋮</span></div>
+  <div class="tabs">
+    <button class="active" onclick="showTab('chats',this)">Chats</button>
+    <button onclick="showTab('status',this)">Status</button>
+    <button onclick="showTab('calls',this)">Calls</button>
+  </div>
+  <div class="search"><input id="search" placeholder="🔍 Search or start new chat" oninput="renderContacts()"></div>
+  <div class="list" id="list"></div>
+  <div class="list" id="statusList" style="display:none"></div>
+  <div class="list" id="callList" style="display:none;padding:15px;color:#8696a0">No recent calls yet. Start a call from chat.</div>
 </div>
 
-<div class="chat-area" id="chatArea">
-  <div class="chat-header">
-    <button onclick="back()" style="background:none;border:none;color:white;font-size:20px;">←</button>
-    <img id="chatImg" src="">
-    <div><b id="chatName">Select a chat</b><p style="font-size:12px;color:#8696a0;">online</p></div>
+<div class="chat" id="chat">
+  <div class="chat-head">
+    <button onclick="back()" style="background:none;border:none;color:#fff;font-size:22px;display:none" id="backBtn">←</button>
+    <img id="cImg"><div style="flex:1"><b id="cName"></b><br><small id="cStatus">online • last seen recently</small></div>
+    <span>📹 📞 ⋮</span>
   </div>
-  <div class="messages" id="messages"></div>
-  <div class="input-box">
-    <input id="msgInput" placeholder="Type a message" onkeypress="if(event.key==='Enter') sendMsg()">
-    <button onclick="sendMsg()">➤</button>
+  <div class="msgs" id="msgs"></div>
+  <div class="input">
+    <button class="icon-btn" onclick="addEmoji('😂')">😊</button>
+    <button class="icon-btn" onclick="addEmoji('❤️')">+</button>
+    <input id="inp" placeholder="Type a message" onkeypress="if(event.key==='Enter') send()">
+    <button class="send" onclick="send()">➤</button>
   </div>
 </div>
 
 <script>
-const contacts = [
-  { name:"Amma ❤️", img:"https://i.pravatar.cc/100?img=47", msg:"Saptiya da?", chats:[{t:"Saptiya da?",me:false},{t:"Sapten ma! Neenga?",me:true}] },
-  { name:"Best Friend", img:"https://i.pravatar.cc/100?img=12", msg:"Bro project epdi?", chats:[{t:"Bro project epdi pogudhu?",me:false},{t:"Semma ya! WhatsApp clone panren!",me:true}] },
-  { name:"ECE Group", img:"https://i.pravatar.cc/100?img=32", msg:"Tomorrow class irukka?", chats:[{t:"Tomorrow class irukka?",me:false}] },
-  { name:"Buddy - Meta AI", img:"https://i.pravatar.cc/100?img=68", msg:"Super da! Continue pannu!", chats:[{t:"Super da! Continue pannu!",me:false}] }
+const contacts=[
+ {name:"Amma ❤️",img:"https://i.pravatar.cc/100?img=47",time:"12:30",chats:[{t:"Saptiya da?",me:false,time:"12:30"},{t:"Sapten ma! Neenga saptiya?",me:true,time:"12:31"}]},
+ {name:"Best Friend",img:"https://i.pravatar.cc/100?img=12",time:"12:20",chats:[{t:"Bro project epdi pogudhu?",me:false,time:"12:20"},{t:"Semma ya! WhatsApp clone panren!",me:true,time:"12:21"}]},
+ {name:"ECE Group",img:"https://i.pravatar.cc/100?img=32",time:"11:10",chats:[{t:"Tomorrow class irukka?",me:false,time:"11:10"}]},
+ {name:"Meta AI ✨",img:"https://i.pravatar.cc/100?img=68",time:"10:00",isAI:true,chats:[{t:"Hi! Naan un AI Assistant. Enna venum ketkalam!",me:false,time:"10:00"}]}
 ];
-
-let current = 0;
+let cur=0;
+function timeNow(){let d=new Date();let h=d.getHours()%12||12;let m=String(d.getMinutes()).padStart(2,'0');return h+":"+m+(d.getHours()>=12?" PM":" AM")}
+function smartReply(text, name){
+  let t=text.toLowerCase();
+  if(t.includes("hi")||t.includes("hello")||t.includes("hey")) return "Hey da! Epdi irukka? 😊";
+  if(t.includes("saptiya")||t.includes("sapti")) return "Sapten da! Ne saptiya? 🍛";
+  if(t.includes("project")||t.includes("whatsapp")) return "Project semma ya! V2 la AI kooda add pannitiya! 🔥";
+  if(t.includes("github")) return "GitHub la push pannitiya? Profile semma ah irukku!";
+  if(t.includes("epdi")||t.includes("enn")) return "Nalla irukken da! Ne sollu, enna help venum?";
+  if(t.includes("bye")) return "Bye da! Apram pesalam! 👋";
+  if(t.includes("love")||t.includes("miss")) return "Aww ❤️ Naanum da!";
+  if(t.includes("ok")||t.includes("sari")) return "Super! Adutha step ku polam! 👍";
+  if(t.includes("code")||t.includes("html")) return "Code la edhavadhu doubt na sollu, naan fix pannuren!";
+  if(name.includes("Amma")) return "Sari da, odambu paathuko! ❤️";
+  let replies=["Semma da! 🔥","Adhu correct dhaan!","Puriyudhu da, sollu...","Nice! Aprom?","Ohh apdiya! 😲","Super idea da!"];
+  return replies[Math.floor(Math.random()*replies.length)];
+}
 function renderContacts(){
-  document.getElementById('contacts').innerHTML = contacts.map((c,i)=>`
-    <div class="contact ${i===current?'active':''}" onclick="openChat(${i})">
-      <img src="${c.img}"><div><b>${c.name}</b><p>${c.msg}</p></div>
-    </div>`).join('');
+  let q=document.getElementById('search').value.toLowerCase();
+  document.getElementById('list').innerHTML=contacts.map((c,i)=>{
+    if(q && !c.name.toLowerCase().includes(q)) return "";
+    let last=c.chats[c.chats.length-1];
+    return `<div class="contact ${i===cur?'active':''}" onclick="openChat(${i})"><img src="${c.img}"><div><b>${c.name} ${c.isAI?'<span class="ai-badge">AI</span>':''} <span>${last?last.time:''}</span></b><p>${last?last.t:''}</p></div></div>`
+  }).join('');
+}
+function showTab(tab,btn){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+  document.getElementById('list').style.display=tab==='chats'?'block':'none';
+  document.getElementById('statusList').style.display=tab==='status'?'block':'none';
+  document.getElementById('callList').style.display=tab==='calls'?'block':'none';
+  if(tab==='status'){
+    document.getElementById('statusList').innerHTML=`<div class="status-view">${contacts.map(c=>`<div class="status-item" onclick="alert('${c.name} Status: Working on Project! 🔥')"><img src="${c.img}"><p>${c.name}</p></div>`).join('')}</div><p style="padding:0 15px;color:#8696a0;font-size:13px">Tap any status to view</p>`;
+  }
 }
 function openChat(i){
-  current=i;
-  document.getElementById('chatName').innerText = contacts[i].name;
-  document.getElementById('chatImg').src = contacts[i].img;
-  document.getElementById('chatArea').classList.add('open');
+  cur=i; document.getElementById('cName').innerHTML=contacts[i].name+(contacts[i].isAI?' <span class="ai-badge">AI</span>':'');
+  document.getElementById('cImg').src=contacts[i].img;
+  document.getElementById('chat').classList.add('open');
+  if(window.innerWidth<750) document.getElementById('backBtn').style.display='block';
   renderMsgs(); renderContacts();
 }
 function renderMsgs(){
-  document.getElementById('messages').innerHTML = contacts[current].chats.map(m=>`<div class="msg ${m.me?'me':'other'}">${m.t}</div>`).join('');
+  document.getElementById('msgs').innerHTML=contacts[cur].chats.map((m,idx)=>`<div class="msg ${m.me?'me':'other'}">${m.t} <span class="del" onclick="delMsg(${idx})">✕</span><small>${m.time} ${m.me?'<span class="tick">✓✓</span>':''}</small></div>`).join('');
+  let el=document.getElementById('msgs'); el.scrollTop=el.scrollHeight;
 }
-function sendMsg(){
-  let inp = document.getElementById('msgInput');
-  if(!inp.value.trim()) return;
-  contacts[current].chats.push({t:inp.value, me:true});
-  contacts[current].msg = inp.value;
-  inp.value=''; renderMsgs(); renderContacts();
-  // Auto Reply - Fun!
+function send(){
+  let inp=document.getElementById('inp'); if(!inp.value.trim()) return;
+  let txt=inp.value; contacts[cur].chats.push({t:txt,me:true,time:timeNow()}); inp.value=''; renderMsgs(); renderContacts();
+  document.getElementById('cStatus').innerText="typing...";
   setTimeout(()=>{
-    contacts[current].chats.push({t:"Semma da! 🔥", me:false});
-    renderMsgs();
-  }, 1000);
+    document.getElementById('cStatus').innerText="online • last seen recently";
+    contacts[cur].chats.push({t:smartReply(txt, contacts[cur].name),me:false,time:timeNow()}); renderMsgs(); renderContacts();
+  },1200);
 }
-function back(){ document.getElementById('chatArea').classList.remove('open'); }
-renderContacts(); openChat(0);
+function delMsg(idx){ if(confirm("Delete this message?")){ contacts[cur].chats.splice(idx,1); renderMsgs(); } }
+function addEmoji(e){ document.getElementById('inp').value+=e; document.getElementById('inp').focus(); }
+function back(){ document.getElementById('chat').classList.remove('open'); }
+renderContacts(); openChat(3);
 </script>
 </body>
 </html>
