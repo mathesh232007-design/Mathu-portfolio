@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathesh - WhatsApp Clone</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial; }
+body { display:flex; height:100vh; background:#111b21; }
+.sidebar { width:30%; background:#111b21; color:white; border-right:1px solid #222d34; overflow-y:auto; }
+.header { background:#202c33; padding:15px; display:flex; justify-content:space-between; align-items:center; }
+.header h2 { font-size:18px; }
+.search { padding:10px; }
+.search input { width:100%; padding:10px; border-radius:8px; border:none; background:#202c33; color:white; outline:none; }
+.contact { display:flex; gap:12px; padding:12px 15px; cursor:pointer; border-bottom:1px solid #222d34; }
+.contact:hover, .contact.active { background:#2a3942; }
+.contact img { width:45px; height:45px; border-radius:50%; object-fit:cover; }
+.contact b { font-size:15px; }
+.contact p { font-size:13px; color:#8696a0; }
+.chat-area { flex:1; display:flex; flex-direction:column; background:#0b141a; }
+.chat-header { background:#202c33; color:white; padding:12px 15px; display:flex; gap:12px; align-items:center; }
+.chat-header img { width:40px; height:40px; border-radius:50%; }
+.messages { flex:1; padding:20px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; background-image:url('https://i.imgur.com/8x2Z8xL.png'); }
+.msg { max-width:65%; padding:8px 12px; border-radius:8px; font-size:14px; }
+.me { background:#005c4b; color:white; align-self:flex-end; }
+.other { background:#202c33; color:white; align-self:flex-start; }
+.input-box { background:#202c33; padding:10px; display:flex; gap:10px; }
+.input-box input { flex:1; padding:12px; border-radius:20px; border:none; background:#2a3942; color:white; outline:none; }
+.input-box button { background:#00a884; color:white; border:none; padding:10px 18px; border-radius:50%; cursor:pointer; font-size:18px; }
+@media(max-width:700px){ .sidebar{ width:100%; } .chat-area{ display:none; } .chat-area.open{ display:flex; position:fixed; inset:0; } }
+</style>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+  <div class="header"><h2>WhatsApp</h2><span>📷 ✏️ ⋮</span></div>
+  <div class="search"><input placeholder="Search or start new chat"></div>
+  <div id="contacts"></div>
+</div>
+
+<div class="chat-area" id="chatArea">
+  <div class="chat-header">
+    <button onclick="back()" style="background:none;border:none;color:white;font-size:20px;">←</button>
+    <img id="chatImg" src="">
+    <div><b id="chatName">Select a chat</b><p style="font-size:12px;color:#8696a0;">online</p></div>
+  </div>
+  <div class="messages" id="messages"></div>
+  <div class="input-box">
+    <input id="msgInput" placeholder="Type a message" onkeypress="if(event.key==='Enter') sendMsg()">
+    <button onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+const contacts = [
+  { name:"Amma ❤️", img:"https://i.pravatar.cc/100?img=47", msg:"Saptiya da?", chats:[{t:"Saptiya da?",me:false},{t:"Sapten ma! Neenga?",me:true}] },
+  { name:"Best Friend", img:"https://i.pravatar.cc/100?img=12", msg:"Bro project epdi?", chats:[{t:"Bro project epdi pogudhu?",me:false},{t:"Semma ya! WhatsApp clone panren!",me:true}] },
+  { name:"ECE Group", img:"https://i.pravatar.cc/100?img=32", msg:"Tomorrow class irukka?", chats:[{t:"Tomorrow class irukka?",me:false}] },
+  { name:"Buddy - Meta AI", img:"https://i.pravatar.cc/100?img=68", msg:"Super da! Continue pannu!", chats:[{t:"Super da! Continue pannu!",me:false}] }
+];
+
+let current = 0;
+function renderContacts(){
+  document.getElementById('contacts').innerHTML = contacts.map((c,i)=>`
+    <div class="contact ${i===current?'active':''}" onclick="openChat(${i})">
+      <img src="${c.img}"><div><b>${c.name}</b><p>${c.msg}</p></div>
+    </div>`).join('');
+}
+function openChat(i){
+  current=i;
+  document.getElementById('chatName').innerText = contacts[i].name;
+  document.getElementById('chatImg').src = contacts[i].img;
+  document.getElementById('chatArea').classList.add('open');
+  renderMsgs(); renderContacts();
+}
+function renderMsgs(){
+  document.getElementById('messages').innerHTML = contacts[current].chats.map(m=>`<div class="msg ${m.me?'me':'other'}">${m.t}</div>`).join('');
+}
+function sendMsg(){
+  let inp = document.getElementById('msgInput');
+  if(!inp.value.trim()) return;
+  contacts[current].chats.push({t:inp.value, me:true});
+  contacts[current].msg = inp.value;
+  inp.value=''; renderMsgs(); renderContacts();
+  // Auto Reply - Fun!
+  setTimeout(()=>{
+    contacts[current].chats.push({t:"Semma da! 🔥", me:false});
+    renderMsgs();
+  }, 1000);
+}
+function back(){ document.getElementById('chatArea').classList.remove('open'); }
+renderContacts(); openChat(0);
+</script>
+</body>
+</html>
