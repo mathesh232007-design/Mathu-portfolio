@@ -7,3 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build Docker Image
         run: docker build -t my-app .
+      - name: Test Docker Run
+        run: docker run -d -p 8080:80 --name test-app my-app
+      - name: Check App is Running
+        run: sleep 3 && curl -f http://localhost:8080 || exit 1
